@@ -537,14 +537,8 @@ impl RuleMatcher {
                 return false;
             }
         }
-        if self
-            .rename_from_resolution
-            .is_some_and(|expected| metadata.rename_from_resolution != Some(expected))
-        {
-            return false;
-        }
-
-        true
+        self.rename_from_resolution
+            .is_none_or(|expected| metadata.rename_from_resolution == Some(expected))
     }
 }
 
