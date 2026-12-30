@@ -1,0 +1,6 @@
+{
+  "interpreter": "Python 3.12",
+  "command": "python3 adopt-check.py execsurface /path/to/reviewed-checkout",
+  "exit": 0,
+  "stdout": "{\"repository\": \"execsurface\", \"version\": \"1.0.1\", \"form\": \"independent-evaluation.yml\", \"fields\": 13, \"local_schema\": \"PASS\", \"routing\": \"PASS\", \"early_stop_option\": \"PASS\", \"scope\": \"Local YAML and link assertions. Live form submission excluded.\"}\n"
+}

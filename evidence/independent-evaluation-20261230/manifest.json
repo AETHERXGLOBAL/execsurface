@@ -1,0 +1,27 @@
+[
+  {
+    "path": "README.md",
+    "bytes": 2414,
+    "sha256": "ddca8b3c2fc28ffd7958e4b8020c53dc069c9c297d9200b282088446946a9213"
+  },
+  {
+    "path": "adopt-check.py",
+    "bytes": 3184,
+    "sha256": "d82beb8f0518811357aebb3d80a0d4633ab9105922a9073d652855690f7412d1"
+  },
+  {
+    "path": "checks.json",
+    "bytes": 5464,
+    "sha256": "4bebcbdfafe73cf0ea188600503906b97c72fd1c5a76d232c732d6a148c5737a"
+  },
+  {
+    "path": "local.json",
+    "bytes": 422,
+    "sha256": "c1cd92678803c62505f31410de2a6aa28ba532d966b026d84de9da888c1061f1"
+  },
+  {
+    "path": "record.json",
+    "bytes": 3789,
+    "sha256": "a25788911415b4f944528212421a6377188f75fcb42bc709c2ddc6063a07a9cc"
+  }
+]

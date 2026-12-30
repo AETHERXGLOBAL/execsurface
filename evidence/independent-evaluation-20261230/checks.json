@@ -1,0 +1,217 @@
+{
+  "repo_full_name": "AETHERXGLOBAL/execsurface",
+  "sha": "3665b68e0a0eb51bc6832da691bfafcabc28c325",
+  "event": "pull_request",
+  "runs": [
+    {
+      "id": 52720981830,
+      "name": "CI",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52720981830",
+      "jobs": [
+        {
+          "name": "Rust / Linux x86_64",
+          "id": 163166407370,
+          "status": "completed",
+          "result": "success"
+        }
+      ]
+    },
+    {
+      "id": 52720981854,
+      "name": "Adversarial Regression",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52720981854",
+      "jobs": [
+        {
+          "name": "Adversarial / ubuntu-24.04",
+          "id": 163166406732,
+          "status": "completed",
+          "result": "success"
+        },
+        {
+          "name": "Adversarial / ubuntu-22.04",
+          "id": 163166407164,
+          "status": "completed",
+          "result": "success"
+        }
+      ]
+    },
+    {
+      "id": 52720981750,
+      "name": "Technical Evaluation Pack",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52720981750",
+      "jobs": [
+        {
+          "name": "crates.io PASS and controlled-drift REVIEW",
+          "id": 163166406038,
+          "status": "completed",
+          "result": "success"
+        }
+      ]
+    },
+    {
+      "id": 52720981794,
+      "name": "Alpha.6 Productization Gate",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52720981794",
+      "jobs": [
+        {
+          "name": "Public binary / first-run path",
+          "id": 163166406621,
+          "status": "completed",
+          "result": "success"
+        },
+        {
+          "name": "Source onboarding contract",
+          "id": 163166407120,
+          "status": "completed",
+          "result": "success"
+        },
+        {
+          "name": "Stable @v0.1 / custody and verdict contract",
+          "id": 163166407276,
+          "status": "completed",
+          "result": "success"
+        },
+        {
+          "name": "crates.io exact Alpha.6 / first-run path",
+          "id": 163166407352,
+          "status": "completed",
+          "result": "success"
+        }
+      ]
+    },
+    {
+      "id": 52720981870,
+      "name": "V1 Stable Release Arming Gate",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52720981870",
+      "jobs": [
+        {
+          "name": "Immutable v1 tag governance",
+          "id": 163166406514,
+          "status": "completed",
+          "result": "success"
+        },
+        {
+          "name": "Stable v1 release request contract",
+          "id": 163166406889,
+          "status": "completed",
+          "result": "success"
+        },
+        {
+          "name": "Stable registry packaging preflight",
+          "id": 163166407043,
+          "status": "completed",
+          "result": "success"
+        }
+      ]
+    }
+  ],
+  "native": [
+    {
+      "name": "CodeQL",
+      "id": 163166722825,
+      "status": "completed",
+      "result": "success"
+    },
+    {
+      "name": "Rust / Linux x86_64",
+      "id": 163166407370,
+      "status": "completed",
+      "result": "success"
+    },
+    {
+      "name": "crates.io exact Alpha.6 / first-run path",
+      "id": 163166407352,
+      "status": "completed",
+      "result": "success"
+    },
+    {
+      "name": "Stable @v0.1 / custody and verdict contract",
+      "id": 163166407276,
+      "status": "completed",
+      "result": "success"
+    },
+    {
+      "name": "Adversarial / ubuntu-22.04",
+      "id": 163166407164,
+      "status": "completed",
+      "result": "success"
+    },
+    {
+      "name": "Source onboarding contract",
+      "id": 163166407120,
+      "status": "completed",
+      "result": "success"
+    },
+    {
+      "name": "Stable registry packaging preflight",
+      "id": 163166407043,
+      "status": "completed",
+      "result": "success"
+    },
+    {
+      "name": "Stable v1 release request contract",
+      "id": 163166406889,
+      "status": "completed",
+      "result": "success"
+    },
+    {
+      "name": "Adversarial / ubuntu-24.04",
+      "id": 163166406732,
+      "status": "completed",
+      "result": "success"
+    },
+    {
+      "name": "Public binary / first-run path",
+      "id": 163166406621,
+      "status": "completed",
+      "result": "success"
+    },
+    {
+      "name": "Immutable v1 tag governance",
+      "id": 163166406514,
+      "status": "completed",
+      "result": "success"
+    },
+    {
+      "name": "crates.io PASS and controlled-drift REVIEW",
+      "id": 163166406038,
+      "status": "completed",
+      "result": "success"
+    },
+    {
+      "name": "Analyze (rust)",
+      "id": 163166396083,
+      "status": "completed",
+      "result": "success"
+    },
+    {
+      "name": "Analyze (actions)",
+      "id": 163166395964,
+      "status": "completed",
+      "result": "success"
+    },
+    {
+      "name": "Analyze (c-cpp)",
+      "id": 163166395946,
+      "status": "completed",
+      "result": "success"
+    },
+    {
+      "name": "Analyze (python)",
+      "id": 163166395526,
+      "status": "completed",
+      "result": "success"
+    }
+  ],
+  "good": true
+}

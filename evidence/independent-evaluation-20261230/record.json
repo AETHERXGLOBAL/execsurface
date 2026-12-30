@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-30",
+  "classification": "Internal release closeout and external evaluation intake. No external evaluation inferred.",
+  "pull_request": "https://github.com/AETHERXGLOBAL/execsurface/pull/200",
+  "reviewed_head": "3665b68e0a0eb51bc6832da691bfafcabc28c325",
+  "base": "5e96c3cf8fe259dbb2969607970f6416e0df4c5a",
+  "reviewed_files": [
+    {
+      "path": "README.md",
+      "size": 18211,
+      "sha": "92bc23b605bcb0f493ba3f2cfc05f57b590f5a18",
+      "sha256": "295f6b461ab40d89a0e8b570178a103d540246c7ce3f98bceb83b3e66c181d67"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/independent-evaluation.yml",
+      "size": 4645,
+      "sha": "cec125008287429117e0edae9f6328a3a0c5fba0",
+      "sha256": "a49feba9215f998b2c94afcd15bd0125664fbba157f5a96ab97bc87f1bc820f6"
+    }
+  ],
+  "release_checks": [
+    {
+      "release": "https://github.com/AETHERXGLOBAL/execsurface/releases/tag/v1.0.1",
+      "release_id": 503614651,
+      "published": "2026-12-30T08:10:38Z",
+      "tag": "v1.0.1",
+      "commit": "7c6ff9324b7277d12ee7fd7f813150faea45c84a",
+      "channel_ref": "refs/tags/v1",
+      "channel_commit": "7c6ff9324b7277d12ee7fd7f813150faea45c84a",
+      "documentation": "https://github.com/AETHERXGLOBAL/execsurface/pull/199",
+      "documentation_merged": true,
+      "record": "https://github.com/AETHERXGLOBAL/execsurface/tree/9cd07979c8558292abf533df711a6f3b9bf04dac/evidence/public-1.0.1-20261230",
+      "manifest_sha256": "053ff7f1b48360691fc4cb1c48888c175096f149cfa29387f9287d168999f658",
+      "files_with_manifest": 48,
+      "manifest_entries_match_tree": true,
+      "scope": "Compared the published manifest with the PR digest and the Git blob identifiers and sizes with the retained evidence tree. This closeout does not rebuild the release."
+    }
+  ],
+  "public_intake": [
+    {
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/issues/118",
+      "title": "Try ExecSurface 1.0.1 on a command you already run · independent evaluation",
+      "state": "open",
+      "recorded_update": "2026-12-30T09:28:23Z",
+      "body_sha256": "28c5841f7a7d31b6c508f6406d2adfae441e23f0eed88675f0d468ed18d25a3f"
+    },
+    {
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/issues/140",
+      "title": "Post-v1 — External real-workload evidence (historical P9.5)",
+      "state": "open",
+      "recorded_update": "2026-12-30T09:28:25Z",
+      "body_sha256": "7046f7dc77ca38e7d25718290ca92ec729461b3c367dbcb17c576dc5b982dedd"
+    },
+    {
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/issues/114",
+      "title": "P8 — External Validation, Independent Reproduction & Architecture Criticism",
+      "state": "open",
+      "recorded_update": "2026-12-30T09:28:29Z",
+      "body_sha256": "8def5572ef7d0e22b1576a941628489c3e61fa98d6162e5d22a66a2a7d07dc1b"
+    },
+    {
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/issues/159",
+      "title": "External typed-evidence evaluator invitations — wave 1",
+      "state": "open",
+      "recorded_update": "2026-12-30T09:33:42Z",
+      "body_sha256": "7a76933e9b0ba86fdc4616356a7c7948b7e3db5ff1a5a2a658c99ff26ef57015"
+    },
+    {
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/issues/122",
+      "title": "Good first issue — add a Node.js/npm integration recipe with controlled runtime drift",
+      "state": "open",
+      "recorded_update": "2026-12-30T09:28:35Z",
+      "body_sha256": "32b5e56d22118a638d6e0faec4981caa1fa299863e115948476248435b239a99"
+    }
+  ],
+  "discussion": "https://github.com/AETHERXGLOBAL/execsurface/discussions/82#discussioncomment-20905343",
+  "scope": "Issue body digests identify the initial publication. Public discussions and intake pages are mutable. No personal data, private submissions or contact lists are included."
+}
