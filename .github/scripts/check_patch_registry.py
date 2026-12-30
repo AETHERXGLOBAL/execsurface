@@ -42,8 +42,13 @@ def verify(name, source):
     require(row is not None and row["yanked"] is False, f"{name} unavailable")
     prefix = f"{name}-{VERSION}"
     data = fetch(f"https://static.crates.io/crates/{name}/{prefix}.crate")
+    verify_archive(name, source, data, row["cksum"])
+
+
+def verify_archive(name, source, data, checksum):
+    prefix = f"{name}-{VERSION}"
     digest = hashlib.sha256(data).hexdigest()
-    require(digest == row["cksum"], f"{name} checksum")
+    require(digest == checksum, f"{name} checksum")
     directory = Path("crates") / ("execsurface-cli" if name == "execsurface" else name)
     with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as archive:
         names = archive.getnames()
@@ -60,6 +65,8 @@ def verify(name, source):
         require(vcs["path_in_vcs"] == directory.as_posix(), f"{name} source directory")
         package = tomllib.loads(read("Cargo.toml").decode())["package"]
         require((package["name"], package["version"]) == (name, VERSION), f"{name} manifest")
+        require(read(package["readme"]) == Path("CRATE_README.md").read_bytes(),
+                f"{name} packaged README")
         require(read("Cargo.toml.orig") == (directory / "Cargo.toml").read_bytes(),
                 f"{name} original manifest")
         expected = {p.relative_to(directory).as_posix() for p in (directory / "src").rglob("*.rs")}

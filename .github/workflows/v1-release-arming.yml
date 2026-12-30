@@ -175,8 +175,10 @@ jobs:
       - name: Confirm the packaged instructions across the workspace
         run: |
           set -euo pipefail
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/arm-package"
+          cargo package -p execsurface-model --locked
           python3 - <<'PY'
-          import json, subprocess, tarfile
+          import hashlib, json, os, runpy, subprocess
           from pathlib import Path
           metadata = json.loads(subprocess.check_output(["cargo", "metadata", "--no-deps", "--format-version", "1"]))
           crates = [p for p in metadata["packages"] if p["publish"] != []]
@@ -184,7 +186,9 @@ jobs:
           wanted = Path("CRATE_README.md").resolve()
           for crate in crates:
               assert (Path(crate["manifest_path"]).parent / crate["readme"]).resolve() == wanted
-          with tarfile.open("target/package/execsurface-model-1.0.1.crate") as archive:
-              assert archive.extractfile("execsurface-model-1.0.1/CRATE_README.md").read() == wanted.read_bytes()
-          print("PASS 8 package README bindings and exact dry-run archive contents")
+          data = (Path(os.environ["CARGO_TARGET_DIR"]) / "package/execsurface-model-1.0.1.crate").read_bytes()
+          source = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          verify = runpy.run_path(".github/scripts/check_patch_registry.py")["verify_archive"]
+          verify("execsurface-model", source, data, hashlib.sha256(data).hexdigest())
+          print("PASS 8 package README bindings and exact local package inspection")
           PY
