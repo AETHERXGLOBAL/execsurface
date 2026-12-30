@@ -1,0 +1,6 @@
+PASS rejected alpha
+PASS rejected branch-only
+PASS matching annotated release
+PASS rejected mismatched-commit
+PASS matching lightweight release
+PASS rejected missing-channel

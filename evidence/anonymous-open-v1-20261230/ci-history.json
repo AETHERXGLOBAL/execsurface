@@ -1,0 +1,1061 @@
+{
+  "repository": "AETHERXGLOBAL/execsurface",
+  "pull_request": 197,
+  "base": "08ded5f3d49318ea9f77bd746a7e564326ebc075",
+  "final_head": "fada6bf58f75a7ac943490471ef04ce4ff7c8f76",
+  "final_event": "pull_request",
+  "observed_test_merge": "5c5045c5c5645bcd5e58ec941010b7bb487df1ec",
+  "tree_entry_count": 970,
+  "merge_tree_matches_head": true,
+  "description": "Workflows indexed by pull request head. Job steps list only non-success outcomes including conditional skips. A successful workflow need not exercise every optional target. Test merges do not publish the candidate.",
+  "history": [
+    {
+      "pr_head": "25c22b5fb48b1fb23d6dd73b1bfe6183b2387c18",
+      "workflows": [
+        {
+          "id": 52700080222,
+          "workflow": "Stage-2 Final Internal Gate",
+          "conclusion": "failure",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52700080222",
+          "jobs": [
+            {
+              "id": 163097071051,
+              "name": "FINAL_INTERNAL_GATE / ubuntu-24.04",
+              "conclusion": "failure",
+              "steps": [
+                [
+                  "Anti-drift formatting gate",
+                  "failure"
+                ],
+                [
+                  "Anti-drift Clippy gate",
+                  "skipped"
+                ],
+                [
+                  "Replay R1 external falsification acceptance",
+                  "skipped"
+                ],
+                [
+                  "Replay R2 fd state-machine remediation",
+                  "skipped"
+                ],
+                [
+                  "Replay R3 object-identity authority",
+                  "skipped"
+                ],
+                [
+                  "Replay R4 CLI custody",
+                  "skipped"
+                ],
+                [
+                  "Replay R4 Action custody",
+                  "skipped"
+                ],
+                [
+                  "Replay R5 policy expressiveness",
+                  "skipped"
+                ],
+                [
+                  "Replay R6 CI trigger contract",
+                  "skipped"
+                ],
+                [
+                  "Replay R7 cross-gate destruction",
+                  "skipped"
+                ],
+                [
+                  "Execute R8 composed hostile corpus",
+                  "skipped"
+                ],
+                [
+                  "Execute post-R8 merge-authorization destruction",
+                  "skipped"
+                ],
+                [
+                  "Certify hardlink alias fail-closed boundary",
+                  "skipped"
+                ],
+                [
+                  "Full workspace qualification",
+                  "skipped"
+                ],
+                [
+                  "Lockfile integrity",
+                  "skipped"
+                ]
+              ]
+            },
+            {
+              "id": 163097071434,
+              "name": "FINAL_INTERNAL_GATE / ubuntu-22.04",
+              "conclusion": "failure",
+              "steps": [
+                [
+                  "Anti-drift formatting gate",
+                  "failure"
+                ],
+                [
+                  "Anti-drift Clippy gate",
+                  "skipped"
+                ],
+                [
+                  "Replay R1 external falsification acceptance",
+                  "skipped"
+                ],
+                [
+                  "Replay R2 fd state-machine remediation",
+                  "skipped"
+                ],
+                [
+                  "Replay R3 object-identity authority",
+                  "skipped"
+                ],
+                [
+                  "Replay R4 CLI custody",
+                  "skipped"
+                ],
+                [
+                  "Replay R4 Action custody",
+                  "skipped"
+                ],
+                [
+                  "Replay R5 policy expressiveness",
+                  "skipped"
+                ],
+                [
+                  "Replay R6 CI trigger contract",
+                  "skipped"
+                ],
+                [
+                  "Replay R7 cross-gate destruction",
+                  "skipped"
+                ],
+                [
+                  "Execute R8 composed hostile corpus",
+                  "skipped"
+                ],
+                [
+                  "Execute post-R8 merge-authorization destruction",
+                  "skipped"
+                ],
+                [
+                  "Certify hardlink alias fail-closed boundary",
+                  "skipped"
+                ],
+                [
+                  "Full workspace qualification",
+                  "skipped"
+                ],
+                [
+                  "Lockfile integrity",
+                  "skipped"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": 52700080204,
+          "workflow": "P8 A3 typed report prototype",
+          "conclusion": "failure",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52700080204",
+          "jobs": [
+            {
+              "id": 163097070957,
+              "name": "research-prototype",
+              "conclusion": "failure",
+              "steps": [
+                [
+                  "Format",
+                  "failure"
+                ],
+                [
+                  "Clippy",
+                  "skipped"
+                ],
+                [
+                  "R0-R3 typed report prototype",
+                  "skipped"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": 52700080246,
+          "workflow": "P8 A3 typed evidence output",
+          "conclusion": "failure",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52700080246",
+          "jobs": [
+            {
+              "id": 163097070831,
+              "name": "experimental-evidence-output",
+              "conclusion": "failure",
+              "steps": [
+                [
+                  "Static gates",
+                  "failure"
+                ],
+                [
+                  "Unit gates",
+                  "skipped"
+                ],
+                [
+                  "Build candidate",
+                  "skipped"
+                ],
+                [
+                  "E0 legacy no-flag raw shape",
+                  "skipped"
+                ],
+                [
+                  "E1 E2 same-run envelope and successful write semantics",
+                  "skipped"
+                ],
+                [
+                  "E3 malformed combinations and output failure fail explicitly",
+                  "skipped"
+                ],
+                [
+                  "E4 evidence-file privacy sentinel",
+                  "skipped"
+                ],
+                [
+                  "E6 Probity-style bounded consumer replay",
+                  "skipped"
+                ],
+                [
+                  "Retain bounded evidence",
+                  "failure"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": 52700080206,
+          "workflow": "Public Consumer Smoke",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52700080206",
+          "jobs": [
+            {
+              "id": 163097070807,
+              "name": "Exact crates.io install / locked",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163097071291,
+              "name": "Stable GitHub Action / v1 verdict contract",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163097071336,
+              "name": "Published release / no-Rust path",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52700080240,
+          "workflow": "Technical Evaluation Pack",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52700080240",
+          "jobs": [
+            {
+              "id": 163097071563,
+              "name": "crates.io PASS and controlled-drift REVIEW",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52700080184,
+          "workflow": "P9.3 Compatibility Contract",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52700080184",
+          "jobs": [
+            {
+              "id": 163097070936,
+              "name": "Candidate GitHub Action contract",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163097071250,
+              "name": "Alpha.5 baseline / CLI compatibility",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52700080156,
+          "workflow": "Adversarial Regression",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52700080156",
+          "jobs": [
+            {
+              "id": 163097070663,
+              "name": "Adversarial / ubuntu-22.04",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163097070930,
+              "name": "Adversarial / ubuntu-24.04",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52700080220,
+          "workflow": "V1 RC1 Internal Qualification",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52700080220",
+          "jobs": [
+            {
+              "id": 163097071166,
+              "name": "IQ3 / Alpha.6 <-> v1 semantic upgrade and rollback",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163097071452,
+              "name": "IQ2 / Destruction Round A",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163097071517,
+              "name": "IQ4 / Candidate source / ubuntu-24.04",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163097071579,
+              "name": "IQ4 / Candidate source / ubuntu-22.04",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163097071599,
+              "name": "IQ6 / Immutable v1 tag governance state",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163097071636,
+              "name": "IQ4 / Declared Rust 1.82 source floor",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163097071732,
+              "name": "IQ5 / Fixed performance characterization",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163097334220,
+              "name": "IQ8 / Destruction Round B",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52700080157,
+          "workflow": "CI",
+          "conclusion": "failure",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52700080157",
+          "jobs": [
+            {
+              "id": 163097070668,
+              "name": "Rust / Linux x86_64",
+              "conclusion": "failure",
+              "steps": [
+                [
+                  "Format",
+                  "failure"
+                ],
+                [
+                  "Clippy",
+                  "skipped"
+                ],
+                [
+                  "Tests",
+                  "skipped"
+                ],
+                [
+                  "Check internal observer snapshots",
+                  "skipped"
+                ],
+                [
+                  "Lockfile integrity",
+                  "skipped"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": 52700080207,
+          "workflow": "Ptrace Lifecycle Regression",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52700080207",
+          "jobs": [
+            {
+              "id": 163097070934,
+              "name": "pinned-m7-fd-source-compatibility",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163097071307,
+              "name": "bounded-exit-group-lifecycle",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163097071366,
+              "name": "pinned-casey-just-source-regression",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pr_head": "182dc9defedb0bc01c22fe141e89d444abdd1f85",
+      "workflows": [
+        {
+          "id": 52700310045,
+          "workflow": "Adversarial Regression",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52700310045",
+          "jobs": [
+            {
+              "id": 163097827521,
+              "name": "Adversarial / ubuntu-22.04",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163097827912,
+              "name": "Adversarial / ubuntu-24.04",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52700310223,
+          "workflow": "Technical Evaluation Pack",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52700310223",
+          "jobs": [
+            {
+              "id": 163097827824,
+              "name": "crates.io PASS and controlled-drift REVIEW",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52700310086,
+          "workflow": "P9.3 Compatibility Contract",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52700310086",
+          "jobs": [
+            {
+              "id": 163097827255,
+              "name": "Alpha.5 baseline / CLI compatibility",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163097827636,
+              "name": "Candidate GitHub Action contract",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52700310124,
+          "workflow": "V1 RC1 Internal Qualification",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52700310124",
+          "jobs": [
+            {
+              "id": 163097827370,
+              "name": "IQ5 / Fixed performance characterization",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163097827663,
+              "name": "IQ4 / Declared Rust 1.82 source floor",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163097827752,
+              "name": "IQ4 / Candidate source / ubuntu-24.04",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163097827813,
+              "name": "IQ2 / Destruction Round A",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163097827820,
+              "name": "IQ6 / Immutable v1 tag governance state",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163097827822,
+              "name": "IQ3 / Alpha.6 <-> v1 semantic upgrade and rollback",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163097827938,
+              "name": "IQ4 / Candidate source / ubuntu-22.04",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163098194306,
+              "name": "IQ8 / Destruction Round B",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52700310034,
+          "workflow": "P8 A3 typed report prototype",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52700310034",
+          "jobs": [
+            {
+              "id": 163097826921,
+              "name": "research-prototype",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52700310134,
+          "workflow": "Public Consumer Smoke",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52700310134",
+          "jobs": [
+            {
+              "id": 163097827725,
+              "name": "Published release / no-Rust path",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163097828032,
+              "name": "Exact crates.io install / locked",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163097828050,
+              "name": "Stable GitHub Action / v1 verdict contract",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52700310184,
+          "workflow": "CI",
+          "conclusion": "failure",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52700310184",
+          "jobs": [
+            {
+              "id": 163097827885,
+              "name": "Rust / Linux x86_64",
+              "conclusion": "failure",
+              "steps": [
+                [
+                  "Clippy",
+                  "failure"
+                ],
+                [
+                  "Tests",
+                  "skipped"
+                ],
+                [
+                  "Check internal observer snapshots",
+                  "skipped"
+                ],
+                [
+                  "Lockfile integrity",
+                  "skipped"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": 52700310062,
+          "workflow": "P8 A3 typed evidence output",
+          "conclusion": "failure",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52700310062",
+          "jobs": [
+            {
+              "id": 163097827360,
+              "name": "experimental-evidence-output",
+              "conclusion": "failure",
+              "steps": [
+                [
+                  "Static gates",
+                  "failure"
+                ],
+                [
+                  "Unit gates",
+                  "skipped"
+                ],
+                [
+                  "Build candidate",
+                  "skipped"
+                ],
+                [
+                  "E0 legacy no-flag raw shape",
+                  "skipped"
+                ],
+                [
+                  "E1 E2 same-run envelope and successful write semantics",
+                  "skipped"
+                ],
+                [
+                  "E3 malformed combinations and output failure fail explicitly",
+                  "skipped"
+                ],
+                [
+                  "E4 evidence-file privacy sentinel",
+                  "skipped"
+                ],
+                [
+                  "E6 Probity-style bounded consumer replay",
+                  "skipped"
+                ],
+                [
+                  "Retain bounded evidence",
+                  "failure"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": 52700310152,
+          "workflow": "Stage-2 Final Internal Gate",
+          "conclusion": "failure",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52700310152",
+          "jobs": [
+            {
+              "id": 163097827599,
+              "name": "FINAL_INTERNAL_GATE / ubuntu-22.04",
+              "conclusion": "failure",
+              "steps": [
+                [
+                  "Anti-drift Clippy gate",
+                  "failure"
+                ],
+                [
+                  "Replay R1 external falsification acceptance",
+                  "skipped"
+                ],
+                [
+                  "Replay R2 fd state-machine remediation",
+                  "skipped"
+                ],
+                [
+                  "Replay R3 object-identity authority",
+                  "skipped"
+                ],
+                [
+                  "Replay R4 CLI custody",
+                  "skipped"
+                ],
+                [
+                  "Replay R4 Action custody",
+                  "skipped"
+                ],
+                [
+                  "Replay R5 policy expressiveness",
+                  "skipped"
+                ],
+                [
+                  "Replay R6 CI trigger contract",
+                  "skipped"
+                ],
+                [
+                  "Replay R7 cross-gate destruction",
+                  "skipped"
+                ],
+                [
+                  "Execute R8 composed hostile corpus",
+                  "skipped"
+                ],
+                [
+                  "Execute post-R8 merge-authorization destruction",
+                  "skipped"
+                ],
+                [
+                  "Certify hardlink alias fail-closed boundary",
+                  "skipped"
+                ],
+                [
+                  "Full workspace qualification",
+                  "skipped"
+                ],
+                [
+                  "Lockfile integrity",
+                  "skipped"
+                ]
+              ]
+            },
+            {
+              "id": 163097828069,
+              "name": "FINAL_INTERNAL_GATE / ubuntu-24.04",
+              "conclusion": "failure",
+              "steps": [
+                [
+                  "Anti-drift Clippy gate",
+                  "failure"
+                ],
+                [
+                  "Replay R1 external falsification acceptance",
+                  "skipped"
+                ],
+                [
+                  "Replay R2 fd state-machine remediation",
+                  "skipped"
+                ],
+                [
+                  "Replay R3 object-identity authority",
+                  "skipped"
+                ],
+                [
+                  "Replay R4 CLI custody",
+                  "skipped"
+                ],
+                [
+                  "Replay R4 Action custody",
+                  "skipped"
+                ],
+                [
+                  "Replay R5 policy expressiveness",
+                  "skipped"
+                ],
+                [
+                  "Replay R6 CI trigger contract",
+                  "skipped"
+                ],
+                [
+                  "Replay R7 cross-gate destruction",
+                  "skipped"
+                ],
+                [
+                  "Execute R8 composed hostile corpus",
+                  "skipped"
+                ],
+                [
+                  "Execute post-R8 merge-authorization destruction",
+                  "skipped"
+                ],
+                [
+                  "Certify hardlink alias fail-closed boundary",
+                  "skipped"
+                ],
+                [
+                  "Full workspace qualification",
+                  "skipped"
+                ],
+                [
+                  "Lockfile integrity",
+                  "skipped"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": 52700310150,
+          "workflow": "Ptrace Lifecycle Regression",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52700310150",
+          "jobs": [
+            {
+              "id": 163097827398,
+              "name": "pinned-casey-just-source-regression",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163097827755,
+              "name": "bounded-exit-group-lifecycle",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163097827866,
+              "name": "pinned-m7-fd-source-compatibility",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pr_head": "fada6bf58f75a7ac943490471ef04ce4ff7c8f76",
+      "workflows": [
+        {
+          "id": 52700476946,
+          "workflow": "CI",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52700476946",
+          "jobs": [
+            {
+              "id": 163098388230,
+              "name": "Rust / Linux x86_64",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52700476887,
+          "workflow": "Technical Evaluation Pack",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52700476887",
+          "jobs": [
+            {
+              "id": 163098386996,
+              "name": "crates.io PASS and controlled-drift REVIEW",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52700476832,
+          "workflow": "P8 A3 typed evidence output",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52700476832",
+          "jobs": [
+            {
+              "id": 163098386401,
+              "name": "experimental-evidence-output",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52700476905,
+          "workflow": "Public Consumer Smoke",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52700476905",
+          "jobs": [
+            {
+              "id": 163098386875,
+              "name": "Published release / no-Rust path",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163098387098,
+              "name": "Exact crates.io install / locked",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163098387177,
+              "name": "Stable GitHub Action / v1 verdict contract",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52700476963,
+          "workflow": "P8 A3 typed report prototype",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52700476963",
+          "jobs": [
+            {
+              "id": 163098387107,
+              "name": "research-prototype",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52700476874,
+          "workflow": "Stage-2 Final Internal Gate",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52700476874",
+          "jobs": [
+            {
+              "id": 163098386977,
+              "name": "FINAL_INTERNAL_GATE / ubuntu-22.04",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163098387204,
+              "name": "FINAL_INTERNAL_GATE / ubuntu-24.04",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52700477250,
+          "workflow": "P9.3 Compatibility Contract",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52700477250",
+          "jobs": [
+            {
+              "id": 163098388422,
+              "name": "Candidate GitHub Action contract",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163098388681,
+              "name": "Alpha.5 baseline / CLI compatibility",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52700476978,
+          "workflow": "Adversarial Regression",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52700476978",
+          "jobs": [
+            {
+              "id": 163098387121,
+              "name": "Adversarial / ubuntu-24.04",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163098387572,
+              "name": "Adversarial / ubuntu-22.04",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52700476906,
+          "workflow": "V1 RC1 Internal Qualification",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52700476906",
+          "jobs": [
+            {
+              "id": 163098387337,
+              "name": "IQ4 / Declared Rust 1.82 source floor",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163098387494,
+              "name": "IQ3 / Alpha.6 <-> v1 semantic upgrade and rollback",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163098387554,
+              "name": "IQ2 / Destruction Round A",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163098387577,
+              "name": "IQ4 / Candidate source / ubuntu-22.04",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163098387600,
+              "name": "IQ5 / Fixed performance characterization",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163098387693,
+              "name": "IQ4 / Candidate source / ubuntu-24.04",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163098387720,
+              "name": "IQ6 / Immutable v1 tag governance state",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163098743731,
+              "name": "IQ8 / Destruction Round B",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52700476937,
+          "workflow": "Ptrace Lifecycle Regression",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52700476937",
+          "jobs": [
+            {
+              "id": 163098386878,
+              "name": "bounded-exit-group-lifecycle",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163098387301,
+              "name": "pinned-casey-just-source-regression",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163098387541,
+              "name": "pinned-m7-fd-source-compatibility",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

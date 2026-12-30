@@ -1,0 +1,125 @@
+{
+  "repository": "AETHERXGLOBAL/execsurface",
+  "tested_head": "fada6bf58f75a7ac943490471ef04ce4ff7c8f76",
+  "base": "08ded5f3d49318ea9f77bd746a7e564326ebc075",
+  "pull_request": 197,
+  "paths": "Repository relative. Excludes this manifest.",
+  "changed_source": [
+    {
+      "path": ".github/workflows/README.md",
+      "bytes": 1526,
+      "sha256": "056ae5aca22e38fc598a739fc8ad8f8926d24425a62469ff890ec4dca4873ab8",
+      "git_blob": "85f432935f58233f88a81a87834531394c6550ac"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 1300,
+      "sha256": "dc6b0edb2c136fd2578d04b0c054b85a07cc97bc48d5903863b32dc262d64eaa",
+      "git_blob": "57535e57205c287c5a8991faa1f22b34d3856840"
+    },
+    {
+      "path": ".github/workflows/public-consumer-smoke.yml",
+      "bytes": 9456,
+      "sha256": "4915796b35ff42c5e1f450cba87294ff0c3ea2bc5aaa5d80f8de6adfcbaa21c6",
+      "git_blob": "62d29dbc89bbfb09e2acd096a8d718dd376d1258"
+    },
+    {
+      "path": ".github/workflows/technical-evaluation.yml",
+      "bytes": 4193,
+      "sha256": "0ffb5a42c2d85d251689ed24253c75659158f1d8032a775473cd22ef6b1b7096",
+      "git_blob": "48c48485dce7a80a060457542c76491587c50021"
+    },
+    {
+      "path": "crates/execsurface-observe/src/anonymous_open.rs",
+      "bytes": 3636,
+      "sha256": "40adbf2706c17c12b1a6ef6a86aa8087b4bfd35dbd4636186cd5ec36b723c437",
+      "git_blob": "8926258d93aa70cf47e1b8a8da2480434dff0c10"
+    },
+    {
+      "path": "crates/execsurface-observe/src/bin/execsurface-fixture.rs",
+      "bytes": 19979,
+      "sha256": "ef5ef53a33a27a50956906b8cc1fb97b4e01bc0d48c2729b41eee0b6eb481129",
+      "git_blob": "492290f1a5c5000931927f9b46b731c491c9bef7"
+    },
+    {
+      "path": "crates/execsurface-observe/src/lib.rs",
+      "bytes": 24475,
+      "sha256": "13dc323eba4a3595919fc71bc6d12510766933a1b1d779e199c9507b5bee819f",
+      "git_blob": "f24ae73ba386a9372f4d533a2eebb0bca6d567d0"
+    },
+    {
+      "path": "crates/execsurface-observe/src/linux_ptrace.rs",
+      "bytes": 84594,
+      "sha256": "b0d6f95b380cb4a37d56d2495ac2789395819ab8de277d8536309ff0fa5db9f4",
+      "git_blob": "7a48c95890a97a0a4c96d9e1d42251bd20833c6c"
+    },
+    {
+      "path": "crates/execsurface-observe/tests/anonymous_open_contract.rs",
+      "bytes": 3932,
+      "sha256": "c32b5c6f6ce6e0a6dfc63d1ac53318d5e936a7bfcf93270979ac5fe634504e02",
+      "git_blob": "f887aaa619e601cb1b404585c22283ef370e32e5"
+    },
+    {
+      "path": "crates/execsurface-observe/tests/anonymous_open_snapshots.rs",
+      "bytes": 4301,
+      "sha256": "28a54eeb89d8407ef7cc434f7b50f5e9e8d2e886dd1efe70be6c250e4a3c331d",
+      "git_blob": "9236361d43957b0226f049fffb2b0e79fcbb5c83"
+    },
+    {
+      "path": "crates/execsurface-policy/src/lib.rs",
+      "bytes": 34077,
+      "sha256": "0ebe61c06c1787c363e859ec844eb186cd78704a62a2837a11e3cc4f89713d15",
+      "git_blob": "61c75fab2f0447491df0c1afbe09adeb1d1004d1"
+    },
+    {
+      "path": "docs/TROUBLESHOOTING.md",
+      "bytes": 6664,
+      "sha256": "13f58650dcca26d6af2135be3dc6b1727fcb495332c0e111542c727d96f4a834",
+      "git_blob": "c1fd50610d650f3bb0a7de58989d4638ce6cc41d"
+    },
+    {
+      "path": "scripts/resolve-public-v1.sh",
+      "bytes": 739,
+      "sha256": "bc4e251bc6903036474287484b9b1557dd379ecda24f693c36380305dbac2869",
+      "git_blob": "19bd16831c412625e9c0fc2f559e4d713e0735b2"
+    },
+    {
+      "path": "scripts/test-public-v1.sh",
+      "bytes": 1402,
+      "sha256": "618d8726e753cba3bf5c8f0b04c4e79d28a2dca47c54e19d130af4b38f1e2012",
+      "git_blob": "9642155e1a3fab52de65c27d9794a73882bf3e42"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "evidence/anonymous-open-v1-20261230/README.md",
+      "bytes": 5076,
+      "sha256": "1f84160b894b9a4393782d9a96f83202e4785ecea4812ce91405ef6d5bdc3b84",
+      "git_blob": "52125e0538e3ef3c9b2886b0aa920d8760f4c91c"
+    },
+    {
+      "path": "evidence/anonymous-open-v1-20261230/ci-history.json",
+      "bytes": 32355,
+      "sha256": "3947af04ac1ec8cfd3bc6761d60d5b64941b90fe122545dbdb21b31c32651ab0",
+      "git_blob": "03b67d6a37da0e94f18550e132e48ae2642258a6"
+    },
+    {
+      "path": "evidence/anonymous-open-v1-20261230/observer-job.json",
+      "bytes": 6494,
+      "sha256": "cb7d201dff1c84b1140a8d3aef454a3a6acc69cad28c453a1c6148302f3a6817",
+      "git_blob": "7d9e353fb82c8639a35617b4967f80b54e6b6733"
+    },
+    {
+      "path": "evidence/anonymous-open-v1-20261230/resolver.log",
+      "bytes": 174,
+      "sha256": "13ab0006257f0d9e9d361855287f375d1c8bb3116b3d4ca0537a32f9c249106f",
+      "git_blob": "7e13c241b55c0bf725f8857ead7c4b5da4bb0447"
+    },
+    {
+      "path": "evidence/anonymous-open-v1-20261230/selected-jobs.json",
+      "bytes": 3422,
+      "sha256": "95810459f53ae5fa66e24107196785cc42c29f4974aa7c12b6f4518c128d17b5",
+      "git_blob": "69781ae76df9ddc562a4673c81602a2d5c9b3a0d"
+    }
+  ]
+}
