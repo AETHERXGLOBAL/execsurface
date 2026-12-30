@@ -68,14 +68,11 @@ body:
     validations:
       required: true
 
-  - type: dropdown
+  - type: input
     id: doctor
     attributes:
       label: execsurface doctor
-      options:
-        - PASS
-        - FAIL / unsupported
-        - Did not reach doctor
+      description: Enter the observed result (PASS or FAIL / unsupported). If you stopped earlier, enter Did not reach doctor.
     validations:
       required: true
 
