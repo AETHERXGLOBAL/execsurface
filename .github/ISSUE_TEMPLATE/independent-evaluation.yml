@@ -6,11 +6,14 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thank you for evaluating ExecSurface independently.
+        Keep your first result before troubleshooting. Use a disposable copy of a trusted project.
+        If setup stopped early, [a short note on #118](https://github.com/AETHERXGLOBAL/execsurface/issues/118) is welcome.
+        For help choosing a baseline, use [the integration form](https://github.com/AETHERXGLOBAL/execsurface/issues/new?template=adoption-integration.yml).
+        For sensitive reports, follow [the security policy](https://github.com/AETHERXGLOBAL/execsurface/blob/main/SECURITY.md).
 
         Please report the result as observed. PASS, REVIEW, BLOCK, ERROR, PARTIAL, unsupported-environment, performance concerns, false positives, false negatives, and usability failures are all useful evidence.
 
-        Do not include secrets, credentials, private source code, environment values, file contents, stdin, or network payloads.
+        Do not include secrets, credentials, private source code, environment values, file contents, stdin, raw traces, private paths, unrestricted command arguments or network payloads.
 
   - type: checkboxes
     id: independence
@@ -20,6 +23,14 @@ body:
       options:
         - label: I initiated and executed this evaluation independently, without AETHER X operating the test for me.
           required: true
+
+  - type: textarea
+    id: first_attempt
+    attributes:
+      label: First outcome and relationship
+      description: Give your first result before any fixes, who chose the workload, any affiliation or prior assistance, and whether this was a real task or an example. Keep later retries separate.
+    validations:
+      required: true
 
   - type: input
     id: project
@@ -34,7 +45,8 @@ body:
     id: version
     attributes:
       label: ExecSurface version
-      placeholder: 0.1.0-alpha.3
+      description: Include the exact version or revision and how you installed it.
+      placeholder: "1.0.1 from crates.io"
     validations:
       required: true
 
@@ -51,6 +63,7 @@ body:
     id: command
     attributes:
       label: Command evaluated
+      description: Redact sensitive arguments. If setup failed, state which step stopped.
       render: shell
     validations:
       required: true
@@ -62,6 +75,7 @@ body:
       options:
         - PASS
         - FAIL / unsupported
+        - Did not reach doctor
     validations:
       required: true
 
@@ -69,7 +83,7 @@ body:
     id: baseline
     attributes:
       label: Baseline learn result
-      description: Include whether learning completed and whether evidence was complete.
+      description: Describe completeness and how you reviewed and accepted the baseline. If you stopped earlier, say so.
     validations:
       required: true
 
@@ -77,7 +91,7 @@ body:
     id: unchanged
     attributes:
       label: Two unchanged checks
-      description: Report verdict, finding count, and completeness for each run.
+      description: Separate target status from observer verdict, code, findings and completeness for each run. If skipped, explain why.
       placeholder: |
         Check 1: PASS, 0 findings, complete
         Check 2: PASS, 0 findings, complete
@@ -88,7 +102,7 @@ body:
     id: drift
     attributes:
       label: Controlled drift result
-      description: Describe the deliberate runtime change and whether ExecSurface surfaced it.
+      description: Describe the deliberate runtime change and whether ExecSurface surfaced it. If skipped, explain why.
     validations:
       required: true
 
@@ -104,7 +118,7 @@ body:
     id: reproduce
     attributes:
       label: Reproduction notes
-      description: Provide enough non-sensitive detail for another developer to reproduce the result.
+      description: Include the workload revision and a redacted public run link if available. Describe friction, privacy impact and fit.
     validations:
       required: true
 
