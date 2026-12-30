@@ -70,7 +70,7 @@ fn successful_anonymous_open_retains_the_write_but_cannot_authorize_a_surface() 
     for code in [ANONYMOUS, DIVERGENCE] {
         assert!(raw.warnings.iter().any(|warning| warning.code == code));
     }
-    // Keep the kernel path attributed to the returned fd, not the directory.
+    // The write must retain a kernel object path beneath the lexical directory.
     assert!(raw.events.iter().any(|event| matches!(
         &event.kind,
         RawEventKind::FileDescriptorAccess {
@@ -84,7 +84,8 @@ fn successful_anonymous_open_retains_the_write_but_cannot_authorize_a_surface() 
 #[test]
 fn failed_anonymous_attempt_retains_intent_without_a_success_warning() {
     let dir = workspace("missing");
-    let result = trace("anonymous-open-missing", &dir.join("absent"), libc::O_TMPFILE);
+    let missing = dir.join("absent");
+    let result = trace("anonymous-open-missing", &missing, libc::O_TMPFILE);
     fs::remove_dir(&dir).expect("missing path must remain absent");
     assert_complete(&result);
 }
