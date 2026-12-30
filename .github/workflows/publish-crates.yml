@@ -76,6 +76,10 @@ jobs:
           publish_one execsurface-report
           publish_one execsurface
 
+      - name: Verify eight archive checksums, source revisions and Rust files
+        if: inputs.release_tag == 'v1.0.1'
+        run: python3 .github/scripts/check_patch_registry.py verify
+
       - name: Prove zero-contact registry install
         run: |
           set -euo pipefail

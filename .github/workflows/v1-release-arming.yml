@@ -15,6 +15,7 @@ on:
       - 'docs/release/V1_0_0_RELEASE_DECISION.md'
       - '.github/workflows/v1-release-arming.yml'
       - '.github/scripts/release_contract.py'
+      - '.github/scripts/check_patch_registry.py'
       - '.github/scripts/verify_tag_ruleset.py'
       - '.github/workflows/promote-release.yml'
       - '.github/workflows/release.yml'
@@ -165,3 +166,6 @@ jobs:
           grep -F 'publish_one execsurface-report' .github/workflows/publish-crates.yml
           grep -F 'publish_one execsurface' .github/workflows/publish-crates.yml
           grep -F 'cargo install execsurface --version "=$version" --locked' .github/workflows/publish-crates.yml
+
+      - name: Check all patch versions against the public crates.io index
+        run: python3 .github/scripts/check_patch_registry.py preflight
