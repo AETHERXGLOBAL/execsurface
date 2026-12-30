@@ -1,0 +1,1105 @@
+{
+  "repository": "AETHERXGLOBAL/execsurface",
+  "pull_request": 198,
+  "head": "6c1d517bd51f339c800399919b576e3ba6fdec2b",
+  "base": "83b37334462a7f6f0d032520d28cb5e84afff23b",
+  "test_merge": "5a3309a5b56f2d0c499a69152e5cd661aac40c44",
+  "tree": "097dbcde2cef2d693e52a6d6eddd58568d53c695",
+  "entries": 976,
+  "blobs": 842,
+  "identical_recursive_trees": true,
+  "selected_blobs": 51,
+  "changes": [
+    [
+      ".github/scripts/check_patch_registry.py",
+      "added",
+      109,
+      0
+    ],
+    [
+      ".github/workflows/publish-crates.yml",
+      "modified",
+      22,
+      7
+    ],
+    [
+      ".github/workflows/release.yml",
+      "modified",
+      99,
+      34
+    ],
+    [
+      ".github/workflows/v1-r1-release-control-plane.yml",
+      "modified",
+      38,
+      13
+    ],
+    [
+      ".github/workflows/v1-rc1-internal-qualification.yml",
+      "modified",
+      46,
+      30
+    ],
+    [
+      ".github/workflows/v1-release-arming.yml",
+      "modified",
+      89,
+      17
+    ],
+    [
+      ".release/release-request.json",
+      "modified",
+      3,
+      3
+    ],
+    [
+      "CRATE_README.md",
+      "added",
+      28,
+      0
+    ],
+    [
+      "Cargo.toml",
+      "modified",
+      1,
+      1
+    ],
+    [
+      "action/release-tag.txt",
+      "modified",
+      1,
+      1
+    ],
+    [
+      "crates/execsurface-cli/tests/alpha6_productization_gate.rs",
+      "modified",
+      13,
+      7
+    ],
+    [
+      "crates/execsurface-cli/tests/v1_internal_destruction_b.rs",
+      "modified",
+      74,
+      36
+    ],
+    [
+      "crates/execsurface-cli/tests/v1_internal_rc1.rs",
+      "modified",
+      33,
+      22
+    ],
+    [
+      "crates/execsurface-cli/tests/v1_release_control_plane.rs",
+      "modified",
+      35,
+      26
+    ],
+    [
+      "docs/release/V1_0_1_RELEASE_DECISION.md",
+      "added",
+      18,
+      0
+    ],
+    [
+      "docs/releases/v1.0.1.md",
+      "added",
+      24,
+      0
+    ]
+  ],
+  "prior_ref_commits": {
+    "v1": "e70169b959f2163715090c371335fa6c5591e3e4",
+    "v1.0.0": "e70169b959f2163715090c371335fa6c5591e3e4"
+  },
+  "ruleset": 24717518,
+  "scan_open_alerts_on_test_merge": 0,
+  "checks": [
+    [
+      163122887696,
+      "IQ8 / Destruction Round B",
+      "success"
+    ],
+    [
+      163122738024,
+      "CodeQL",
+      "success"
+    ],
+    [
+      163122462137,
+      "crates.io packaging and lockfile gate",
+      "success"
+    ],
+    [
+      163122461469,
+      "IQ3 / Alpha.6 <-> v1 semantic upgrade and rollback",
+      "success"
+    ],
+    [
+      163122461450,
+      "IQ2 / Destruction Round A",
+      "success"
+    ],
+    [
+      163122461429,
+      "IQ4 / Candidate source / ubuntu-22.04",
+      "success"
+    ],
+    [
+      163122461379,
+      "IQ6 / Immutable v1 tag governance state",
+      "success"
+    ],
+    [
+      163122461361,
+      "IQ5 / Fixed performance characterization",
+      "success"
+    ],
+    [
+      163122461310,
+      "IQ4 / Candidate source / ubuntu-24.04",
+      "success"
+    ],
+    [
+      163122461304,
+      "IQ4 / Declared Rust 1.82 source floor",
+      "success"
+    ],
+    [
+      163122461272,
+      "Candidate GitHub Action contract",
+      "success"
+    ],
+    [
+      163122461126,
+      "Alpha.6 public binary / Ubuntu 24.04",
+      "success"
+    ],
+    [
+      163122461111,
+      "Alpha.6 crates.io local build / ubuntu-22.04",
+      "success"
+    ],
+    [
+      163122461043,
+      "Retained Alpha.6 binary incompatibility / Ubuntu 22.04",
+      "success"
+    ],
+    [
+      163122461042,
+      "Declared Rust 1.82 source floor",
+      "success"
+    ],
+    [
+      163122461007,
+      "Stable registry packaging preflight",
+      "success"
+    ],
+    [
+      163122460996,
+      "Alpha.6 crates.io local build / ubuntu-24.04",
+      "success"
+    ],
+    [
+      163122460983,
+      "Stable v1 release request contract",
+      "success"
+    ],
+    [
+      163122460842,
+      "Alpha.5 baseline / CLI compatibility",
+      "success"
+    ],
+    [
+      163122460736,
+      "Published stable-v1 contract / classifier regression",
+      "success"
+    ],
+    [
+      163122460729,
+      "Frozen contract sentinels",
+      "success"
+    ],
+    [
+      163122460649,
+      "Published release / no-Rust path",
+      "success"
+    ],
+    [
+      163122460611,
+      "Release classifier and workflow contract",
+      "success"
+    ],
+    [
+      163122460593,
+      "Immutable v1 tag governance",
+      "success"
+    ],
+    [
+      163122460519,
+      "Exact crates.io install / locked",
+      "success"
+    ],
+    [
+      163122460492,
+      "Source onboarding contract",
+      "success"
+    ],
+    [
+      163122460469,
+      "FINAL_INTERNAL_GATE / ubuntu-24.04",
+      "success"
+    ],
+    [
+      163122460400,
+      "Stable GitHub Action / v1 verdict contract",
+      "success"
+    ],
+    [
+      163122460362,
+      "Published v1 tag/channel source identity",
+      "success"
+    ],
+    [
+      163122460316,
+      "crates.io exact Alpha.6 / first-run path",
+      "success"
+    ],
+    [
+      163122460195,
+      "Adversarial / ubuntu-24.04",
+      "success"
+    ],
+    [
+      163122460187,
+      "Public binary / first-run path",
+      "success"
+    ],
+    [
+      163122460059,
+      "Stable @v0.1 / custody and verdict contract",
+      "success"
+    ],
+    [
+      163122459866,
+      "crates.io PASS and controlled-drift REVIEW",
+      "success"
+    ],
+    [
+      163122459846,
+      "FINAL_INTERNAL_GATE / ubuntu-22.04",
+      "success"
+    ],
+    [
+      163122459842,
+      "Rust / Linux x86_64",
+      "success"
+    ],
+    [
+      163122459802,
+      "Adversarial / ubuntu-22.04",
+      "success"
+    ],
+    [
+      163122457778,
+      "Analyze (python)",
+      "success"
+    ],
+    [
+      163122457716,
+      "Analyze (actions)",
+      "success"
+    ],
+    [
+      163122457569,
+      "Analyze (c-cpp)",
+      "success"
+    ],
+    [
+      163122457163,
+      "Analyze (rust)",
+      "success"
+    ]
+  ],
+  "runs": [
+    {
+      "id": 52707829313,
+      "name": "V1 RC1 Internal Qualification",
+      "event": "pull_request",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52707829313",
+      "head": "6c1d517bd51f339c800399919b576e3ba6fdec2b",
+      "created_at": "2026-12-30T08:00:57Z",
+      "updated_at": "2026-12-30T08:02:33Z",
+      "jobs": [
+        {
+          "id": 163122461304,
+          "name": "IQ4 / Declared Rust 1.82 source floor",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:00:59Z",
+          "completed_at": "2026-12-30T08:01:15Z",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "non_success_steps": []
+        },
+        {
+          "id": 163122461310,
+          "name": "IQ4 / Candidate source / ubuntu-24.04",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:01:00Z",
+          "completed_at": "2026-12-30T08:01:19Z",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "non_success_steps": []
+        },
+        {
+          "id": 163122461361,
+          "name": "IQ5 / Fixed performance characterization",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:01:00Z",
+          "completed_at": "2026-12-30T08:01:49Z",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "non_success_steps": []
+        },
+        {
+          "id": 163122461379,
+          "name": "IQ6 / Immutable v1 tag governance state",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:00:59Z",
+          "completed_at": "2026-12-30T08:01:08Z",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "non_success_steps": []
+        },
+        {
+          "id": 163122461429,
+          "name": "IQ4 / Candidate source / ubuntu-22.04",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:01:04Z",
+          "completed_at": "2026-12-30T08:01:44Z",
+          "labels": [
+            "ubuntu-22.04"
+          ],
+          "non_success_steps": []
+        },
+        {
+          "id": 163122461450,
+          "name": "IQ2 / Destruction Round A",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:00:59Z",
+          "completed_at": "2026-12-30T08:01:21Z",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "non_success_steps": []
+        },
+        {
+          "id": 163122461469,
+          "name": "IQ3 / Alpha.6 <-> v1 semantic upgrade and rollback",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:01:00Z",
+          "completed_at": "2026-12-30T08:01:41Z",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "non_success_steps": []
+        },
+        {
+          "id": 163122887696,
+          "name": "IQ8 / Destruction Round B",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:01:51Z",
+          "completed_at": "2026-12-30T08:02:32Z",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "non_success_steps": []
+        }
+      ]
+    },
+    {
+      "id": 52707829225,
+      "name": "V1-R0 Stable Contract Freeze",
+      "event": "pull_request",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52707829225",
+      "head": "6c1d517bd51f339c800399919b576e3ba6fdec2b",
+      "created_at": "2026-12-30T08:00:57Z",
+      "updated_at": "2026-12-30T08:01:21Z",
+      "jobs": [
+        {
+          "id": 163122460729,
+          "name": "Frozen contract sentinels",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:01:00Z",
+          "completed_at": "2026-12-30T08:01:20Z",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "non_success_steps": []
+        },
+        {
+          "id": 163122460996,
+          "name": "Alpha.6 crates.io local build / ubuntu-24.04",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:00:59Z",
+          "completed_at": "2026-12-30T08:01:14Z",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "non_success_steps": []
+        },
+        {
+          "id": 163122461042,
+          "name": "Declared Rust 1.82 source floor",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:01:00Z",
+          "completed_at": "2026-12-30T08:01:18Z",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "non_success_steps": []
+        },
+        {
+          "id": 163122461043,
+          "name": "Retained Alpha.6 binary incompatibility / Ubuntu 22.04",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:01:04Z",
+          "completed_at": "2026-12-30T08:01:08Z",
+          "labels": [
+            "ubuntu-22.04"
+          ],
+          "non_success_steps": []
+        },
+        {
+          "id": 163122461111,
+          "name": "Alpha.6 crates.io local build / ubuntu-22.04",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:01:02Z",
+          "completed_at": "2026-12-30T08:01:18Z",
+          "labels": [
+            "ubuntu-22.04"
+          ],
+          "non_success_steps": []
+        },
+        {
+          "id": 163122461126,
+          "name": "Alpha.6 public binary / Ubuntu 24.04",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:01:00Z",
+          "completed_at": "2026-12-30T08:01:09Z",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "non_success_steps": []
+        }
+      ]
+    },
+    {
+      "id": 52707829215,
+      "name": "V1 Stable Release Arming Gate",
+      "event": "pull_request",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52707829215",
+      "head": "6c1d517bd51f339c800399919b576e3ba6fdec2b",
+      "created_at": "2026-12-30T08:00:57Z",
+      "updated_at": "2026-12-30T08:01:18Z",
+      "jobs": [
+        {
+          "id": 163122460593,
+          "name": "Immutable v1 tag governance",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:00:59Z",
+          "completed_at": "2026-12-30T08:01:07Z",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "non_success_steps": []
+        },
+        {
+          "id": 163122460983,
+          "name": "Stable v1 release request contract",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:00:59Z",
+          "completed_at": "2026-12-30T08:01:09Z",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "non_success_steps": []
+        },
+        {
+          "id": 163122461007,
+          "name": "Stable registry packaging preflight",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:00:59Z",
+          "completed_at": "2026-12-30T08:01:17Z",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "non_success_steps": []
+        }
+      ]
+    },
+    {
+      "id": 52707829157,
+      "name": "P9.3 Compatibility Contract",
+      "event": "pull_request",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52707829157",
+      "head": "6c1d517bd51f339c800399919b576e3ba6fdec2b",
+      "created_at": "2026-12-30T08:00:57Z",
+      "updated_at": "2026-12-30T08:01:51Z",
+      "jobs": [
+        {
+          "id": 163122460842,
+          "name": "Alpha.5 baseline / CLI compatibility",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:00:59Z",
+          "completed_at": "2026-12-30T08:01:31Z",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "non_success_steps": []
+        },
+        {
+          "id": 163122461272,
+          "name": "Candidate GitHub Action contract",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:00:59Z",
+          "completed_at": "2026-12-30T08:01:50Z",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "non_success_steps": []
+        }
+      ]
+    },
+    {
+      "id": 52707829076,
+      "name": "V1-R1 Release Control Plane",
+      "event": "pull_request",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52707829076",
+      "head": "6c1d517bd51f339c800399919b576e3ba6fdec2b",
+      "created_at": "2026-12-30T08:00:57Z",
+      "updated_at": "2026-12-30T08:01:18Z",
+      "jobs": [
+        {
+          "id": 163122460362,
+          "name": "Published v1 tag/channel source identity",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:00:59Z",
+          "completed_at": "2026-12-30T08:01:05Z",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "non_success_steps": []
+        },
+        {
+          "id": 163122460611,
+          "name": "Release classifier and workflow contract",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:00:59Z",
+          "completed_at": "2026-12-30T08:01:17Z",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "non_success_steps": []
+        },
+        {
+          "id": 163122460736,
+          "name": "Published stable-v1 contract / classifier regression",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:00:59Z",
+          "completed_at": "2026-12-30T08:01:06Z",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "non_success_steps": []
+        }
+      ]
+    },
+    {
+      "id": 52707829059,
+      "name": "Public Consumer Smoke",
+      "event": "pull_request",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52707829059",
+      "head": "6c1d517bd51f339c800399919b576e3ba6fdec2b",
+      "created_at": "2026-12-30T08:00:57Z",
+      "updated_at": "2026-12-30T08:01:21Z",
+      "jobs": [
+        {
+          "id": 163122460400,
+          "name": "Stable GitHub Action / v1 verdict contract",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:00:59Z",
+          "completed_at": "2026-12-30T08:01:16Z",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "non_success_steps": []
+        },
+        {
+          "id": 163122460519,
+          "name": "Exact crates.io install / locked",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:01:00Z",
+          "completed_at": "2026-12-30T08:01:21Z",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "non_success_steps": []
+        },
+        {
+          "id": 163122460649,
+          "name": "Published release / no-Rust path",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:01:00Z",
+          "completed_at": "2026-12-30T08:01:17Z",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "non_success_steps": []
+        }
+      ]
+    },
+    {
+      "id": 52707829029,
+      "name": "Registry Packaging Gate",
+      "event": "pull_request",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52707829029",
+      "head": "6c1d517bd51f339c800399919b576e3ba6fdec2b",
+      "created_at": "2026-12-30T08:00:57Z",
+      "updated_at": "2026-12-30T08:01:34Z",
+      "jobs": [
+        {
+          "id": 163122462137,
+          "name": "crates.io packaging and lockfile gate",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:00:59Z",
+          "completed_at": "2026-12-30T08:01:34Z",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "non_success_steps": []
+        }
+      ]
+    },
+    {
+      "id": 52707828976,
+      "name": "Technical Evaluation Pack",
+      "event": "pull_request",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52707828976",
+      "head": "6c1d517bd51f339c800399919b576e3ba6fdec2b",
+      "created_at": "2026-12-30T08:00:57Z",
+      "updated_at": "2026-12-30T08:01:26Z",
+      "jobs": [
+        {
+          "id": 163122459866,
+          "name": "crates.io PASS and controlled-drift REVIEW",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:01:00Z",
+          "completed_at": "2026-12-30T08:01:25Z",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "non_success_steps": []
+        }
+      ]
+    },
+    {
+      "id": 52707828967,
+      "name": "Stage-2 Final Internal Gate",
+      "event": "pull_request",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52707828967",
+      "head": "6c1d517bd51f339c800399919b576e3ba6fdec2b",
+      "created_at": "2026-12-30T08:00:57Z",
+      "updated_at": "2026-12-30T08:02:06Z",
+      "jobs": [
+        {
+          "id": 163122459846,
+          "name": "FINAL_INTERNAL_GATE / ubuntu-22.04",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:01:04Z",
+          "completed_at": "2026-12-30T08:02:05Z",
+          "labels": [
+            "ubuntu-22.04"
+          ],
+          "non_success_steps": []
+        },
+        {
+          "id": 163122460469,
+          "name": "FINAL_INTERNAL_GATE / ubuntu-24.04",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:00:59Z",
+          "completed_at": "2026-12-30T08:01:39Z",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "non_success_steps": []
+        }
+      ]
+    },
+    {
+      "id": 52707828951,
+      "name": "Alpha.6 Productization Gate",
+      "event": "pull_request",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52707828951",
+      "head": "6c1d517bd51f339c800399919b576e3ba6fdec2b",
+      "created_at": "2026-12-30T08:00:57Z",
+      "updated_at": "2026-12-30T08:01:24Z",
+      "jobs": [
+        {
+          "id": 163122460059,
+          "name": "Stable @v0.1 / custody and verdict contract",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:00:59Z",
+          "completed_at": "2026-12-30T08:01:13Z",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "non_success_steps": []
+        },
+        {
+          "id": 163122460187,
+          "name": "Public binary / first-run path",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:00:59Z",
+          "completed_at": "2026-12-30T08:01:10Z",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "non_success_steps": []
+        },
+        {
+          "id": 163122460316,
+          "name": "crates.io exact Alpha.6 / first-run path",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:00:59Z",
+          "completed_at": "2026-12-30T08:01:23Z",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "non_success_steps": []
+        },
+        {
+          "id": 163122460492,
+          "name": "Source onboarding contract",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:00:59Z",
+          "completed_at": "2026-12-30T08:01:20Z",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "non_success_steps": []
+        }
+      ]
+    },
+    {
+      "id": 52707828920,
+      "name": "Adversarial Regression",
+      "event": "pull_request",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52707828920",
+      "head": "6c1d517bd51f339c800399919b576e3ba6fdec2b",
+      "created_at": "2026-12-30T08:00:57Z",
+      "updated_at": "2026-12-30T08:01:42Z",
+      "jobs": [
+        {
+          "id": 163122459802,
+          "name": "Adversarial / ubuntu-22.04",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:01:03Z",
+          "completed_at": "2026-12-30T08:01:35Z",
+          "labels": [
+            "ubuntu-22.04"
+          ],
+          "non_success_steps": []
+        },
+        {
+          "id": 163122460195,
+          "name": "Adversarial / ubuntu-24.04",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:00:59Z",
+          "completed_at": "2026-12-30T08:01:41Z",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "non_success_steps": []
+        }
+      ]
+    },
+    {
+      "id": 52707828903,
+      "name": "CI",
+      "event": "pull_request",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52707828903",
+      "head": "6c1d517bd51f339c800399919b576e3ba6fdec2b",
+      "created_at": "2026-12-30T08:00:57Z",
+      "updated_at": "2026-12-30T08:01:40Z",
+      "jobs": [
+        {
+          "id": 163122459842,
+          "name": "Rust / Linux x86_64",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:00:59Z",
+          "completed_at": "2026-12-30T08:01:39Z",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "non_success_steps": []
+        }
+      ]
+    },
+    {
+      "id": 52707826089,
+      "name": "PR #198",
+      "event": "dynamic",
+      "conclusion": "success",
+      "status": "completed",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52707826089",
+      "head": "6c1d517bd51f339c800399919b576e3ba6fdec2b",
+      "created_at": "2026-12-30T08:00:56Z",
+      "updated_at": "2026-12-30T08:08:29Z",
+      "jobs": [
+        {
+          "id": 163122457163,
+          "name": "Analyze (rust)",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:01:04Z",
+          "completed_at": "2026-12-30T08:08:28Z",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "non_success_steps": []
+        },
+        {
+          "id": 163122457569,
+          "name": "Analyze (c-cpp)",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:01:03Z",
+          "completed_at": "2026-12-30T08:01:44Z",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "non_success_steps": []
+        },
+        {
+          "id": 163122457716,
+          "name": "Analyze (actions)",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:01:03Z",
+          "completed_at": "2026-12-30T08:01:39Z",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "non_success_steps": []
+        },
+        {
+          "id": 163122457778,
+          "name": "Analyze (python)",
+          "conclusion": "success",
+          "status": "completed",
+          "started_at": "2026-12-30T08:01:03Z",
+          "completed_at": "2026-12-30T08:01:47Z",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "non_success_steps": []
+        }
+      ]
+    }
+  ],
+  "selected_log_lines": {
+    "163122461007": [
+      "5a3309a5b56f2d0c499a69152e5cd661aac40c44",
+      "warning: aborting upload due to dry run",
+      "AVAILABLE execsurface-model 1.0.1",
+      "AVAILABLE execsurface-observe 1.0.1",
+      "AVAILABLE execsurface-normalize 1.0.1",
+      "AVAILABLE execsurface-baseline 1.0.1",
+      "AVAILABLE execsurface-diff 1.0.1",
+      "AVAILABLE execsurface-policy 1.0.1",
+      "AVAILABLE execsurface-report 1.0.1",
+      "AVAILABLE execsurface 1.0.1",
+      "VERIFIED execsurface-model 1.0.1 29dbdee577baaa5f627a5311377d5bec58d16c4ee3f915dd85f1e024ad660aad 11022 5a3309a5b56f2d0c499a69152e5cd661aac40c44 3",
+      "PASS 8 package README bindings and exact local package inspection"
+    ],
+    "163122460593": [
+      "{\"protected\": true, \"ruleset_id\": 24717518, \"ruleset_name\": \"Protect immutable v1 releases\", \"tag\": \"v1.0.0\"}",
+      "{\"protected\": true, \"ruleset_id\": 24717518, \"ruleset_name\": \"Protect immutable v1 releases\", \"tag\": \"v1.0.1\"}"
+    ],
+    "163122461469": [
+      "ExecSurface: PASS",
+      "ExecSurface: REVIEW",
+      "VERIFIED stable.lock PASS=0 REVIEW=10 unchanged",
+      "ExecSurface: PASS",
+      "ExecSurface: REVIEW",
+      "VERIFIED candidate.lock PASS=0 REVIEW=10 unchanged",
+      "execsurface-v0.1.0-alpha.6-x86_64-unknown-linux-gnu.tar.gz: OK",
+      "ExecSurface: PASS",
+      "ExecSurface: REVIEW",
+      "ExecSurface: PASS"
+    ],
+    "163122460842": [
+      "compatibility_source=execsurface 0.1.0-alpha.5",
+      "execsurface: baseline and candidate are not comparable; normalization.profile_version baseline=3 candidate=4",
+      "execsurface: baseline and candidate are not comparable; normalization.profile_version baseline=3 candidate=4"
+    ],
+    "163122887696": [
+      "test environment_floor_negative_evidence_remains_in_stable_contract ... ok",
+      "test patch_request_requires_exact_authorization_and_bounded_public_claims ... ok",
+      "test release_classifier_rejects_mismatched_and_prerelease_v1_identities ... ok",
+      "test release_request_validation_rejects_wrong_channel_and_stale_action_tag ... ok",
+      "test release_workflows_enforce_governance_and_consumer_ordering ... ok",
+      "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s"
+    ],
+    "163122461450": [
+      "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.17s",
+      "test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ],
+    "163122459842": [
+      "[PASS] Linux",
+      "[PASS] x86_64",
+      "[PASS] ptrace observer available",
+      "[PASS] workspace writable",
+      "[PASS] ExecSurface 1.0.1",
+      "PASS    exit=0  true",
+      "REVIEW  exit=10  true; /bin/echo changed >/dev/null",
+      "PASS    exit=0  true",
+      "LEARN 1.0.1 named native=0 cli=0 baseline=True warnings=",
+      "CHECK 1.0.1 anonymous native=0 cli=2 retained=unchanged",
+      "LEARN 1.0.1 anonymous native=0 cli=2 baseline=False warnings=otmpfile_identity_unrepresentable,side_effectful_open_identity_divergence"
+    ],
+    "163122461310": [
+      "[PASS] Linux",
+      "[PASS] x86_64",
+      "[PASS] ptrace observer available",
+      "[PASS] workspace writable",
+      "[PASS] ExecSurface 1.0.1",
+      "Ready.",
+      "ExecSurface: PASS"
+    ],
+    "163122461429": [
+      "[PASS] Linux",
+      "[PASS] x86_64",
+      "[PASS] ptrace observer available",
+      "[PASS] workspace writable",
+      "[PASS] ExecSurface 1.0.1",
+      "Ready.",
+      "ExecSurface: PASS"
+    ]
+  },
+  "performance": {
+    "candidate": "1.0.1",
+    "results": [
+      {
+        "workload": "trivial-shell",
+        "repeats": 7,
+        "native_median_seconds": 0.15997454699981972,
+        "execsurface_median_seconds": 0.84045468599993,
+        "ratio": 5.253677549097089
+      },
+      {
+        "workload": "deterministic-python",
+        "repeats": 7,
+        "native_median_seconds": 0.1775391920000402,
+        "execsurface_median_seconds": 0.8892461020000155,
+        "ratio": 5.008731266501506
+      },
+      {
+        "workload": "small-file",
+        "repeats": 7,
+        "native_median_seconds": 0.16390666500001316,
+        "execsurface_median_seconds": 0.8690663929999118,
+        "ratio": 5.302202890894291
+      }
+    ]
+  },
+  "superseded_packaging_failure": {
+    "source": "22e5b9717cb9aef6880271b3e6a0d6e0b79387a7",
+    "tree": "02da2a966e0b21db87c45c7e154ab8e230e4bf38",
+    "test_merge": "82553cca21221d4055fd2b756ed224f9e2ab598a",
+    "run": 52707619480,
+    "job": 163121804477,
+    "conclusion": "failure",
+    "excerpt": [
+      "warning: aborting upload due to dry run",
+      "AVAILABLE execsurface-model 1.0.1",
+      "AVAILABLE execsurface-observe 1.0.1",
+      "AVAILABLE execsurface-normalize 1.0.1",
+      "AVAILABLE execsurface-baseline 1.0.1",
+      "AVAILABLE execsurface-diff 1.0.1",
+      "AVAILABLE execsurface-policy 1.0.1",
+      "AVAILABLE execsurface-report 1.0.1",
+      "AVAILABLE execsurface 1.0.1",
+      "FileNotFoundError: [Errno 2] No such file or directory: 'target/package/execsurface-model-1.0.1.crate'",
+      "##[error]Process completed with exit code 1."
+    ]
+  },
+  "retrieved_utc": "2026-12-30T08:08:38Z"
+}
