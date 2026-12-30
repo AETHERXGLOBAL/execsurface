@@ -1,0 +1,685 @@
+{
+  "harness_sha256": "d1f3fd588e4876f896713dae129c88c729e3fd6cb9de36d5d7d4196e8a49c126",
+  "environment": [
+    "3.12.16",
+    "Linux",
+    "x86_64"
+  ],
+  "scope": "Manifests, selected product source comparisons, Bash syntax, and isolated native C fixture only. No Cargo build, Rust execution or ptrace session.",
+  "change_identity": {
+    ".github/workflows/ci.yml": {
+      "before": [
+        "6929594e082351dcd3e3b7c2fb9f4a819d05baec77cb243f01b731518ee1d231",
+        903
+      ],
+      "after": [
+        "53e76251407a8a7a7cba6ad00e03ead1d1237b890c42fd554e9a79ee4137c1f1",
+        1695
+      ]
+    },
+    ".github/workflows/public-consumer-smoke.yml": {
+      "before": [
+        "d5daed2fe115887792d5dc898b2f79a35822c7127df287571eb4cbf5d2f61003",
+        10046
+      ],
+      "after": [
+        "b1394845bd05d3531717c74cd634a5204039ae44183ecb68f5ca52b8b0c9166a",
+        9891
+      ]
+    },
+    ".github/workflows/technical-evaluation.yml": {
+      "before": [
+        "9aa607a1d90bd6179492e83b5c757cf96b7dc0d60a16e65c2d701f975211877b",
+        4180
+      ],
+      "after": [
+        "0ffb5a42c2d85d251689ed24253c75659158f1d8032a775473cd22ef6b1b7096",
+        4193
+      ]
+    },
+    ".github/workflows/v1-rc1-internal-qualification.yml": {
+      "before": [
+        "0df1bd66aa5a1b39bdf19c9153683dfbf65ef1050810df4ade7cdc2b1803e3ce",
+        16285
+      ],
+      "after": [
+        "f01251aa6ede1855b5f975b7cd3131763770cf2aef0ca5a37313b35eaa887053",
+        18035
+      ]
+    },
+    "Cargo.lock": {
+      "before": [
+        "7acb79b71e4c5263c6c63bf574218b27acf9c6f09c064ab7e9a74cfce75e21ea",
+        6107
+      ],
+      "after": [
+        "ac720461fd86132a6aefb021acb3fc75d7f352669b4ae361c34678056c9d77ba",
+        6108
+      ]
+    },
+    "Cargo.toml": {
+      "before": [
+        "74ea95dacd7b40a48070cb28a75ac5b3fbfd3dfc2a1108dbdd2ac6668c25c7ad",
+        641
+      ],
+      "after": [
+        "03ef60af614ccc38410d137ce0a39b18e404218837033c1b1858bf09d906e048",
+        641
+      ]
+    },
+    "README.md": {
+      "before": [
+        "6712141322d745b141fd26ce499b5156550d54bb30a226b8f45dd5bed971d991",
+        15745
+      ],
+      "after": [
+        "27b80bcd63436adadd5c81326e7927a7d166c0cc3f3afd199ba3733a752c080c",
+        16976
+      ]
+    },
+    "crates/execsurface-baseline/Cargo.toml": {
+      "before": [
+        "c3e5f1b9854a1fed7bafabe3dd6054404072571785ef866ec826b4435aa79556",
+        433
+      ],
+      "after": [
+        "4e394df7e0221848c124cfb9aa8515b79cf85710978f676aef95f9f82442afee",
+        433
+      ]
+    },
+    "crates/execsurface-cli/Cargo.toml": {
+      "before": [
+        "868c0247e43261098964f0e8a36b2adabc9c2009d9b03748f1ff7c2b1d194448",
+        1105
+      ],
+      "after": [
+        "bd093f59aa263443d414985483809855865cf7681eb8ff6fbcd55b4bdc8ff805",
+        1105
+      ]
+    },
+    "crates/execsurface-cli/src/main.rs": {
+      "before": [
+        "a2ae754be44c7e7ab5d85a3b21c3808830d94b72718444171ce9c81665cffbb2",
+        52602
+      ],
+      "after": [
+        "63f30da9569581027aac9c927d1eef766793cc187f6c8b1a8cb3da92e6c2f9e8",
+        53191
+      ]
+    },
+    "crates/execsurface-cli/tests/v1_internal_rc1.rs": {
+      "before": [
+        "630010342971c3ff8d8470bce12dae09fd909c2a68d84c93024c1adc7a259eed",
+        5522
+      ],
+      "after": [
+        "44e2aff9cef2a80e8b3cd1965c80cb225ca89e5b9a54d05a8bc0bb420d9ce5c1",
+        5549
+      ]
+    },
+    "crates/execsurface-diff/Cargo.toml": {
+      "before": [
+        "6803c97cb95ac60aecb3fbfe396b92ba4f0b4c8b184c0622eac56b0a2fd82047",
+        483
+      ],
+      "after": [
+        "015bb22bfa475c3336d95323029f320e6b315625676e7050dc1153cdb7ac8a66",
+        483
+      ]
+    },
+    "crates/execsurface-normalize/Cargo.toml": {
+      "before": [
+        "bc688de158c60123f420a46ea675c54aa044e61fb230341de5e90eebfce22d67",
+        508
+      ],
+      "after": [
+        "d1ca56a3c38bec925e3e5b0996058ca23d5284b57943b3f60087f53d64d39872",
+        508
+      ]
+    },
+    "crates/execsurface-observe/Cargo.toml": {
+      "before": [
+        "40345f4b65c6e91e04987d548d6766e68e9a136b1be0716573adff6df2674a8a",
+        679
+      ],
+      "after": [
+        "ebab09c73bf56f88bfae9f3f582a3f5a7cab70459c66f6980799a8a78a2062e7",
+        679
+      ]
+    },
+    "crates/execsurface-observe/src/anonymous_open.rs": {
+      "before": null,
+      "after": [
+        "40adbf2706c17c12b1a6ef6a86aa8087b4bfd35dbd4636186cd5ec36b723c437",
+        3636
+      ]
+    },
+    "crates/execsurface-observe/src/bin/execsurface-fixture.rs": {
+      "before": [
+        "8ab3928df18b236d1cf9b221dab1e126192fdc97a41a216f5ae3cba5fc1d3911",
+        17445
+      ],
+      "after": [
+        "44fbc79cbefcff49635acef65efa519df6b3d07bdaf00f45c5f838574156bccc",
+        22691
+      ]
+    },
+    "crates/execsurface-observe/src/lib.rs": {
+      "before": [
+        "40fec7dce6a94f3c151911df5003a7d46d5349a07bc7081964fd453736786dd8",
+        24099
+      ],
+      "after": [
+        "13dc323eba4a3595919fc71bc6d12510766933a1b1d779e199c9507b5bee819f",
+        24475
+      ]
+    },
+    "crates/execsurface-observe/src/linux_ptrace.rs": {
+      "before": [
+        "0ddf4a52ab09a8e08921d95335c227a30a99ac9423bfc89ba572cfba931bfcb2",
+        79847
+      ],
+      "after": [
+        "b0d6f95b380cb4a37d56d2495ac2789395819ab8de277d8536309ff0fa5db9f4",
+        84594
+      ]
+    },
+    "crates/execsurface-observe/tests/anonymous_open_contract.rs": {
+      "before": null,
+      "after": [
+        "c32b5c6f6ce6e0a6dfc63d1ac53318d5e936a7bfcf93270979ac5fe634504e02",
+        3932
+      ]
+    },
+    "crates/execsurface-observe/tests/anonymous_open_snapshots.rs": {
+      "before": null,
+      "after": [
+        "47493115debd340d6611bf7b6d14fd61939eeca2a74dbfbee467234eac5cf9bb",
+        8976
+      ]
+    },
+    "crates/execsurface-policy/Cargo.toml": {
+      "before": [
+        "41154ceecc0ae99f05f2bd52edfa17406c0c204bde1cb44bff6d1a283fa872e2",
+        509
+      ],
+      "after": [
+        "f3089930128bc0de6e58da8f1d639e312fcccc44d94a063a4ba2de4a2f6334d5",
+        509
+      ]
+    },
+    "crates/execsurface-policy/src/lib.rs": {
+      "before": [
+        "cd9d86f680b2988dd97bcbcb666cd73540095ef3339393a6cdffd02edef10e95",
+        34154
+      ],
+      "after": [
+        "0ebe61c06c1787c363e859ec844eb186cd78704a62a2837a11e3cc4f89713d15",
+        34077
+      ]
+    },
+    "crates/execsurface-report/Cargo.toml": {
+      "before": [
+        "60ea49386bdde585e6fb1cde90e91218844761ba6a2aeddc2be6e7c0ce0c2efa",
+        367
+      ],
+      "after": [
+        "2e99036784a6b5b84f2121aad842b17ebbcd1166ec1d20a8db9537ec80e6baf9",
+        367
+      ]
+    },
+    "docs/TROUBLESHOOTING.md": {
+      "before": [
+        "4c1769792526fff26fd64942453644c5b5f7b75639655ec02cf28167d1b12484",
+        5281
+      ],
+      "after": [
+        "06a154a675473a8d45141c0e7b7962a5dae95d183aae51ecea879bef3eebcbea",
+        7690
+      ]
+    },
+    "scripts/resolve-public-v1.sh": {
+      "before": null,
+      "after": [
+        "bc4e251bc6903036474287484b9b1557dd379ecda24f693c36380305dbac2869",
+        739
+      ]
+    },
+    "scripts/test-public-v1.sh": {
+      "before": null,
+      "after": [
+        "618d8726e753cba3bf5c8f0b04c4e79d28a2dca47c54e19d130af4b38f1e2012",
+        1402
+      ]
+    },
+    "scripts/test-unnamed-file.sh": {
+      "before": null,
+      "after": [
+        "ccc242a924156377ace40990568671f1e551e3559bd04d4b5593c773f35483f6",
+        3056
+      ]
+    },
+    "scripts/try-execsurface.sh": {
+      "before": null,
+      "after": [
+        "d74a68f1dde09ee8f14b50941671fb3f1f1024343b5d9dbba01ddd0d7a4ba06c",
+        1221
+      ]
+    }
+  },
+  "shared_control_identity": {
+    "crates/execsurface-cli/src/main.rs": [
+      "63f30da9569581027aac9c927d1eef766793cc187f6c8b1a8cb3da92e6c2f9e8",
+      53191
+    ],
+    "crates/execsurface-normalize/src/lib.rs": [
+      "6226ee012bbc540cceda743005f75e48e2e9ff60ad7f23be84c14e1f190e9edf",
+      37756
+    ],
+    "crates/execsurface-model/src/lib.rs": [
+      "26b9f431249a3cce574f27a1048699334d776d15ec1c0d8fe4e9f4271f92bb85",
+      3097
+    ],
+    "action/release-tag.txt": [
+      "86f0555bccd069ac54e4c54a19a0f1aed9d328e13aa34aa090f3f3d43aaad441",
+      7
+    ]
+  },
+  "checks": {
+    "registry_names_and_edges_unchanged": true,
+    "observed_lockfile_matches_expected_sha256": true,
+    "source_version": true,
+    "stable_action": true,
+    "workspace_member_versions": true,
+    "pinned_internal_dependencies": true,
+    "model_and_normalizer_sources_unchanged": true,
+    "internal_feature_default_off": true,
+    "integration_test_inventory": true,
+    "ci_both_observer_modes": true,
+    "bash -n resolve-public-v1.sh": true,
+    "bash -n test-public-v1.sh": true,
+    "bash -n test-unnamed-file.sh": true,
+    "parse Python in test-unnamed-file.sh": true,
+    "bash -n try-execsurface.sh": true,
+    "normalization_hint_in_learn_and_check": true,
+    "cli_boundary_assertions_present": true,
+    "unprivileged": true,
+    "compile_writer": true,
+    "native_marker_named": true,
+    "named_result": true,
+    "native_marker_anonymous": true,
+    "anonymous_no_directory_entry": true,
+    "candidate_unchanged_during_check": true
+  },
+  "external_lock_entries_unchanged": false,
+  "external_lock_delta": {
+    "itoa": {
+      "original": {
+        "name": "itoa",
+        "version": "1.0.18",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
+      },
+      "candidate": {
+        "name": "itoa",
+        "version": "1.0.19",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
+      }
+    },
+    "libc": {
+      "original": {
+        "name": "libc",
+        "version": "0.2.190",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "ce5d3ddc6d3fa000eb1536d85e147bfe31aacaba692ed6a876f95cb7c855be78"
+      },
+      "candidate": {
+        "name": "libc",
+        "version": "0.2.192",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
+      }
+    },
+    "memchr": {
+      "original": {
+        "name": "memchr",
+        "version": "2.8.3",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
+      },
+      "candidate": {
+        "name": "memchr",
+        "version": "2.8.4",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
+      }
+    },
+    "proc-macro2": {
+      "original": {
+        "name": "proc-macro2",
+        "version": "1.0.107",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
+        "dependencies": [
+          "unicode-ident"
+        ]
+      },
+      "candidate": {
+        "name": "proc-macro2",
+        "version": "1.0.113",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "00f528c9ee4b908f08eb962dc889d0131b4f10de6eecd9e83c18fbaee1bef229",
+        "dependencies": [
+          "unicode-ident"
+        ]
+      }
+    },
+    "serde": {
+      "original": {
+        "name": "serde",
+        "version": "1.0.229",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba",
+        "dependencies": [
+          "serde_core",
+          "serde_derive"
+        ]
+      },
+      "candidate": {
+        "name": "serde",
+        "version": "1.0.230",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9",
+        "dependencies": [
+          "serde_core",
+          "serde_derive"
+        ]
+      }
+    },
+    "serde_core": {
+      "original": {
+        "name": "serde_core",
+        "version": "1.0.229",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48",
+        "dependencies": [
+          "serde_derive"
+        ]
+      },
+      "candidate": {
+        "name": "serde_core",
+        "version": "1.0.230",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28",
+        "dependencies": [
+          "serde_derive"
+        ]
+      }
+    },
+    "serde_derive": {
+      "original": {
+        "name": "serde_derive",
+        "version": "1.0.229",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348",
+        "dependencies": [
+          "proc-macro2",
+          "quote",
+          "syn"
+        ]
+      },
+      "candidate": {
+        "name": "serde_derive",
+        "version": "1.0.230",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e",
+        "dependencies": [
+          "proc-macro2",
+          "quote",
+          "syn"
+        ]
+      }
+    },
+    "serde_json": {
+      "original": {
+        "name": "serde_json",
+        "version": "1.0.151",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14",
+        "dependencies": [
+          "itoa",
+          "memchr",
+          "serde",
+          "serde_core",
+          "zmij"
+        ]
+      },
+      "candidate": {
+        "name": "serde_json",
+        "version": "1.0.157",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc",
+        "dependencies": [
+          "itoa",
+          "memchr",
+          "serde",
+          "serde_core",
+          "zmij"
+        ]
+      }
+    },
+    "syn": {
+      "original": {
+        "name": "syn",
+        "version": "3.0.6",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "8593e8e72159ed2257d083c7a454a85cbf854f37a0966d8d483aff8c8a3ebcee",
+        "dependencies": [
+          "proc-macro2",
+          "quote",
+          "unicode-ident"
+        ]
+      },
+      "candidate": {
+        "name": "syn",
+        "version": "3.0.12",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "b72eeaa69e2cd64084ba427a92c2838858189ee7942021345e2e5cedf20f3ae5",
+        "dependencies": [
+          "proc-macro2",
+          "quote",
+          "unicode-ident"
+        ]
+      }
+    },
+    "unicode-ident": {
+      "original": {
+        "name": "unicode-ident",
+        "version": "1.0.26",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "d245f478577f809a851594d02313b640fb437e0bb33866753cff937863096954"
+      },
+      "candidate": {
+        "name": "unicode-ident",
+        "version": "1.0.27",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
+      }
+    }
+  },
+  "local_lock": {
+    "execsurface": "1.0.1",
+    "execsurface-baseline": "1.0.1",
+    "execsurface-bench": "1.0.1",
+    "execsurface-diff": "1.0.1",
+    "execsurface-model": "1.0.1",
+    "execsurface-normalize": "1.0.1",
+    "execsurface-observe": "1.0.1",
+    "execsurface-policy": "1.0.1",
+    "execsurface-report": "1.0.1"
+  },
+  "package_edges": [
+    [
+      "execsurface-observe",
+      "dependencies",
+      "execsurface-model",
+      "=1.0.1",
+      "execsurface-model"
+    ],
+    [
+      "execsurface-normalize",
+      "dependencies",
+      "execsurface-model",
+      "=1.0.1",
+      "execsurface-model"
+    ],
+    [
+      "execsurface-normalize",
+      "dev-dependencies",
+      "execsurface-observe",
+      "=1.0.1",
+      "execsurface-observe"
+    ],
+    [
+      "execsurface-baseline",
+      "dependencies",
+      "execsurface-model",
+      "=1.0.1",
+      "execsurface-model"
+    ],
+    [
+      "execsurface-diff",
+      "dependencies",
+      "execsurface-baseline",
+      "=1.0.1",
+      "execsurface-baseline"
+    ],
+    [
+      "execsurface-diff",
+      "dependencies",
+      "execsurface-model",
+      "=1.0.1",
+      "execsurface-model"
+    ],
+    [
+      "execsurface-policy",
+      "dependencies",
+      "execsurface-diff",
+      "=1.0.1",
+      "execsurface-diff"
+    ],
+    [
+      "execsurface-policy",
+      "dependencies",
+      "execsurface-model",
+      "=1.0.1",
+      "execsurface-model"
+    ],
+    [
+      "execsurface-report",
+      "dependencies",
+      "execsurface-policy",
+      "=1.0.1",
+      "execsurface-policy"
+    ],
+    [
+      "execsurface",
+      "dependencies",
+      "execsurface-baseline",
+      "=1.0.1",
+      "execsurface-baseline"
+    ],
+    [
+      "execsurface",
+      "dependencies",
+      "execsurface-diff",
+      "=1.0.1",
+      "execsurface-diff"
+    ],
+    [
+      "execsurface",
+      "dependencies",
+      "execsurface-model",
+      "=1.0.1",
+      "execsurface-model"
+    ],
+    [
+      "execsurface",
+      "dependencies",
+      "execsurface-normalize",
+      "=1.0.1",
+      "execsurface-normalize"
+    ],
+    [
+      "execsurface",
+      "dependencies",
+      "execsurface-observe",
+      "=1.0.1",
+      "execsurface-observe"
+    ],
+    [
+      "execsurface",
+      "dependencies",
+      "execsurface-policy",
+      "=1.0.1",
+      "execsurface-policy"
+    ],
+    [
+      "execsurface",
+      "dependencies",
+      "execsurface-report",
+      "=1.0.1",
+      "execsurface-report"
+    ]
+  ],
+  "test_inventory": {
+    "contract": [
+      "successful_anonymous_open_retains_the_write_but_cannot_authorize_a_surface",
+      "failed_anonymous_attempt_retains_intent_without_a_success_warning",
+      "directory_flag_alone_does_not_imply_an_anonymous_file",
+      "named_create_stays_complete_even_when_its_name_looks_anonymous"
+    ],
+    "snapshots": [
+      "two_live_anonymous_opens_match_independent_fstat_and_remain_incomplete",
+      "dropped_open_cannot_borrow_the_last_retained_sequence",
+      "failed_open_and_directory_open_produce_no_success_samples",
+      "duplicate_keeps_original_after_close_and_named_descriptor_reuse",
+      "successful_link_preserves_zero_link_snapshot_and_reports_transition",
+      "failed_link_keeps_destination_and_does_not_report_a_transition"
+    ]
+  },
+  "native_fixture": {
+    "source_sha256": "7d25ece029805096d1dd0e74399de67660ccec5015ca501e337aa4407468f414",
+    "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+    "commands": [
+      {
+        "argv": [
+          "cc",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "writer.c",
+          "-o",
+          "writer"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "./writer",
+          "named"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "./writer",
+          "anonymous"
+        ],
+        "exit_code": 0
+      }
+    ]
+  },
+  "failed": 0
+}

@@ -1,0 +1,221 @@
+{
+  "repository": "AETHERXGLOBAL/execsurface",
+  "tested_head": "bd110390fc9c2706236353a2c39dccae39a84776",
+  "base": "08ded5f3d49318ea9f77bd746a7e564326ebc075",
+  "pull_request": 197,
+  "paths": "Repository relative. Excludes this manifest.",
+  "changed_source": [
+    {
+      "path": ".github/workflows/README.md",
+      "bytes": 1526,
+      "sha256": "056ae5aca22e38fc598a739fc8ad8f8926d24425a62469ff890ec4dca4873ab8",
+      "git_blob": "85f432935f58233f88a81a87834531394c6550ac"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 1695,
+      "sha256": "53e76251407a8a7a7cba6ad00e03ead1d1237b890c42fd554e9a79ee4137c1f1",
+      "git_blob": "5f0c8a26175103c11cfde6c1472f780af28be6c0"
+    },
+    {
+      "path": ".github/workflows/public-consumer-smoke.yml",
+      "bytes": 9891,
+      "sha256": "b1394845bd05d3531717c74cd634a5204039ae44183ecb68f5ca52b8b0c9166a",
+      "git_blob": "a504ee8afe234f4bb17248a4b54230199b1e0a50"
+    },
+    {
+      "path": ".github/workflows/technical-evaluation.yml",
+      "bytes": 4193,
+      "sha256": "0ffb5a42c2d85d251689ed24253c75659158f1d8032a775473cd22ef6b1b7096",
+      "git_blob": "48c48485dce7a80a060457542c76491587c50021"
+    },
+    {
+      "path": ".github/workflows/v1-rc1-internal-qualification.yml",
+      "bytes": 18035,
+      "sha256": "f01251aa6ede1855b5f975b7cd3131763770cf2aef0ca5a37313b35eaa887053",
+      "git_blob": "96ec96d91f74b08a144a5c9b9769a056f011bf6c"
+    },
+    {
+      "path": "Cargo.lock",
+      "bytes": 6108,
+      "sha256": "ac720461fd86132a6aefb021acb3fc75d7f352669b4ae361c34678056c9d77ba",
+      "git_blob": "41e3164ba4d1ce8062d05b02c9ba5305075fd72b"
+    },
+    {
+      "path": "Cargo.toml",
+      "bytes": 641,
+      "sha256": "03ef60af614ccc38410d137ce0a39b18e404218837033c1b1858bf09d906e048",
+      "git_blob": "dfb1a5a079f7b1450c156cc9a943c4cbccb2b29b"
+    },
+    {
+      "path": "README.md",
+      "bytes": 16976,
+      "sha256": "27b80bcd63436adadd5c81326e7927a7d166c0cc3f3afd199ba3733a752c080c",
+      "git_blob": "6deb57795b7bf496f8dd2d1b76ae16530dc3cab0"
+    },
+    {
+      "path": "crates/execsurface-baseline/Cargo.toml",
+      "bytes": 433,
+      "sha256": "4e394df7e0221848c124cfb9aa8515b79cf85710978f676aef95f9f82442afee",
+      "git_blob": "98567b2b6fdb554a6a47169775a3ef2e90c46244"
+    },
+    {
+      "path": "crates/execsurface-cli/Cargo.toml",
+      "bytes": 1105,
+      "sha256": "bd093f59aa263443d414985483809855865cf7681eb8ff6fbcd55b4bdc8ff805",
+      "git_blob": "79e51a259faaae95f0336a401c4b2573b1434220"
+    },
+    {
+      "path": "crates/execsurface-cli/src/main.rs",
+      "bytes": 53191,
+      "sha256": "63f30da9569581027aac9c927d1eef766793cc187f6c8b1a8cb3da92e6c2f9e8",
+      "git_blob": "542b9a7c2c0ec8199fc2a84f37b4d3ba0576b641"
+    },
+    {
+      "path": "crates/execsurface-cli/tests/v1_internal_rc1.rs",
+      "bytes": 5549,
+      "sha256": "44e2aff9cef2a80e8b3cd1965c80cb225ca89e5b9a54d05a8bc0bb420d9ce5c1",
+      "git_blob": "17b686beb51d7a3ae89047f45eb76acba8fab500"
+    },
+    {
+      "path": "crates/execsurface-diff/Cargo.toml",
+      "bytes": 483,
+      "sha256": "015bb22bfa475c3336d95323029f320e6b315625676e7050dc1153cdb7ac8a66",
+      "git_blob": "dc027a7de5a6b1831e09347863a3bf225193b024"
+    },
+    {
+      "path": "crates/execsurface-normalize/Cargo.toml",
+      "bytes": 508,
+      "sha256": "d1ca56a3c38bec925e3e5b0996058ca23d5284b57943b3f60087f53d64d39872",
+      "git_blob": "2d81ce79eb318a4ff8160af9337d8688c572f8b1"
+    },
+    {
+      "path": "crates/execsurface-observe/Cargo.toml",
+      "bytes": 679,
+      "sha256": "ebab09c73bf56f88bfae9f3f582a3f5a7cab70459c66f6980799a8a78a2062e7",
+      "git_blob": "2ef2b77f9bb4ead951d641a78c6f0c9c50d17f1f"
+    },
+    {
+      "path": "crates/execsurface-observe/src/anonymous_open.rs",
+      "bytes": 3636,
+      "sha256": "40adbf2706c17c12b1a6ef6a86aa8087b4bfd35dbd4636186cd5ec36b723c437",
+      "git_blob": "8926258d93aa70cf47e1b8a8da2480434dff0c10"
+    },
+    {
+      "path": "crates/execsurface-observe/src/bin/execsurface-fixture.rs",
+      "bytes": 22691,
+      "sha256": "44fbc79cbefcff49635acef65efa519df6b3d07bdaf00f45c5f838574156bccc",
+      "git_blob": "92267b562043b0d1a0942f63d1fca1047a93905a"
+    },
+    {
+      "path": "crates/execsurface-observe/src/lib.rs",
+      "bytes": 24475,
+      "sha256": "13dc323eba4a3595919fc71bc6d12510766933a1b1d779e199c9507b5bee819f",
+      "git_blob": "f24ae73ba386a9372f4d533a2eebb0bca6d567d0"
+    },
+    {
+      "path": "crates/execsurface-observe/src/linux_ptrace.rs",
+      "bytes": 84594,
+      "sha256": "b0d6f95b380cb4a37d56d2495ac2789395819ab8de277d8536309ff0fa5db9f4",
+      "git_blob": "7a48c95890a97a0a4c96d9e1d42251bd20833c6c"
+    },
+    {
+      "path": "crates/execsurface-observe/tests/anonymous_open_contract.rs",
+      "bytes": 3932,
+      "sha256": "c32b5c6f6ce6e0a6dfc63d1ac53318d5e936a7bfcf93270979ac5fe634504e02",
+      "git_blob": "f887aaa619e601cb1b404585c22283ef370e32e5"
+    },
+    {
+      "path": "crates/execsurface-observe/tests/anonymous_open_snapshots.rs",
+      "bytes": 8976,
+      "sha256": "47493115debd340d6611bf7b6d14fd61939eeca2a74dbfbee467234eac5cf9bb",
+      "git_blob": "ba3a2cb9e95884b4919121c9c52a72633a2e5483"
+    },
+    {
+      "path": "crates/execsurface-policy/Cargo.toml",
+      "bytes": 509,
+      "sha256": "f3089930128bc0de6e58da8f1d639e312fcccc44d94a063a4ba2de4a2f6334d5",
+      "git_blob": "83efda212cf366bc918caf1b8302d467721f0dd0"
+    },
+    {
+      "path": "crates/execsurface-policy/src/lib.rs",
+      "bytes": 34077,
+      "sha256": "0ebe61c06c1787c363e859ec844eb186cd78704a62a2837a11e3cc4f89713d15",
+      "git_blob": "61c75fab2f0447491df0c1afbe09adeb1d1004d1"
+    },
+    {
+      "path": "crates/execsurface-report/Cargo.toml",
+      "bytes": 367,
+      "sha256": "2e99036784a6b5b84f2121aad842b17ebbcd1166ec1d20a8db9537ec80e6baf9",
+      "git_blob": "22850e53ba74f8a11e6040b0c363a89aa240d4fd"
+    },
+    {
+      "path": "docs/TROUBLESHOOTING.md",
+      "bytes": 7690,
+      "sha256": "06a154a675473a8d45141c0e7b7962a5dae95d183aae51ecea879bef3eebcbea",
+      "git_blob": "fcca520510c16fed535c79cac354f2de4b4e762f"
+    },
+    {
+      "path": "scripts/resolve-public-v1.sh",
+      "bytes": 739,
+      "sha256": "bc4e251bc6903036474287484b9b1557dd379ecda24f693c36380305dbac2869",
+      "git_blob": "19bd16831c412625e9c0fc2f559e4d713e0735b2"
+    },
+    {
+      "path": "scripts/test-public-v1.sh",
+      "bytes": 1402,
+      "sha256": "618d8726e753cba3bf5c8f0b04c4e79d28a2dca47c54e19d130af4b38f1e2012",
+      "git_blob": "9642155e1a3fab52de65c27d9794a73882bf3e42"
+    },
+    {
+      "path": "scripts/test-unnamed-file.sh",
+      "bytes": 3056,
+      "sha256": "ccc242a924156377ace40990568671f1e551e3559bd04d4b5593c773f35483f6",
+      "git_blob": "091ae2163bfd4be31a4e75fb0db6904fcfbbaeb7"
+    },
+    {
+      "path": "scripts/try-execsurface.sh",
+      "bytes": 1221,
+      "sha256": "d74a68f1dde09ee8f14b50941671fb3f1f1024343b5d9dbba01ddd0d7a4ba06c",
+      "git_blob": "01e690f9722c041d0547c53e08eb6558f0bb607b"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "evidence/execsurface-1.0.1-20261230/README.md",
+      "bytes": 5699,
+      "sha256": "777d1330a8eda6422888002691c5898eceecc75bb7d853245be498b92aa2bbef",
+      "git_blob": "82663dbf4a9e29820597e6a1a065e79367f3c8ee"
+    },
+    {
+      "path": "evidence/execsurface-1.0.1-20261230/ci-history.json",
+      "bytes": 31614,
+      "sha256": "3d24d7ed15ee7774da35e321ff6c65725381544d94abe1ea6d27d26dae1fe010",
+      "git_blob": "3c7209a0768f7196616ee3dd2d1e80a7a1d388b1"
+    },
+    {
+      "path": "evidence/execsurface-1.0.1-20261230/independent/inspection.json",
+      "bytes": 19418,
+      "sha256": "50a3c8b8f2243d016b042408e8c952a6e46c6b05e004a02bd71f317b76d0dcf6",
+      "git_blob": "d526a837486a64f86e028fbc9e7ef598b1cb4a3a"
+    },
+    {
+      "path": "evidence/execsurface-1.0.1-20261230/independent/rust_and_fixture.py",
+      "bytes": 7295,
+      "sha256": "d1f3fd588e4876f896713dae129c88c729e3fd6cb9de36d5d7d4196e8a49c126",
+      "git_blob": "841e051f7b1f44815207a67fbabedb26b6de1f08"
+    },
+    {
+      "path": "evidence/execsurface-1.0.1-20261230/jobs.json",
+      "bytes": 9026,
+      "sha256": "3770400c6eee317b635595e2df16abc32f4f65383a5cc9c634657f750c869e8e",
+      "git_blob": "52e6f863494689dc30de4ba64e4168dedaac3787"
+    },
+    {
+      "path": "evidence/execsurface-1.0.1-20261230/registry.patch",
+      "bytes": 3677,
+      "sha256": "8265c4834892ae07d781bdf0820a9d46512b9a26f2d15b81c0ba956f42e7e70a",
+      "git_blob": "5dff21af35785e242bca62dc1ee370a7d68c3560"
+    }
+  ]
+}

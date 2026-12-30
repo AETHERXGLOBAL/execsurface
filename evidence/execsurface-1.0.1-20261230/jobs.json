@@ -1,0 +1,142 @@
+[
+  {
+    "name": "Rust / Linux x86_64",
+    "job_id": 163109715631,
+    "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703933534/job/163109715631",
+    "lines": [
+      "HEAD is now at 7a0341f Merge bd110390fc9c2706236353a2c39dccae39a84776 into 08ded5f3d49318ea9f77bd746a7e564326ebc075",
+      "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+      "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.23s",
+      "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test linux_ptrace::tests::anonymous_open_diagnostic_requires_success_and_survives_missing_fd_path ... ok",
+      "test linux_ptrace::tests::anonymous_open_requires_the_full_mask_without_path_only_mode ... ok",
+      "test linux_ptrace::tests::c1_real_ptrace_clone_modes_are_certified ... ignored, C1 real ptrace concurrency harness; run in the dedicated Linux gate",
+      "test linux_ptrace::tests::c3_clone_sigchld_fork_event_keeps_clone_fd_authority ... ignored, C3 live clone-origin event-routing harness; run in the dedicated Linux gate",
+      "test linux_ptrace::tests::c3_clone_vfork_event_keeps_clone_fd_authority ... ignored, C3 live clone-origin VFORK routing harness; run in the dedicated Linux gate",
+      "test failed_anonymous_attempt_retains_intent_without_a_success_warning ... ok",
+      "test directory_flag_alone_does_not_imply_an_anonymous_file ... ok",
+      "test named_create_stays_complete_even_when_its_name_looks_anonymous ... ok",
+      "test successful_anonymous_open_retains_the_write_but_cannot_authorize_a_surface ... ok",
+      "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s",
+      "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s",
+      "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test linux_ptrace::tests::anonymous_open_requires_the_full_mask_without_path_only_mode ... ok",
+      "test anonymous_open::tests::snapshots_bound_storage_and_preserve_missing_or_conflicting_metadata ... ok",
+      "test linux_ptrace::tests::anonymous_open_diagnostic_requires_success_and_survives_missing_fd_path ... ok",
+      "test duplicate_keeps_original_after_close_and_named_descriptor_reuse ... ok",
+      "test failed_link_keeps_destination_and_does_not_report_a_transition ... ok",
+      "test successful_link_preserves_zero_link_snapshot_and_reports_transition ... ok",
+      "test dropped_open_cannot_borrow_the_last_retained_sequence ... ok",
+      "test two_live_anonymous_opens_match_independent_fstat_and_remain_incomplete ... ok",
+      "test failed_open_and_directory_open_produce_no_success_samples ... ok",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+      "   Installed package `execsurface v1.0.1 ($REPOSITORY/crates/execsurface-cli)` (executable `execsurface`)",
+      "execsurface 1.0.1",
+      "PASS    exit=0  true",
+      "REVIEW  exit=10  true; /bin/echo changed >/dev/null",
+      "PASS    exit=0  true",
+      "Verified the extra process was detected and the baseline stayed unchanged.",
+      "LEARN 1.0.1 named native=0 cli=0 baseline=True warnings=",
+      "CHECK 1.0.1 anonymous native=0 cli=2 retained=unchanged",
+      "LEARN 1.0.1 anonymous native=0 cli=2 baseline=False warnings=otmpfile_identity_unrepresentable,side_effectful_open_identity_divergence"
+    ]
+  },
+  {
+    "name": "Stable GitHub Action / v1 verdict contract",
+    "job_id": 163109716997,
+    "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703933682/job/163109716997",
+    "lines": [
+      "execsurface-v1.0.0-x86_64-unknown-linux-gnu.tar.gz: OK",
+      "ExecSurface: REVIEW",
+      "execsurface-v1.0.0-x86_64-unknown-linux-gnu.tar.gz: OK",
+      "ExecSurface: BLOCK",
+      "execsurface-v1.0.0-x86_64-unknown-linux-gnu.tar.gz: OK",
+      "ExecSurface: ERROR"
+    ]
+  },
+  {
+    "name": "Published release / no-Rust path",
+    "job_id": 163109717420,
+    "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703933682/job/163109717420",
+    "lines": [
+      "HEAD is now at 7a0341f Merge bd110390fc9c2706236353a2c39dccae39a84776 into 08ded5f3d49318ea9f77bd746a7e564326ebc075",
+      "execsurface-v1.0.0-x86_64-unknown-linux-gnu.tar.gz: OK",
+      "ExecSurface: PASS",
+      "ExecSurface: REVIEW",
+      "execsurface 1.0.0",
+      "PASS    exit=0  true",
+      "REVIEW  exit=10  true; /bin/echo changed >/dev/null",
+      "PASS    exit=0  true",
+      "Verified the extra process was detected and the baseline stayed unchanged.",
+      "LEARN 1.0.0 named native=0 cli=0 baseline=True warnings=",
+      "CHECK 1.0.0 anonymous native=0 cli=2 retained=unchanged",
+      "LEARN 1.0.0 anonymous native=0 cli=2 baseline=False warnings=side_effectful_open_identity_divergence"
+    ]
+  },
+  {
+    "name": "Exact crates.io install / locked",
+    "job_id": 163109717429,
+    "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703933682/job/163109717429",
+    "lines": [
+      "HEAD is now at 7a0341f Merge bd110390fc9c2706236353a2c39dccae39a84776 into 08ded5f3d49318ea9f77bd746a7e564326ebc075",
+      "   Installed package `execsurface v1.0.0` (executable `execsurface`)",
+      "ExecSurface: PASS"
+    ]
+  },
+  {
+    "name": "IQ3 / Alpha.6 <-> v1 semantic upgrade and rollback",
+    "job_id": 163109715721,
+    "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703933425/job/163109715721",
+    "lines": [
+      "HEAD is now at 7a0341f Merge bd110390fc9c2706236353a2c39dccae39a84776 into 08ded5f3d49318ea9f77bd746a7e564326ebc075",
+      "execsurface-v1.0.0-x86_64-unknown-linux-gnu.tar.gz: OK",
+      "ExecSurface: PASS",
+      "ExecSurface: REVIEW",
+      "VERIFIED stable.lock PASS=0 REVIEW=10 unchanged",
+      "ExecSurface: PASS",
+      "ExecSurface: REVIEW",
+      "VERIFIED candidate.lock PASS=0 REVIEW=10 unchanged",
+      "ExecSurface: PASS",
+      "ExecSurface: REVIEW",
+      "ExecSurface: PASS"
+    ]
+  },
+  {
+    "name": "IQ4 / Declared Rust 1.82 source floor",
+    "job_id": 163109715262,
+    "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703933425/job/163109715262",
+    "lines": [
+      "HEAD is now at 7a0341f Merge bd110390fc9c2706236353a2c39dccae39a84776 into 08ded5f3d49318ea9f77bd746a7e564326ebc075"
+    ]
+  },
+  {
+    "name": "crates.io packaging and lockfile gate",
+    "job_id": 163109715163,
+    "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703933481/job/163109715163",
+    "lines": [
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test linux_ptrace::tests::anonymous_open_diagnostic_requires_success_and_survives_missing_fd_path ... ok",
+      "test linux_ptrace::tests::anonymous_open_requires_the_full_mask_without_path_only_mode ... ok",
+      "test linux_ptrace::tests::c1_real_ptrace_clone_modes_are_certified ... ignored, C1 real ptrace concurrency harness; run in the dedicated Linux gate",
+      "test linux_ptrace::tests::c3_clone_sigchld_fork_event_keeps_clone_fd_authority ... ignored, C3 live clone-origin event-routing harness; run in the dedicated Linux gate",
+      "test linux_ptrace::tests::c3_clone_vfork_event_keeps_clone_fd_authority ... ignored, C3 live clone-origin VFORK routing harness; run in the dedicated Linux gate",
+      "test directory_flag_alone_does_not_imply_an_anonymous_file ... ok",
+      "test named_create_stays_complete_even_when_its_name_looks_anonymous ... ok",
+      "test successful_anonymous_open_retains_the_write_but_cannot_authorize_a_surface ... ok",
+      "test failed_anonymous_attempt_retains_intent_without_a_success_warning ... ok",
+      "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s",
+      "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+      "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "Registry manifest graph verified for 1.0.1"
+    ]
+  }
+]

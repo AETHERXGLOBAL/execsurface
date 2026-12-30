@@ -1,0 +1,999 @@
+{
+  "repository": "AETHERXGLOBAL/execsurface",
+  "pr": 197,
+  "reviewed_source": "bd110390fc9c2706236353a2c39dccae39a84776",
+  "tree": "d7e0dc64220f62eec5a7bf7c32a7a11080331a2b",
+  "base": "08ded5f3d49318ea9f77bd746a7e564326ebc075",
+  "test_merge": "7a0341fabd9d4c2314add1fb9c79fabab1570788",
+  "test_merge_tree_identical": true,
+  "event": "pull_request",
+  "candidate": "1.0.1",
+  "earlier_evidence": "https://github.com/AETHERXGLOBAL/execsurface/tree/1bd18f75940d6f34f494445360128a5a321bb4ef/evidence/anonymous-open-v1-20261230",
+  "scope": "Internal integration qualification. All jobs listed. Non-successful steps include conditional skips. No external validation, binary distribution or stable channel change implied.",
+  "revisions": [
+    {
+      "head": "c06d74e5c79843495378ba8ad1185c024ae80f93",
+      "runs": [
+        {
+          "id": 52703339793,
+          "workflow": "Registry Packaging Gate",
+          "conclusion": "failure",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703339793",
+          "jobs": [
+            {
+              "id": 163107813304,
+              "name": "crates.io packaging and lockfile gate",
+              "conclusion": "failure",
+              "steps": [
+                [
+                  "Verify committed lockfile matches registry-ready manifests",
+                  "failure"
+                ],
+                [
+                  "Full source gates",
+                  "skipped"
+                ],
+                [
+                  "Prove registry metadata and dependency boundaries",
+                  "skipped"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": 52703339794,
+          "workflow": "V1-R0 Stable Contract Freeze",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703339794",
+          "jobs": [
+            {
+              "id": 163107814026,
+              "name": "Alpha.6 crates.io local build / ubuntu-24.04",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163107814384,
+              "name": "Retained Alpha.6 binary incompatibility / Ubuntu 22.04",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163107814424,
+              "name": "Declared Rust 1.82 source floor",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163107814486,
+              "name": "Frozen contract sentinels",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163107814497,
+              "name": "Alpha.6 public binary / Ubuntu 24.04",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163107814815,
+              "name": "Alpha.6 crates.io local build / ubuntu-22.04",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52703339738,
+          "workflow": "P8 A3 typed evidence output",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703339738",
+          "jobs": [
+            {
+              "id": 163107813824,
+              "name": "experimental-evidence-output",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52703339812,
+          "workflow": "Public Consumer Smoke",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703339812",
+          "jobs": [
+            {
+              "id": 163107813855,
+              "name": "Stable GitHub Action / v1 verdict contract",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163107814084,
+              "name": "Published release / no-Rust path",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163107814241,
+              "name": "Exact crates.io install / locked",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52703339737,
+          "workflow": "Alpha.6 Productization Gate",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703339737",
+          "jobs": [
+            {
+              "id": 163107813194,
+              "name": "crates.io exact Alpha.6 / first-run path",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163107813716,
+              "name": "Public binary / first-run path",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163107813729,
+              "name": "Stable @v0.1 / custody and verdict contract",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163107813786,
+              "name": "Source onboarding contract",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52703339672,
+          "workflow": "Technical Evaluation Pack",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703339672",
+          "jobs": [
+            {
+              "id": 163107813123,
+              "name": "crates.io PASS and controlled-drift REVIEW",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52703339838,
+          "workflow": "Stage-2 Final Internal Gate",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703339838",
+          "jobs": [
+            {
+              "id": 163107814080,
+              "name": "FINAL_INTERNAL_GATE / ubuntu-22.04",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163107814414,
+              "name": "FINAL_INTERNAL_GATE / ubuntu-24.04",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52703339859,
+          "workflow": "P8 A3 typed report prototype",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703339859",
+          "jobs": [
+            {
+              "id": 163107813770,
+              "name": "research-prototype",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52703339657,
+          "workflow": "P9.3 Compatibility Contract",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703339657",
+          "jobs": [
+            {
+              "id": 163107813366,
+              "name": "Candidate GitHub Action contract",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163107813643,
+              "name": "Alpha.5 baseline / CLI compatibility",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52703339710,
+          "workflow": "Adversarial Regression",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703339710",
+          "jobs": [
+            {
+              "id": 163107813458,
+              "name": "Adversarial / ubuntu-24.04",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163107813900,
+              "name": "Adversarial / ubuntu-22.04",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52703339762,
+          "workflow": "CI",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703339762",
+          "jobs": [
+            {
+              "id": 163107813444,
+              "name": "Rust / Linux x86_64",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52703339796,
+          "workflow": "V1 RC1 Internal Qualification",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703339796",
+          "jobs": [
+            {
+              "id": 163107813789,
+              "name": "IQ2 / Destruction Round A",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163107814034,
+              "name": "IQ5 / Fixed performance characterization",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163107814174,
+              "name": "IQ4 / Candidate source / ubuntu-24.04",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163107814177,
+              "name": "IQ4 / Candidate source / ubuntu-22.04",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163107814244,
+              "name": "IQ3 / Alpha.6 <-> v1 semantic upgrade and rollback",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163107814303,
+              "name": "IQ6 / Immutable v1 tag governance state",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163107814413,
+              "name": "IQ4 / Declared Rust 1.82 source floor",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163108141926,
+              "name": "IQ8 / Destruction Round B",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52703339679,
+          "workflow": "Ptrace Lifecycle Regression",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703339679",
+          "jobs": [
+            {
+              "id": 163107813532,
+              "name": "bounded-exit-group-lifecycle",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163107813868,
+              "name": "pinned-casey-just-source-regression",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163107814041,
+              "name": "pinned-m7-fd-source-compatibility",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "head": "b83b46de849fa0513625f66e2ceadaa349f8f1e5",
+      "runs": [
+        {
+          "id": 52703596601,
+          "workflow": "P8 A3 typed evidence output",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703596601",
+          "jobs": [
+            {
+              "id": 163108636219,
+              "name": "experimental-evidence-output",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52703596727,
+          "workflow": "Registry Packaging Gate",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703596727",
+          "jobs": [
+            {
+              "id": 163108636984,
+              "name": "crates.io packaging and lockfile gate",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52703596745,
+          "workflow": "Alpha.6 Productization Gate",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703596745",
+          "jobs": [
+            {
+              "id": 163108636906,
+              "name": "Source onboarding contract",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163108637303,
+              "name": "Stable @v0.1 / custody and verdict contract",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163108637313,
+              "name": "Public binary / first-run path",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163108637418,
+              "name": "crates.io exact Alpha.6 / first-run path",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52703596607,
+          "workflow": "Technical Evaluation Pack",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703596607",
+          "jobs": [
+            {
+              "id": 163108636326,
+              "name": "crates.io PASS and controlled-drift REVIEW",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52703596603,
+          "workflow": "V1-R0 Stable Contract Freeze",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703596603",
+          "jobs": [
+            {
+              "id": 163108636673,
+              "name": "Declared Rust 1.82 source floor",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163108636947,
+              "name": "Retained Alpha.6 binary incompatibility / Ubuntu 22.04",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163108636998,
+              "name": "Alpha.6 public binary / Ubuntu 24.04",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163108637025,
+              "name": "Frozen contract sentinels",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163108637102,
+              "name": "Alpha.6 crates.io local build / ubuntu-24.04",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163108637152,
+              "name": "Alpha.6 crates.io local build / ubuntu-22.04",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52703596676,
+          "workflow": "P8 A3 typed report prototype",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703596676",
+          "jobs": [
+            {
+              "id": 163108636196,
+              "name": "research-prototype",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52703596606,
+          "workflow": "Public Consumer Smoke",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703596606",
+          "jobs": [
+            {
+              "id": 163108636201,
+              "name": "Exact crates.io install / locked",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163108636522,
+              "name": "Stable GitHub Action / v1 verdict contract",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163108636612,
+              "name": "Published release / no-Rust path",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52703596605,
+          "workflow": "P9.3 Compatibility Contract",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703596605",
+          "jobs": [
+            {
+              "id": 163108636436,
+              "name": "Candidate GitHub Action contract",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163108636817,
+              "name": "Alpha.5 baseline / CLI compatibility",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52703596617,
+          "workflow": "Stage-2 Final Internal Gate",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703596617",
+          "jobs": [
+            {
+              "id": 163108636380,
+              "name": "FINAL_INTERNAL_GATE / ubuntu-22.04",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163108636965,
+              "name": "FINAL_INTERNAL_GATE / ubuntu-24.04",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52703596639,
+          "workflow": "Adversarial Regression",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703596639",
+          "jobs": [
+            {
+              "id": 163108636454,
+              "name": "Adversarial / ubuntu-22.04",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163108636811,
+              "name": "Adversarial / ubuntu-24.04",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52703596608,
+          "workflow": "CI",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703596608",
+          "jobs": [
+            {
+              "id": 163108636766,
+              "name": "Rust / Linux x86_64",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52703596812,
+          "workflow": "V1 RC1 Internal Qualification",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703596812",
+          "jobs": [
+            {
+              "id": 163108637030,
+              "name": "IQ2 / Destruction Round A",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163108637166,
+              "name": "IQ5 / Fixed performance characterization",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163108637183,
+              "name": "IQ3 / Alpha.6 <-> v1 semantic upgrade and rollback",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163108637250,
+              "name": "IQ4 / Declared Rust 1.82 source floor",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163108637445,
+              "name": "IQ6 / Immutable v1 tag governance state",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163108637450,
+              "name": "IQ4 / Candidate source / ubuntu-24.04",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163108637490,
+              "name": "IQ4 / Candidate source / ubuntu-22.04",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163108995702,
+              "name": "IQ8 / Destruction Round B",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52703596764,
+          "workflow": "Ptrace Lifecycle Regression",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703596764",
+          "jobs": [
+            {
+              "id": 163108637146,
+              "name": "bounded-exit-group-lifecycle",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163108637461,
+              "name": "pinned-m7-fd-source-compatibility",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163108637676,
+              "name": "pinned-casey-just-source-regression",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "head": "bd110390fc9c2706236353a2c39dccae39a84776",
+      "runs": [
+        {
+          "id": 52703933481,
+          "workflow": "Registry Packaging Gate",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703933481",
+          "jobs": [
+            {
+              "id": 163109715163,
+              "name": "crates.io packaging and lockfile gate",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52703933456,
+          "workflow": "Adversarial Regression",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703933456",
+          "jobs": [
+            {
+              "id": 163109715423,
+              "name": "Adversarial / ubuntu-22.04",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163109715845,
+              "name": "Adversarial / ubuntu-24.04",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52703933402,
+          "workflow": "P8 A3 typed evidence output",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703933402",
+          "jobs": [
+            {
+              "id": 163109715097,
+              "name": "experimental-evidence-output",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52703933512,
+          "workflow": "Technical Evaluation Pack",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703933512",
+          "jobs": [
+            {
+              "id": 163109716036,
+              "name": "crates.io PASS and controlled-drift REVIEW",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52703933682,
+          "workflow": "Public Consumer Smoke",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703933682",
+          "jobs": [
+            {
+              "id": 163109716997,
+              "name": "Stable GitHub Action / v1 verdict contract",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163109717420,
+              "name": "Published release / no-Rust path",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163109717429,
+              "name": "Exact crates.io install / locked",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52703933495,
+          "workflow": "P8 A3.4 consumer contract red team",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703933495",
+          "jobs": [
+            {
+              "id": 163109715526,
+              "name": "consumer-contract",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52703933493,
+          "workflow": "V1-R0 Stable Contract Freeze",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703933493",
+          "jobs": [
+            {
+              "id": 163109715741,
+              "name": "Alpha.6 public binary / Ubuntu 24.04",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163109715948,
+              "name": "Declared Rust 1.82 source floor",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163109715994,
+              "name": "Retained Alpha.6 binary incompatibility / Ubuntu 22.04",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163109716028,
+              "name": "Alpha.6 crates.io local build / ubuntu-22.04",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163109716038,
+              "name": "Alpha.6 crates.io local build / ubuntu-24.04",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163109716149,
+              "name": "Frozen contract sentinels",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52703933514,
+          "workflow": "Alpha.6 Productization Gate",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703933514",
+          "jobs": [
+            {
+              "id": 163109715649,
+              "name": "Public binary / first-run path",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163109716114,
+              "name": "Stable @v0.1 / custody and verdict contract",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163109716163,
+              "name": "crates.io exact Alpha.6 / first-run path",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163109717199,
+              "name": "Source onboarding contract",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52703933606,
+          "workflow": "P8 A3 typed report prototype",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703933606",
+          "jobs": [
+            {
+              "id": 163109715828,
+              "name": "research-prototype",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52703933535,
+          "workflow": "P9.3 Compatibility Contract",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703933535",
+          "jobs": [
+            {
+              "id": 163109715997,
+              "name": "Alpha.5 baseline / CLI compatibility",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163109716497,
+              "name": "Candidate GitHub Action contract",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52703933722,
+          "workflow": "Stage-2 Final Internal Gate",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703933722",
+          "jobs": [
+            {
+              "id": 163109716399,
+              "name": "FINAL_INTERNAL_GATE / ubuntu-24.04",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163109717036,
+              "name": "FINAL_INTERNAL_GATE / ubuntu-22.04",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52703933534,
+          "workflow": "CI",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703933534",
+          "jobs": [
+            {
+              "id": 163109715631,
+              "name": "Rust / Linux x86_64",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52703933425,
+          "workflow": "V1 RC1 Internal Qualification",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703933425",
+          "jobs": [
+            {
+              "id": 163109715262,
+              "name": "IQ4 / Declared Rust 1.82 source floor",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163109715628,
+              "name": "IQ5 / Fixed performance characterization",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163109715688,
+              "name": "IQ4 / Candidate source / ubuntu-22.04",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163109715721,
+              "name": "IQ3 / Alpha.6 <-> v1 semantic upgrade and rollback",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163109715815,
+              "name": "IQ6 / Immutable v1 tag governance state",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163109715863,
+              "name": "IQ2 / Destruction Round A",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163109715924,
+              "name": "IQ4 / Candidate source / ubuntu-24.04",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163110000002,
+              "name": "IQ8 / Destruction Round B",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        },
+        {
+          "id": 52703933415,
+          "workflow": "Ptrace Lifecycle Regression",
+          "conclusion": "success",
+          "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52703933415",
+          "jobs": [
+            {
+              "id": 163109715497,
+              "name": "pinned-casey-just-source-regression",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163109715967,
+              "name": "pinned-m7-fd-source-compatibility",
+              "conclusion": "success",
+              "steps": []
+            },
+            {
+              "id": 163109716080,
+              "name": "bounded-exit-group-lifecycle",
+              "conclusion": "success",
+              "steps": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
