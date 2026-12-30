@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'action/release-tag.txt'
+      - 'Cargo.toml'
+      - 'CRATE_README.md'
       - 'scripts/resolve-public-v1.sh'
       - 'docs/releases/v1.0.1.md'
       - 'docs/release/V1_0_1_RELEASE_DECISION.md'
@@ -169,3 +171,20 @@ jobs:
 
       - name: Check all patch versions against the public crates.io index
         run: python3 .github/scripts/check_patch_registry.py preflight
+
+      - name: Confirm the packaged instructions across the workspace
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, subprocess, tarfile
+          from pathlib import Path
+          metadata = json.loads(subprocess.check_output(["cargo", "metadata", "--no-deps", "--format-version", "1"]))
+          crates = [p for p in metadata["packages"] if p["publish"] != []]
+          assert len(crates) == 8
+          wanted = Path("CRATE_README.md").resolve()
+          for crate in crates:
+              assert (Path(crate["manifest_path"]).parent / crate["readme"]).resolve() == wanted
+          with tarfile.open("target/package/execsurface-model-1.0.1.crate") as archive:
+              assert archive.extractfile("execsurface-model-1.0.1/CRATE_README.md").read() == wanted.read_bytes()
+          print("PASS 8 package README bindings and exact dry-run archive contents")
+          PY

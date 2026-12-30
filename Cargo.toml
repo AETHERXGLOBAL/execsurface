@@ -17,7 +17,7 @@ version = "1.0.1"
 edition = "2021"
 license = "Apache-2.0"
 repository = "https://github.com/AETHERXGLOBAL/execsurface"
-readme = "README.md"
+readme = "CRATE_README.md"
 rust-version = "1.82"
 
 [workspace.dependencies]
