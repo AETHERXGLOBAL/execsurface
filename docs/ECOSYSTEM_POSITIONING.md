@@ -4,7 +4,7 @@ Last reviewed: 2026-10-01
 
 This document explains where ExecSurface fits relative to adjacent open-source security and provenance systems. It is a **scope and interoperability map**, not a winner ranking.
 
-ExecSurface v1.0.0 is the stable public release for the documented Linux x86_64 boundary. Native `ptrace` is the bounded public reference observer. ARM64 support and independent external validation are not claimed.
+ExecSurface v1.0.1 is the stable public release for the documented Linux x86_64 boundary. Native `ptrace` is the bounded public reference observer. ARM64 support and independent external validation are not claimed.
 
 ## The question ExecSurface is designed to answer
 
@@ -80,12 +80,12 @@ Backend identity alone never grants authority. Any future external trace or kern
 
 ## Current stable v1 boundary
 
-v1.0.0 currently provides public distribution through:
+v1.0.1 currently provides public distribution through:
 
 - checksum-verifiable GitHub Release artifacts for Linux x86_64;
-- `cargo install execsurface --version "=1.0.0" --locked`;
+- `cargo install execsurface --version "=1.0.1" --locked`;
 - GitHub Action `AETHERXGLOBAL/execsurface@v1`;
-- immutable Action pin `AETHERXGLOBAL/execsurface@v1.0.0`.
+- immutable Action pin `AETHERXGLOBAL/execsurface@v1.0.1`.
 
 The public release has internal release, reproducibility, compatibility, artifact-binding and consumer-path evidence. Those results are not independent external validation. External review remains open in [Issue #118](https://github.com/AETHERXGLOBAL/execsurface/issues/118).
 

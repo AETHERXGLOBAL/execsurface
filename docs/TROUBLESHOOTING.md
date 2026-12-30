@@ -16,7 +16,7 @@ The doctor is diagnostic only. It never changes privileges, ptrace sysctls or ho
 
 **Action**
 
-Use a Linux x86_64 environment. Stable `v1.0.0` does not claim macOS or Windows support.
+Use a Linux x86_64 environment. Stable `v1.0.1` does not claim macOS or Windows support.
 
 Do not treat a compatibility layer as an officially supported observer unless it has separate evidence.
 
@@ -28,7 +28,7 @@ Do not treat a compatibility layer as an officially supported observer unless it
 
 **Action**
 
-Use a Linux x86_64 runner/host. No arm64 release is claimed in stable `v1.0.0`.
+Use a Linux x86_64 runner/host. No arm64 release is claimed in stable `v1.0.1`.
 
 ## ptrace restrictions
 
@@ -166,19 +166,30 @@ An open with `O_TMPFILE` supplies a directory and can return an unnamed regular
 file. The kernel may show the descriptor as `#<inode> (deleted)`. The directory
 and the displayed descriptor path cannot identify that file across runs.
 
-Development builds report `otmpfile_identity_unrepresentable` when the observer
+ExecSurface 1.0.1 reports `otmpfile_identity_unrepresentable` when the observer
 pairs a successful open with `O_TMPFILE` entry flags, excluding path-only opens.
 The separate `side_effectful_open_identity_divergence` warning can also occur
 for other reasons. A warning from an older build or a path suffix alone cannot
 establish the flags used by that workload.
 
-The 1.0.1 source candidate also calls out `O_TMPFILE` in the `learn` and
-`check` errors when this diagnostic is present. No observed file path is
-added to that message. The published 1.0.0 CLI reports a generic incomplete
-observation. Keep the run as ERROR even if the target command succeeds. Preserve the raw
-evidence privately, check the recorded open flags, and share only a redacted
-reproducer with the platform and filesystem type. Do not normalize the file
-to its parent directory, discard its writes, or approve a baseline from the run.
+When this warning makes normalization fail, `learn` and `check` name `O_TMPFILE`
+in the ERROR (2) diagnostic without adding the observed path. Version 1.0.0
+reported a generic incomplete observation. The target may have succeeded.
+Keep the accepted baseline intact and retain any raw evidence privately.
+
+Check the recorded open flags and share only a redacted reproducer with the
+platform and filesystem type. Do not normalize the file to its parent directory,
+discard its writes or approve a baseline from the incomplete run.
+
+To compare a named file with an unnamed one in a [v1.0.1 checkout](https://github.com/AETHERXGLOBAL/execsurface/tree/v1.0.1), use Bash, Python 3, a C compiler and a temporary filesystem that supports `O_TMPFILE`.
+
+```bash
+bash scripts/test-unnamed-file.sh "$(command -v execsurface)" 1.0.1
+```
+
+This test expects the writer to succeed in both cases. Only the named file
+should yield an accepted baseline. Checking the unnamed case must leave the
+named baseline unchanged.
 
 The internal `m8-parity-internal` experiment samples metadata at successful
 open exits in memory. It retains up to 256 samples with matching entry events
@@ -228,13 +239,13 @@ Delete the downloaded files and download the release again from the official rep
 Verify the current stable release asset:
 
 ```bash
-sha256sum -c execsurface-v1.0.0-x86_64-unknown-linux-gnu.tar.gz.sha256
+sha256sum -c execsurface-v1.0.1-x86_64-unknown-linux-gnu.tar.gz.sha256
 ```
 
 Optionally verify GitHub build provenance:
 
 ```bash
-gh attestation verify execsurface-v1.0.0-x86_64-unknown-linux-gnu.tar.gz \
+gh attestation verify execsurface-v1.0.1-x86_64-unknown-linux-gnu.tar.gz \
   -R AETHERXGLOBAL/execsurface
 ```
 
@@ -242,7 +253,7 @@ An attestation proves provenance, not safety.
 
 ## GitHub Action cannot download the release
 
-The stable Action consumes the immutable `v1.0.0` release asset.
+The stable Action consumes the immutable `v1.0.1` release asset.
 
 Check:
 

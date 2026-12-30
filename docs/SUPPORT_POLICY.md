@@ -3,7 +3,7 @@
 Status: **V1 STABLE OPERATING POLICY — ACTIVE**  
 Applies to the published stable `v1.x` line.
 
-This policy defines the operational lifecycle for the bounded stable surface. ExecSurface `v1.0.0` is the current published stable release.
+This policy defines the operational lifecycle for the bounded stable surface. The [current supported release](STATUS.md) is `v1.0.1`.
 
 ## Supported stable line
 

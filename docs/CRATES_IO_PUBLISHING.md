@@ -5,24 +5,22 @@ ExecSurface uses GitHub Releases as its checksum-verifiable, provenance-attested
 ## Current public install
 
 ```bash
-cargo install execsurface --version "=1.0.0" --locked
-execsurface --version
+cargo install execsurface --version "=1.0.1" --locked &&
+test "$(execsurface --version)" = "execsurface 1.0.1" &&
 execsurface doctor
 ```
 
-v1.0.0 is the current stable release. Exact-version installation remains recommended for reproducible evaluation.
+Install [ExecSurface 1.0.1 from crates.io](https://crates.io/crates/execsurface/1.0.1) to build locally. The source requires Rust 1.82 or later. This path supports the documented Ubuntu 22.04 and 24.04 x86_64 environments with native `ptrace` available. Confirm that `execsurface --version` prints `execsurface 1.0.1`.
 
 ## Verified publication order
 
-The stable-v1 publication chain publishes only after the immutable GitHub release and public-artifact checks succeed:
+The [v1.0.1 release workflow](STATUS.md#v101-release-evidence) checked the [tagged source](https://github.com/AETHERXGLOBAL/execsurface/tree/v1.0.1), the [public archive](https://github.com/AETHERXGLOBAL/execsurface/releases/tag/v1.0.1), its checksum and provenance, Cargo installation from the tag, and all four immutable Action verdicts before publishing to crates.io. It installed the exact registry version in a fresh directory and exercised the CLI before promoting `@v1`. The last step verified PASS, REVIEW, BLOCK and ERROR through the moving channel.
 
-`immutable source/tag -> GitHub Release -> public binary proofs -> stable v1 proofs -> registry publication -> zero-contact registry install`
-
-Canonical v1.0.0 release workflow run: `37771109825`. Registry publication workflow: `37771295572`.
+The first stable release, [v1.0.0](releases/v1.0.0.md), used a different order. Release workflow `37771109825` verified the moving channel before registry workflow `37771295572`. Those run IDs apply only to 1.0.0.
 
 ## Publishable crate chain
 
-Registry packages cannot depend on unpublished path-only workspace crates, so publishable runtime crates carry the same exact prerelease version and are published in dependency order:
+All eight publishable packages share the exact release version. The workflow publishes dependencies first.
 
 1. `execsurface-model`
 2. `execsurface-observe`
@@ -46,9 +44,9 @@ execsurface check -- /bin/bash -lc true
 
 ## Publication security model
 
-Publishing requires an authenticated crates.io token stored only in the protected GitHub Environment used for registry publication. A publishing token must never be pasted into an issue, chat, commit, log or documentation.
+The registry job uses the `crates-io` environment and passes `CARGO_REGISTRY_TOKEN` to the publication step. A publishing token must never be pasted into an issue, chat, commit, log or documentation.
 
-The release process verifies immutable release identity, Cargo metadata, package topology and source gates; publishes dependencies in order; treats already-visible exact versions idempotently; and proves a fresh registry install after publication.
+The registry job checks the immutable tag and source, verifies Cargo metadata, runs source and packaging tests, and publishes dependencies in order. On retry it checks which exact versions are already visible. For v1.0.1 it also verifies all eight archive checksums, source revisions, original manifests, packaged instructions and Rust source files. A fresh install and smoke test must still pass.
 
 ## Permanence and trust boundary
 

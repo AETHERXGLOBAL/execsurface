@@ -4,7 +4,15 @@ All notable public-product changes are recorded here. The detailed pre-Alpha.5 e
 
 ## Unreleased
 
-- No unreleased public-product changes after the v1.0.0 stable release.
+No changes recorded since v1.0.1.
+
+## [v1.0.1](https://github.com/AETHERXGLOBAL/execsurface/releases/tag/v1.0.1)
+
+- A successful Linux `O_TMPFILE` open can leave the observer without a stable file identity. In that case `learn` and `check` now identify the cause of **ERROR (2)**. Learning creates no baseline and checking leaves the accepted baseline intact.
+- The [controlled drift example](scripts/try-execsurface.sh) demonstrates PASS → REVIEW → PASS. The [unnamed-file test](scripts/test-unnamed-file.sh) demonstrates a successful target and an incomplete observation in the same run.
+- The stable Action channel advances after the immutable binary, Action and exact crates.io installation pass their checks. Valid profile-4 baselines remain usable across 1.0.0 and 1.0.1.
+
+See [release notes](docs/releases/v1.0.1.md) and [release evidence](docs/STATUS.md#v101-release-evidence).
 
 ## v1.0.0 — 2026-10-08
 

@@ -117,7 +117,7 @@ A runtime verifier is only as strong as the propositions its observation backend
 
 ExecSurface therefore keeps observer health, incompleteness and unsupported states explicit. Missing evidence is not converted into a clean result merely because no suspicious event was seen.
 
-Alpha.5 uses native `ptrace` as its bounded public reference observer on Linux x86_64. Research on other evidence backends does not grant them public verdict authority until proposition-level semantics, completeness and loss behavior are proved.
+Stable v1 uses native `ptrace` as its bounded public reference observer on Linux x86_64. Research on other evidence backends does not grant them public verdict authority until proposition-level semantics, completeness and loss behavior are proved.
 
 ## Try to falsify it
 
@@ -134,13 +134,14 @@ We want reports such as:
 - evidence that an adjacent system already solves the same problem more directly;
 - a counterexample to the claimed product boundary.
 
-Current public release: `v1.0.0`
+Current public release: `v1.0.1`
 
 Install:
 
 ```bash
-cargo install execsurface --version "=1.0.0" --locked
-execsurface --version
+cargo install execsurface --version "=1.0.1" --locked &&
+test "$(execsurface --version)" = "execsurface 1.0.1" &&
+execsurface --version &&
 execsurface doctor
 ```
 
@@ -154,4 +155,4 @@ Negative, partial and no-fit findings are explicitly welcome.
 
 ExecSurface detects observed execution-surface drift under its recorded observer and policy.
 
-It is not antivirus, EDR, SIEM, malware detection, a sandbox, or proof that software is safe. ARM64 support and independent external validation are not claimed for Alpha.5.
+It is not antivirus, EDR, SIEM, malware detection, a sandbox, or proof that software is safe. ARM64 support and independent external validation are not claimed for v1.0.1.

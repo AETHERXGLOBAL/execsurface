@@ -4,16 +4,15 @@ This file is the authoritative current public product state. Historical mileston
 
 ## Current public product state
 
-**ExecSurface v1.0.0 is the current supported stable release for Linux x86_64 within the documented native-ptrace product boundary.**
+**ExecSurface v1.0.1 is the current supported stable release for Linux x86_64 with native `ptrace`.**
 
-Current bounded state:
+`V1_0_1_STABLE_INTERNALLY_QUALIFIED — LINUX_X86_64_PTRACE`
 
-`V1_0_0_STABLE_INTERNALLY_QUALIFIED — LINUX_X86_64_PTRACE`
-
-- Public release: `v1.0.0`
-- Immutable Action pin: `AETHERXGLOBAL/execsurface@v1.0.0`
-- Stable GitHub Action: `AETHERXGLOBAL/execsurface@v1`, promoted to v1.0.0 only after immutable release and consumer gates passed.
-- Registry package: `execsurface = 1.0.0`; exact-version zero-contact registry installation passed after publication.
+- Public release: `v1.0.1`
+- Immutable Action pin: `AETHERXGLOBAL/execsurface@v1.0.1`
+- Stable GitHub Action: `AETHERXGLOBAL/execsurface@v1` resolves to the same source as [v1.0.1](https://github.com/AETHERXGLOBAL/execsurface/tree/v1.0.1).
+- Registry package: [`execsurface 1.0.1`](https://crates.io/crates/execsurface/1.0.1). Install with `cargo install execsurface --version "=1.0.1" --locked`.
+- Previous stable [v1.0.0](releases/v1.0.0.md) remains available for rollback. Profile-4 baselines were checked in both directions without rewriting them.
 - Previous public Alpha `v0.1.0-alpha.6` remains immutable and available for historical reproduction and rollback.
 - Alpha.5 also remains immutable historical evidence.
 - Alpha.5 normalization profile 3 is **not** silently reinterpreted under stable profile 4; incompatible Alpha.5 baselines are rejected explicitly. Alpha.6 profile-4 baselines were qualification inputs for v1 and remain rollback-compatible within the frozen contract.
@@ -25,15 +24,42 @@ Current bounded state:
 
 The research/product classification remains runtime behavioral verification, execution semantics and semantic-evidence correctness. It is not cybersecurity research.
 
-v1.0.0 supersedes Alpha.6 as the recommended stable public release. The v1 release does not delete or rewrite Alpha.6/Alpha.5 artifacts, issues, pull requests, comments, review threads or external-engagement records.
+## v1.0.1 release evidence
 
-Stable release transaction evidence:
+A successful Linux `O_TMPFILE` open can leave the observer unable to identify an unnamed file across runs. For this incomplete observation, `learn` and `check` return **ERROR (2)** and explain the cause. No baseline is accepted from that run. See [troubleshooting](TROUBLESHOOTING.md#anonymous-temporary-files-on-linux) and the [release record](releases/v1.0.1.md).
 
-- GitHub Release workflow `37771109825` — SUCCESS;
-- crates.io publication workflow `37771295572` — SUCCESS;
-- stable `v1` channel resolves to immutable `v1.0.0` source;
-- release asset SHA-256: `6892dc54e6f3f842cfecffa77ae0814c9e30aec219f2251c7c39a9f19f02ca7b`;
-- external independent validation is not claimed.
+| Evidence | Verified result |
+| --- | --- |
+| [GitHub Release](https://github.com/AETHERXGLOBAL/execsurface/releases/tag/v1.0.1) and [immutable tag](https://github.com/AETHERXGLOBAL/execsurface/tree/v1.0.1) | Source commit [`7c6ff9324b7277d12ee7fd7f813150faea45c84a`](https://github.com/AETHERXGLOBAL/execsurface/commit/7c6ff9324b7277d12ee7fd7f813150faea45c84a) |
+| [Release workflow](https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52709172156) | Archive checksum and [build provenance](https://github.com/AETHERXGLOBAL/execsurface/attestations/88798249) verified. Both the immutable Action and `@v1` exercised PASS, REVIEW, BLOCK and ERROR. |
+| [Registry job](https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52709172156/job/163134253066) | Eight crates published in dependency order. The exact CLI installed from crates.io and passed its checks before the channel moved. |
+| [Linux x86_64 archive](https://github.com/AETHERXGLOBAL/execsurface/releases/download/v1.0.1/execsurface-v1.0.1-x86_64-unknown-linux-gnu.tar.gz) and [checksum](https://github.com/AETHERXGLOBAL/execsurface/releases/download/v1.0.1/execsurface-v1.0.1-x86_64-unknown-linux-gnu.tar.gz.sha256) | SHA-256 `3d79096a9de7f115fe5e7620bbd128a7a63fea6f80f01b879c15923ce4c86ad7` |
+
+The prebuilt binary and remote Action target Ubuntu 24.04 x86_64 or a comparable glibc 2.39 environment. For Ubuntu 22.04 use the [local build route](CRATES_IO_PUBLISHING.md). Native `ptrace` must be available. Keep a separate check for the target's own exit status. Independent external validation is not claimed.
+
+The [first registry attempt](https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52709172156/job/163127460508) stopped at authentication on the first upload. The recovery resumed the failed and dependent jobs against the same release. No release asset was replaced.
+
+[Separate internal review](https://github.com/AETHERXGLOBAL/execsurface/tree/253c9fb0b9a50e3066d1e65f972d3ad0d02d44c9/evidence/qualification-1.0.1-20261230) covered 149 offline cases and the public CI results for the release request. The weekly public consumer check runs on Wednesdays at 04:23 UTC. See its [run history](https://github.com/AETHERXGLOBAL/execsurface/actions/workflows/public-consumer-smoke.yml).
+
+### Timing on short commands
+
+[Seven runs per mode and workload](https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52707829313/job/163122461361) on the final release request produced these medians. Each checked command used an existing baseline.
+
+| Workload | Direct | With check | Ratio |
+| --- | ---: | ---: | ---: |
+| Shell builtin | 160 ms | 840 ms | 5.25× |
+| Deterministic Python | 178 ms | 889 ms | 5.01× |
+| Small file | 164 ms | 869 ms | 5.30× |
+
+Startup and tracing matter on short tasks. Keep uninstrumented benchmarks separate and measure overhead on your own commands. These numbers describe one runner and three workloads. They do not predict long-running application performance.
+
+## Historical v1.0.0 release evidence
+
+The [first stable release](releases/v1.0.0.md) superseded Alpha.6. At publication, the `v1` channel pointed to [`e70169b959f2163715090c371335fa6c5591e3e4`](https://github.com/AETHERXGLOBAL/execsurface/commit/e70169b959f2163715090c371335fa6c5591e3e4), the immutable v1.0.0 source.
+
+- [GitHub Release workflow `37771109825`](https://github.com/AETHERXGLOBAL/execsurface/actions/runs/37771109825) — SUCCESS
+- [crates.io publication workflow `37771295572`](https://github.com/AETHERXGLOBAL/execsurface/actions/runs/37771295572) — SUCCESS
+- Release asset SHA-256 `6892dc54e6f3f842cfecffa77ae0814c9e30aec219f2251c7c39a9f19f02ca7b`
 
 ## Historical Alpha.5 qualification
 
@@ -100,7 +126,7 @@ It is not antivirus, EDR, SIEM, malware detection, a sandbox, a general mandator
 
 ## External validation state
 
-Independent external validation remains open as additional evidence. Under the recorded v1 governance amendment it was not a release blocker, and v1.0.0 does not claim independent external validation.
+Independent external validation remains open. The v1 governance amendment waived it as a release blocker. The missing evidence remains a limitation for both stable releases.
 
 This repository does **not** claim independent validation, endorsement, adoption or approval by external reviewers or organizations merely from internal qualification, downloads, stars, outreach or community participation.
 
@@ -116,4 +142,4 @@ Any future external failure, counterexample, no-fit result or limitation remains
 
 Historical failures, prerelease decisions, closed-gate workflows and negative evidence are retained. Operationally obsolete files may be moved out of active paths into `docs/archive/` or `.github/workflow-archive/`; that is repository hygiene, not evidence deletion or history rewriting.
 
-For current public facts, use this file, `README.md`, the latest GitHub Release and `docs/releases/v1.0.0.md`. Alpha.6 and Alpha.5 release records remain historical evidence.
+For the current distribution and limitations, see this file, the [README](../README.md), the [GitHub Release](https://github.com/AETHERXGLOBAL/execsurface/releases/tag/v1.0.1) and [`docs/releases/v1.0.1.md`](releases/v1.0.1.md). Earlier release records remain available for historical reproduction.

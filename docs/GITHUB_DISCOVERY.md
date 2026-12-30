@@ -34,7 +34,7 @@ Recommended public description:
 
 ## GitHub Marketplace
 
-The public Action is intended for the stable `AETHERXGLOBAL/execsurface@v0.1` channel.
+The public Action is intended for the stable `AETHERXGLOBAL/execsurface@v1` channel.
 
 Marketplace copy should preserve these boundaries:
 

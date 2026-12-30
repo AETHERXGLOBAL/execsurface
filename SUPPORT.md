@@ -1,6 +1,6 @@
 # Support
 
-ExecSurface `v1.0.0` is the current **stable release** for the documented Linux x86_64 + native `ptrace` support boundary.
+ExecSurface `v1.0.1` is the current **stable release** for the documented Linux x86_64 + native `ptrace` support boundary.
 
 ## Before opening an issue
 
