@@ -114,6 +114,36 @@ jobs:
           test "$("$candidate" --version)" = "execsurface 1.0.1"
           echo "CANDIDATE_BIN=$candidate" >> "$GITHUB_ENV"
 
+      - name: Verify immutable 1.0.0 binary and read baselines both ways
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d)"
+          cd "$work"
+          asset=execsurface-v1.0.0-x86_64-unknown-linux-gnu.tar.gz
+          gh release download v1.0.0 --repo "$GITHUB_REPOSITORY" --pattern "$asset"
+          echo "6892dc54e6f3f842cfecffa77ae0814c9e30aec219f2251c7c39a9f19f02ca7b  $asset" | sha256sum -c -
+          gh attestation verify "$asset" -R "$GITHUB_REPOSITORY"
+          tar -xzf "$asset"
+          old="$work/execsurface-v1.0.0-x86_64-unknown-linux-gnu/execsurface"
+          test "$("$old" --version)" = "execsurface 1.0.0"
+          roundtrip() {
+            local writer="$1" reader="$2" lock="$3" rc=0 before
+            "$writer" learn --output "$lock" -- /bin/bash -lc true
+            before="$(sha256sum "$lock")"
+            "$reader" check --baseline "$lock" -- /bin/bash -lc true | grep -F 'ExecSurface: PASS'
+            test "$before" = "$(sha256sum "$lock")"
+            "$reader" check --baseline "$lock" -- /bin/bash -lc 'true; /bin/echo new >/dev/null' > drift.txt 2>&1 || rc=$?
+            test "$rc" = 10
+            grep -F 'ExecSurface: REVIEW' drift.txt
+            test "$before" = "$(sha256sum "$lock")"
+            echo "VERIFIED $lock PASS=0 REVIEW=10 unchanged"
+          }
+          roundtrip "$old" "$CANDIDATE_BIN" stable.lock
+          roundtrip "$CANDIDATE_BIN" "$old" candidate.lock
+
       - name: Materialize exact public Alpha.6
         env:
           GH_TOKEN: ${{ github.token }}
@@ -315,6 +345,7 @@ jobs:
           done
 
           python3 .github/scripts/verify_tag_ruleset.py --rulesets-jsonl "$evidence" --tag v1.0.0
+          python3 .github/scripts/verify_tag_ruleset.py --rulesets-jsonl "$evidence" --tag v1.0.1
           echo "IQ6_GOVERNANCE_READY"
 
           git fetch --force --tags origin
