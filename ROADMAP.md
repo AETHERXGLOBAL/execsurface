@@ -2,7 +2,7 @@
 
 This file describes the **current forward roadmap**. The detailed M0–M9 historical roadmap is preserved unchanged at `docs/archive/ROADMAP_PRE_ALPHA5.md`.
 
-Current public state: stable `v1.0.0` is released for the documented Linux x86_64 boundary, with native `ptrace` as the bounded public reference observer. See `docs/STATUS.md` for the authoritative current release state.
+Current public state: stable `v1.0.1` is released for the documented Linux x86_64 boundary, with native `ptrace` as the bounded public reference observer. See `docs/STATUS.md` for the authoritative current release state.
 
 ## Operating principles
 
@@ -32,7 +32,7 @@ V1-R0/V1-R1 and RC1 qualification are closed for v1.0.0. Post-v1 work must prese
 
 **OPEN / ACTIVE**
 
-Obtain independent reproduction, criticism, counterexamples, interoperability findings and real-workload evidence against the current supported public release `v1.0.0`. Historical Alpha.6/Alpha.5 evidence remains retained unless a protocol explicitly freezes another source.
+Obtain independent reproduction, criticism, counterexamples, interoperability findings and real-workload evidence against the current supported public release `v1.0.1`. Historical Alpha.6/Alpha.5 evidence remains retained unless a protocol explicitly freezes another source.
 
 Tracking: issues `#114` and `#118`.
 
@@ -73,7 +73,7 @@ No general backend-equivalence claim is authorized.
 
 **NOT YET CLAIMED**
 
-Linux x86_64 remains the public support boundary for stable v1.0.0. ARM64 or additional operating-system support may be reconsidered only after independent, reproducible platform evidence closes the relevant compatibility and semantic gates.
+Linux x86_64 remains the public support boundary for stable v1.0.1. ARM64 or additional operating-system support may be reconsidered only after independent, reproducible platform evidence closes the relevant compatibility and semantic gates.
 
 Historical ARM64 negative evidence remains retained and must not be reinterpreted as support.
 
@@ -87,8 +87,8 @@ Future public releases should preserve the v1.0.0 release standard or strengthen
 4. bind checksums and provenance to the exact artifact;
 5. publish an immutable version tag/release;
 6. consume the public artifact as a fresh user on supported environments;
-7. move the stable `v1` channel only after public-artifact proofs pass;
-8. prove registry installation after publication;
+7. publish the stable crates and verify an exact installation after public artifact checks pass.
+8. move the stable `v1` channel and verify all four Action verdicts.
 9. retain every failed attempt and material negative result.
 
 ## Historical program record

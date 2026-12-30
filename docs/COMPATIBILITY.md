@@ -2,12 +2,12 @@
 
 Status: **V1_STABLE_CONTRACT_ACTIVE_BOUNDED — RELEASED**  
 Tracking: P9.3 / issue #134  
-Current public stable release: `v1.0.0`  
+Current public stable release: `v1.0.1`
 Stable-support policy: `docs/SUPPORT_POLICY.md`
 
 This document defines the bounded compatibility and stability contract for the released stable v1 line.
 
-v1.0.0 has been released through the qualified stable release-control chain. Independent external validation is not claimed.
+[v1.0.1](releases/v1.0.1.md) keeps the v1.0.0 verdict, baseline and policy contracts. A successful `O_TMPFILE` open whose identity cannot be represented in raw observation v2 now gets a specific diagnostic. An incomplete run still returns ERROR (2) from `learn` and `check`. Independent external validation is not claimed.
 
 ## Compatibility principle
 
@@ -58,6 +58,8 @@ Stable facts:
 - unsupported semantic states fail explicitly rather than being silently migrated.
 
 ### Current upgrade source
+
+The v1.0.1 qualification checked profile-4 baselines written by 1.0.0 with 1.0.1 and in the reverse direction. The controlled unchanged and drift checks returned PASS (0) and REVIEW (10) without changing the baseline bytes.
 
 **Alpha.6 profile-4 was the qualified upgrade source for v1.0.0 and remains preserved rollback/upgrade evidence.**
 
@@ -118,7 +120,7 @@ A future breaking report/schema change requires an explicit version boundary and
 
 ## 6. Stable CLI surface
 
-Stable v1 candidate commands:
+Stable v1 commands
 
 - `doctor`
 - `init`
@@ -140,7 +142,7 @@ Public documentation of a research/lower-level interface does not automatically 
 
 ## 7. Stable GitHub Action surface
 
-The future `AETHERXGLOBAL/execsurface@v1` stable candidate includes these inputs:
+The stable `AETHERXGLOBAL/execsurface@v1` Action accepts these inputs.
 
 - `command`
 - `baseline`
@@ -152,7 +154,7 @@ The future `AETHERXGLOBAL/execsurface@v1` stable candidate includes these inputs
 - `upload-artifact`
 - `artifact-name`
 
-Candidate stable outputs:
+Stable Action outputs
 
 - `verdict`
 - `exit-code`
@@ -217,11 +219,11 @@ Experimental eBPF/BPF-LSM and imported/research backends are **not part of the s
 Qualified Alpha.6 evidence, replayed through v1 qualification, proves:
 
 - exact public prebuilt artifact: PASS on Ubuntu 24.04 x86_64;
-- exact current prebuilt artifact: FAIL on Ubuntu 22.04 because it requires `GLIBC_2.39`.
+- exact Alpha.6 prebuilt artifact: FAIL on Ubuntu 22.04 because it requires `GLIBC_2.39`.
 
 Therefore v1 must not claim that the current prebuilt-artifact strategy supports all Linux x86_64 userlands.
 
-Unless V1-R1 deliberately changes the stable build floor and the exact v1 RC reproves older-userland compatibility, the qualified prebuilt-binary support floor is an Ubuntu-24.04 / glibc-2.39-class x86_64 environment with the required ptrace capability.
+For the v1.0.1 prebuilt binary and remote Action, use Ubuntu 24.04 x86_64 or a comparable glibc 2.39 environment with native `ptrace` available. The earlier failure above remains historical evidence. On Ubuntu 22.04 use the local-build route.
 
 ### crates.io / local-build path
 

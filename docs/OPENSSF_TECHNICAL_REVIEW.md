@@ -1,8 +1,8 @@
 # ExecSurface — OpenSSF Technical Review Pack
 
 Tracking: #94, #114, #118
-Current public release: `v1.0.0`
-Release source: `e70169b959f2163715090c371335fa6c5591e3e4`
+Current public release: `v1.0.1`
+Release source: [v1.0.1 tag](https://github.com/AETHERXGLOBAL/execsurface/tree/v1.0.1) · [Verified commit and workflow](STATUS.md#v101-release-evidence)
 Audience: OpenSSF engineers, maintainers and researchers evaluating technical fit, overlap, reproducibility, architecture and interoperability.
 
 The prior Alpha.4 review pack is retained unchanged at `docs/archive/engagement/OPENSSF_TECHNICAL_REVIEW_ALPHA4.md`.
@@ -29,7 +29,7 @@ Native ptrace is the bounded public reference observer, not universal authority 
 
 ## Current limitations reviewers should challenge
 
-- Stable v1.0.0 support is bounded to Linux x86_64; ARM64 support is not claimed.
+- Stable v1.0.1 support is bounded to Linux x86_64; ARM64 support is not claimed.
 - ptrace availability depends on kernel/security/container/namespace configuration.
 - ptrace can perturb workloads and has workload-dependent overhead.
 - pathname userspace observations are not kernel-object identity.
@@ -44,8 +44,9 @@ Native ptrace is the bounded public reference observer, not universal authority 
 ### Registry
 
 ```bash
-cargo install execsurface --version "=1.0.0" --locked
-execsurface --version
+cargo install execsurface --version "=1.0.1" --locked &&
+test "$(execsurface --version)" = "execsurface 1.0.1" &&
+execsurface --version &&
 execsurface doctor
 ```
 
@@ -60,15 +61,13 @@ uses: AETHERXGLOBAL/execsurface@v1
 Immutable review pin:
 
 ```yaml
-uses: AETHERXGLOBAL/execsurface@v1.0.0
+uses: AETHERXGLOBAL/execsurface@v1.0.1
 ```
 
 ## Minimal falsification walkthrough
 
 ```bash
-rm -rf /tmp/execsurface-review
-mkdir -p /tmp/execsurface-review
-cd /tmp/execsurface-review
+work="$(mktemp -d)" && cd "$work"
 execsurface learn -- /bin/bash -lc 'true'
 execsurface check --json-output pass-report.json -- /bin/bash -lc 'true'
 set +e
@@ -88,7 +87,7 @@ Do not send secrets or private payload data.
 
 ## Post-release validation governance
 
-Stable v1.0.0 was published after the repository's strengthened internal qualification and release-control gates. Independent external validation remains open as additional evidence and is not claimed. Internal release proofs do not become independent evidence merely because the release is public.
+Stable v1.0.1 was published after the repository's strengthened internal qualification and release-control gates. Independent external validation remains open as additional evidence and is not claimed. Internal release proofs do not become independent evidence merely because the release is public.
 
 Do not describe external interaction as OpenSSF validation, Linux Foundation approval, partnership, endorsement or adoption unless exact external evidence supports that wording.
 

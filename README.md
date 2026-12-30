@@ -1,6 +1,8 @@
-<p align="center"><strong>AETHER X GLOBAL</strong></p>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/AETHERXGLOBAL/.github/main/profile/assets/aether-x-premium-banner.png" alt="AETHER X GLOBAL" width="100%" />
+</p>
 
-# ExecSurface
+<h1 align="center">ExecSurface</h1>
 
 <p align="center"><strong>Code diff shows what changed. ExecSurface shows what started happening.</strong></p>
 
@@ -9,29 +11,31 @@
   <a href="https://github.com/AETHERXGLOBAL/execsurface/releases"><img alt="Release" src="https://img.shields.io/github/v/release/AETHERXGLOBAL/execsurface?include_prereleases&label=release"></a>
   <img alt="License Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue">
   <img alt="Linux x86_64" src="https://img.shields.io/badge/platform-Linux%20x86__64-informational">
-  <img alt="Stable v1.0" src="https://img.shields.io/badge/status-Stable%20v1.0-brightgreen">
+  <a href="https://crates.io/crates/execsurface/1.0.1"><img alt="Stable v1.0.1" src="https://img.shields.io/badge/status-Stable%20v1.0.1-brightgreen"></a>
+  <a href="https://github.com/AETHERXGLOBAL/execsurface/actions/workflows/public-consumer-smoke.yml"><img alt="Public consumer checks" src="https://github.com/AETHERXGLOBAL/execsurface/actions/workflows/public-consumer-smoke.yml/badge.svg?branch=main"></a>
 </p>
 
 ExecSurface learns an accepted **runtime execution surface**, runs the same command later, and reports execution behavior that appeared, disappeared, or changed.
 
 It is intended for CI pipelines, dependencies, developer tools and AI-assisted workflows where source review alone does not show every runtime effect.
 
-> **Current stable release:** **v1.0.0** is the supported stable release for the documented Linux x86_64 + native `ptrace` product boundary.
+> **Current stable release:** **v1.0.1** for Linux x86_64 with native `ptrace`. [Release notes](docs/releases/v1.0.1.md) · [GitHub Release](https://github.com/AETHERXGLOBAL/execsurface/releases/tag/v1.0.1) · [crates.io](https://crates.io/crates/execsurface/1.0.1)
 >
-> **Self-service:** no signup, API key, meeting, or AETHER X approval is required.
+> Run it locally without an account or API key. [Five-minute guide](docs/QUICKSTART_5_MIN.md) · [GitHub Action](docs/GITHUB_ACTION.md) · [Qualification results](docs/STATUS.md)
 >
-> **Important stable-v1 boundary:** an ExecSurface PASS is a drift-verdict PASS, not proof that the wrapped target command itself exited successfully. See [What a result means](#what-a-result-means) and [Current Status](docs/STATUS.md).
+> **Read PASS as a drift verdict.** A command can fail and still match its baseline. Check the command’s exit code separately. See [What a result means](#what-a-result-means) and [Current Status](docs/STATUS.md).
 
 ## Try a change you can see
 
-Run this in a checkout of this repository with Bash on Linux x86_64 and native ptrace available. The example uses a temporary directory. It leaves your project files and system settings alone.
+Run this from a [v1.0.1 checkout](https://github.com/AETHERXGLOBAL/execsurface/tree/v1.0.1) on Linux x86_64 with Bash and native `ptrace` available. The example uses a temporary directory and leaves your project files and system settings alone.
 
 ```bash
-cargo install execsurface --version "=1.0.0" --locked
+cargo install execsurface --version "=1.0.1" --locked &&
+test "$(execsurface --version)" = "execsurface 1.0.1" &&
 bash scripts/try-execsurface.sh
 ```
 
-If you already have the [release binary](https://github.com/AETHERXGLOBAL/execsurface/releases/tag/v1.0.0), pass its path as the first argument to the script and skip the Cargo installation.
+If you already have the [release binary](https://github.com/AETHERXGLOBAL/execsurface/releases/tag/v1.0.1), pass its path as the first argument to the script and skip the Cargo installation.
 
 | Step | Native command | Expected drift result |
 | --- | --- | --- |
@@ -41,7 +45,7 @@ If you already have the [release binary](https://github.com/AETHERXGLOBAL/execsu
 
 The script checks the baseline bytes after each comparison. A run with incomplete file identity cannot establish a trusted baseline. See [temporary files](docs/TROUBLESHOOTING.md#anonymous-temporary-files-on-linux).
 
-**Source build** — 1.0.1 is under qualification. Run `cargo install --locked --path crates/execsurface-cli --root ./trial` and `bash scripts/try-execsurface.sh ./trial/bin/execsurface` to test a local copy. The published package and Action still use 1.0.0.
+**What changed in 1.0.1** — When a successful Linux `O_TMPFILE` open leaves the observer without a stable file identity, `learn` and `check` now explain the **ERROR (2)**. The target itself can still succeed. The affected run cannot produce an accepted baseline.
 
 ## Why developers use it
 
@@ -77,23 +81,22 @@ Choose the path that matches your environment.
 
 ### A. Linux x86_64 — no Rust required (recommended first run)
 
-Download the published release, verify its checksum, and install it in your user path:
+Use the prebuilt archive on Ubuntu 24.04 x86_64 or a comparable glibc 2.39 environment. On Ubuntu 22.04, use the [Rust installation](#b-rust-already-installed). Verify the checksum before installing.
 
 ```bash
-VERSION=v1.0.0
+VERSION=v1.0.1
 TARGET=x86_64-unknown-linux-gnu
 ASSET="execsurface-${VERSION}-${TARGET}.tar.gz"
 
-curl -fLO "https://github.com/AETHERXGLOBAL/execsurface/releases/download/${VERSION}/${ASSET}"
-curl -fLO "https://github.com/AETHERXGLOBAL/execsurface/releases/download/${VERSION}/${ASSET}.sha256"
-sha256sum -c "${ASSET}.sha256"
-tar -xzf "${ASSET}"
-
-mkdir -p "$HOME/.local/bin"
-install -m 0755 "execsurface-${VERSION}-${TARGET}/execsurface" "$HOME/.local/bin/execsurface"
-export PATH="$HOME/.local/bin:$PATH"
-
-execsurface --version
+curl -fLO "https://github.com/AETHERXGLOBAL/execsurface/releases/download/${VERSION}/${ASSET}" &&
+curl -fLO "https://github.com/AETHERXGLOBAL/execsurface/releases/download/${VERSION}/${ASSET}.sha256" &&
+sha256sum -c "${ASSET}.sha256" &&
+tar -xzf "${ASSET}" &&
+mkdir -p "$HOME/.local/bin" &&
+install -m 0755 "execsurface-${VERSION}-${TARGET}/execsurface" "$HOME/.local/bin/execsurface" &&
+export PATH="$HOME/.local/bin:$PATH" &&
+test "$(execsurface --version)" = "execsurface 1.0.1" &&
+execsurface --version &&
 execsurface doctor
 ```
 
@@ -102,12 +105,13 @@ Then run the controlled **PASS → REVIEW** walkthrough in **[Five-Minute Start]
 ### B. Rust already installed
 
 ```bash
-cargo install execsurface --version "=1.0.0" --locked
-execsurface --version
+cargo install execsurface --version "=1.0.1" --locked &&
+test "$(execsurface --version)" = "execsurface 1.0.1" &&
+execsurface --version &&
 execsurface doctor
 ```
 
-The current stable release is `v1.0.0`. Exact-version installation remains recommended for reproducible evaluation. See [crates.io Publishing](docs/CRATES_IO_PUBLISHING.md).
+The [1.0.1 package](https://crates.io/crates/execsurface/1.0.1) pins the CLI version. To build the [tagged source](https://github.com/AETHERXGLOBAL/execsurface/tree/v1.0.1) locally, run `cargo install --locked --path crates/execsurface-cli --root ./trial` from that checkout, then `bash scripts/try-execsurface.sh ./trial/bin/execsurface`. See [registry publication](docs/CRATES_IO_PUBLISHING.md).
 
 ### C. Add it to a GitHub Actions project
 
@@ -155,7 +159,7 @@ If `doctor` fails, follow the action it prints and see **[Troubleshooting](docs/
 | REVIEW | 10 | one or more findings require review |
 | BLOCK | 20 | one or more findings matched blocking policy |
 
-**Stable v1 target-outcome boundary:** these exit codes are ExecSurface verdict codes. The wrapped target command's native exit code or terminating signal is retained in the structured report but is **not verdict-bearing in v1.0.0**. Therefore `ExecSurface: PASS` does not mean the wrapped target command succeeded. A nonzero or signalled target can still receive PASS when there is no policy-relevant execution-surface finding. Keep the target command's own success/failure gate when correctness of that command matters. This contract was explicitly frozen before v1 release.
+**Stable v1 target-outcome boundary:** these exit codes are ExecSurface verdict codes. The wrapped target command's native exit code or terminating signal is retained in the structured report but is **not verdict-bearing in v1.0.1**. Therefore `ExecSurface: PASS` does not mean the wrapped target command succeeded. A nonzero or signalled target can still receive PASS when there is no policy-relevant execution-surface finding. Keep the target command's own success/failure gate when correctness of that command matters. This contract was explicitly frozen before v1 release.
 
 ExecSurface does **not** infer that drift is malicious. It reports observed drift and evaluates the explicit policy you selected.
 
@@ -193,9 +197,9 @@ The baseline answers what canonical execution surface was accepted. The policy a
 
 ## Qualification and independent evaluation
 
-ExecSurface v1.0.0 completed the repository's strengthened internal stable-release qualification for the documented Linux x86_64 + native `ptrace` boundary. The release chain proved exact source/tag identity, checksum and provenance, zero-contact public binary consumption, immutable-tag installation, stable `@v1` PASS/REVIEW/BLOCK/ERROR behavior, and exact crates.io installation. Independent external validation is not claimed. See **[Current Status](docs/STATUS.md)** for exact run IDs and limitations.
+The v1.0.1 release checks covered the tagged source, archive checksum and provenance, installation from the tag and crates.io, and PASS, REVIEW, BLOCK and ERROR through both Action references. See [release evidence and limits](docs/STATUS.md#v101-release-evidence). Independent external validation is not claimed.
 
-Independent external validation remains open as additional evidence rather than a blocker to this bounded stable-v1.0.0 state. Use [Self-Service Start](docs/SELF_SERVICE_START.md), [Five-Minute Start](docs/QUICKSTART_5_MIN.md), [Independent Evaluation](docs/INDEPENDENT_EVALUATION.md), and [Technical Evaluation Pack](docs/TECHNICAL_EVALUATION.md).
+To reproduce the results, follow [Self-Service Start](docs/SELF_SERVICE_START.md), [Five-Minute Start](docs/QUICKSTART_5_MIN.md), [Independent Evaluation](docs/INDEPENDENT_EVALUATION.md), or the [Technical Evaluation Pack](docs/TECHNICAL_EVALUATION.md).
 
 External findings remain welcome through **[Issue #118 — Independent External Validation & Post-Release Review](https://github.com/AETHERXGLOBAL/execsurface/issues/118)**. Negative, partial, unsupported-environment, usability and performance-problem results are welcome. Internal qualification is not evidence of independent adoption or external validation.
 
@@ -205,7 +209,7 @@ On **2026-09-27**, the maintainer of [awesome-ai-security-tools](https://github.
 
 **Scope of that review:** source/documentation inspection only — **the reviewer did not execute ExecSurface**. The reviewer independently identified meaningful caveats: the observed command executes before a BLOCK decision can prevent subsequent CI steps, evidence can contain sensitive paths or network destinations, and REVIEW may require explicit fail-on-review configuration. This watchlist inclusion is **not** an endorsement, security audit, external runtime validation, integration, customer adoption or a review of the later stable v1.0.0 release.
 
-Current v1 product behavior and validation must be assessed against the [v1.0.0 release](https://github.com/AETHERXGLOBAL/execsurface/releases/tag/v1.0.0), the [current status](docs/STATUS.md) and fresh independent trials. The historic review remains useful adverse/neutral evidence; it does not certify the current release.
+Assess the [v1.0.1 release](https://github.com/AETHERXGLOBAL/execsurface/releases/tag/v1.0.1) against the [current status](docs/STATUS.md) and fresh trials. The historical Alpha review covers the code and documentation available at the time.
 
 ## Selected external technical engagement
 
@@ -226,10 +230,10 @@ For the company-level evidence summary, see the **[AETHER X GLOBAL organization 
 The current stable v1 distribution surfaces are:
 
 - checksum-verified GitHub Release binary for Linux x86_64;
-- exact stable install `cargo install execsurface --version "=1.0.0" --locked` for Rust users;
+- exact stable install `cargo install execsurface --version "=1.0.1" --locked` for Rust users;
 - GitHub Action `AETHERXGLOBAL/execsurface@v1` after stable-channel promotion.
 
-For maximum Action pinning, use `AETHERXGLOBAL/execsurface@v1.0.0`.
+To keep the Action on this release, use `AETHERXGLOBAL/execsurface@v1.0.1`.
 
 Optional GitHub build provenance verification:
 
@@ -252,7 +256,8 @@ Key documents:
 - [Troubleshooting](docs/TROUBLESHOOTING.md)
 - [Independent Evaluation](docs/INDEPENDENT_EVALUATION.md)
 - [Technical Evaluation Pack](docs/TECHNICAL_EVALUATION.md)
-- [v1.0.0 stable release record](docs/releases/v1.0.0.md)
+- [v1.0.1 stable release record](docs/releases/v1.0.1.md)
+- [v1.0.0 release and rollback reference](docs/releases/v1.0.0.md)
 - [Alpha.6 historical release record](docs/releases/v0.1.0-alpha.6.md)
 - [Alpha.5 historical release record](docs/releases/v0.1.0-alpha.5.md)
 - [Roadmap](ROADMAP.md)

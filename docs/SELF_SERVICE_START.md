@@ -2,24 +2,26 @@
 
 No signup, meeting, API key, or AETHER X approval is required.
 
-Stable `v1.0.0` support: **Linux x86_64**.
+Stable `v1.0.1` support: **Linux x86_64**.
 
 ## Install — recommended path (no Rust required)
 
+Use Ubuntu 24.04 x86_64 or a comparable glibc 2.39 environment with native `ptrace`. For Ubuntu 22.04, use the [Cargo installation](CRATES_IO_PUBLISHING.md#current-public-install).
+
 ```bash
-VERSION=v1.0.0
+VERSION=v1.0.1
 TARGET=x86_64-unknown-linux-gnu
 ASSET="execsurface-${VERSION}-${TARGET}.tar.gz"
 
-curl -fLO "https://github.com/AETHERXGLOBAL/execsurface/releases/download/${VERSION}/${ASSET}"
-curl -fLO "https://github.com/AETHERXGLOBAL/execsurface/releases/download/${VERSION}/${ASSET}.sha256"
-sha256sum -c "${ASSET}.sha256"
-tar -xzf "${ASSET}"
-
-mkdir -p "$HOME/.local/bin"
-install -m 0755 "execsurface-${VERSION}-${TARGET}/execsurface" "$HOME/.local/bin/execsurface"
-export PATH="$HOME/.local/bin:$PATH"
-execsurface --version
+curl -fLO "https://github.com/AETHERXGLOBAL/execsurface/releases/download/${VERSION}/${ASSET}" &&
+curl -fLO "https://github.com/AETHERXGLOBAL/execsurface/releases/download/${VERSION}/${ASSET}.sha256" &&
+sha256sum -c "${ASSET}.sha256" &&
+tar -xzf "${ASSET}" &&
+mkdir -p "$HOME/.local/bin" &&
+install -m 0755 "execsurface-${VERSION}-${TARGET}/execsurface" "$HOME/.local/bin/execsurface" &&
+export PATH="$HOME/.local/bin:$PATH" &&
+test "$(execsurface --version)" = "execsurface 1.0.1" &&
+execsurface --version &&
 execsurface doctor
 ```
 
@@ -28,12 +30,13 @@ Do not run the binary if checksum verification fails.
 ## Alternative install — crates.io
 
 ```bash
-cargo install execsurface --version "=1.0.0" --locked
-execsurface --version
+cargo install execsurface --version "=1.0.1" --locked &&
+test "$(execsurface --version)" = "execsurface 1.0.1" &&
+execsurface --version &&
 execsurface doctor
 ```
 
-The current public release is stable `v1.0.0`. Exact-version installation remains recommended for reproducible evaluation.
+Confirm that `execsurface --version` prints `execsurface 1.0.1`. See [crates.io](https://crates.io/crates/execsurface/1.0.1) for the exact package.
 
 ## Start in your project
 
@@ -59,4 +62,4 @@ Run `execsurface doctor`, then use [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md). E
 
 ## Product boundary
 
-Stable v1.0.0 supports the documented Linux x86_64 boundary with native `ptrace` as the correctness-reference backend. ExecSurface reports observed runtime execution-surface drift; it does not prove software is safe and is not antivirus, EDR, malware detection, or a sandbox.
+Stable v1.0.1 supports the documented Linux x86_64 boundary with native `ptrace` as the correctness-reference backend. ExecSurface reports observed runtime execution-surface drift; it does not prove software is safe and is not antivirus, EDR, malware detection, or a sandbox.

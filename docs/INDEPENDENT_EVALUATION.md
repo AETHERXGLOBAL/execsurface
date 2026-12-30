@@ -2,7 +2,7 @@
 
 This guide is for developers, maintainers, security engineers, CI owners, and researchers who want to evaluate ExecSurface independently, without contacting AETHER X first.
 
-Current public version: `v1.0.0`
+Current public version: `v1.0.1`
 
 Supported public environment: Linux x86_64
 
@@ -18,25 +18,29 @@ It does not prove software safety and it is not antivirus, EDR, malware detectio
 
 ### Recommended exact public-release path
 
+Use Ubuntu 24.04 x86_64 or a comparable glibc 2.39 environment with native `ptrace`. For Ubuntu 22.04, use the [Cargo installation](CRATES_IO_PUBLISHING.md#current-public-install).
+
 ```bash
-VERSION=v1.0.0
+VERSION=v1.0.1
 TARGET=x86_64-unknown-linux-gnu
 ASSET="execsurface-${VERSION}-${TARGET}.tar.gz"
 
-curl -fLO "https://github.com/AETHERXGLOBAL/execsurface/releases/download/${VERSION}/${ASSET}"
-curl -fLO "https://github.com/AETHERXGLOBAL/execsurface/releases/download/${VERSION}/${ASSET}.sha256"
-sha256sum -c "${ASSET}.sha256"
-tar -xzf "${ASSET}"
-mkdir -p "$HOME/.local/bin"
-install -m 0755 "execsurface-${VERSION}-${TARGET}/execsurface" "$HOME/.local/bin/execsurface"
-export PATH="$HOME/.local/bin:$PATH"
+curl -fLO "https://github.com/AETHERXGLOBAL/execsurface/releases/download/${VERSION}/${ASSET}" &&
+curl -fLO "https://github.com/AETHERXGLOBAL/execsurface/releases/download/${VERSION}/${ASSET}.sha256" &&
+sha256sum -c "${ASSET}.sha256" &&
+tar -xzf "${ASSET}" &&
+mkdir -p "$HOME/.local/bin" &&
+install -m 0755 "execsurface-${VERSION}-${TARGET}/execsurface" "$HOME/.local/bin/execsurface" &&
+export PATH="$HOME/.local/bin:$PATH" &&
+test "$(execsurface --version)" = "execsurface 1.0.1" &&
 execsurface --version
 ```
 
 ### crates.io alternative
 
 ```bash
-cargo install execsurface --version "=1.0.0" --locked
+cargo install execsurface --version "=1.0.1" --locked &&
+test "$(execsurface --version)" = "execsurface 1.0.1" &&
 execsurface --version
 ```
 
@@ -111,7 +115,10 @@ permissions:
   contents: read
 
 steps:
-  - uses: actions/checkout@v4
+  - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+  - name: Check the target independently
+    run: cargo test --locked
 
   - name: ExecSurface
     uses: AETHERXGLOBAL/execsurface@v1
@@ -121,7 +128,7 @@ steps:
       policy: execsurface-policy.json
 ```
 
-For immutable evaluation of this release, pin `AETHERXGLOBAL/execsurface@v1.0.0`.
+For immutable evaluation of this release, pin `AETHERXGLOBAL/execsurface@v1.0.1`.
 
 Pin other third-party Actions to immutable SHAs in security-sensitive repositories according to your own supply-chain policy.
 
@@ -133,7 +140,8 @@ External evaluators are explicitly invited to test and criticize these boundarie
 - shared-FD / clone concurrency can be conservatively marked incomplete rather than claiming exact attribution;
 - conservative false incompleteness is possible;
 - memory-mapped and io_uring behavior are not claimed as fully covered by the current fd-attribution model;
-- support is Linux x86_64 public alpha, not universal Linux/container support;
+- stable support is limited to Linux x86_64 with native `ptrace` available, subject to the [installation route](COMPATIBILITY.md#9-platform-installation-route-and-observer-boundary).
+- a successful `O_TMPFILE` open may leave file identity incomplete, so [the CLI can return ERROR (2)](TROUBLESHOOTING.md#anonymous-temporary-files-on-linux) even when the target succeeds.
 - BPF-LSM/kernel-hook work remains research/managed and non-default;
 - incomplete evidence cannot silently become PASS.
 

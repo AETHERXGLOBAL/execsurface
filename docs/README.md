@@ -5,7 +5,8 @@ This directory separates **current public guidance** from **engineering evidence
 ## Current public product
 
 - [Current Status](STATUS.md) — authoritative public support, distribution and validation state.
-- [Production Readiness](PRODUCTION_READINESS.md) — retained P9 qualification contract and evidence supporting the published bounded v1.0.0 release.
+- [v1.0.1 release notes](releases/v1.0.1.md) — unnamed temporary files, upgrade and rollback.
+- [Production Readiness](PRODUCTION_READINESS.md) — historical P9 qualification and evidence for the first stable release, v1.0.0.
 - [Compatibility & Stability Contract](COMPATIBILITY.md) — active stable-v1 compatibility boundary and its qualification evidence.
 - [Five-Minute Start](QUICKSTART_5_MIN.md) — shortest controlled PASS → REVIEW walkthrough.
 - [Self-Service Start](SELF_SERVICE_START.md) — installation and first-use path for independent users.
@@ -64,6 +65,6 @@ When documents from different dates appear to conflict, use this order for curre
 4. the latest release-specific document under `docs/releases/`;
 5. dated milestone/development/archive records for chronology and historical evidence only.
 
-ExecSurface **v1.0.0** is the supported stable release for Linux x86_64 with native ptrace as the bounded public observer. Alpha.5/Alpha.6 are immutable historical releases, not recommended for new onboarding. ARM64 and independent external validation are not claimed without corresponding evidence.
+ExecSurface **v1.0.1** is the supported stable release for Linux x86_64 with native ptrace as the bounded public observer. Alpha.5/Alpha.6 are immutable historical releases, not recommended for new onboarding. ARM64 and independent external validation are not claimed without corresponding evidence.
 
 Security-sensitive findings must follow [`SECURITY.md`](../SECURITY.md) rather than public evidence channels.

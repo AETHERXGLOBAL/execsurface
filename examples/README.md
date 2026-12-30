@@ -1,6 +1,6 @@
 # ExecSurface examples — current v1 first
 
-**For new users, use stable ExecSurface v1.0.0, not the historical Alpha tags.**
+**Start with ExecSurface v1.0.1 on Linux x86_64.**
 
 | Path | Status | Recommended use |
 | --- | --- | --- |
@@ -11,9 +11,9 @@
 
 ## Supported stable release
 
-- GitHub Release: https://github.com/AETHERXGLOBAL/execsurface/releases/tag/v1.0.0
+- [GitHub Release](https://github.com/AETHERXGLOBAL/execsurface/releases/tag/v1.0.1) · [Tagged source](https://github.com/AETHERXGLOBAL/execsurface/tree/v1.0.1) · [crates.io](https://crates.io/crates/execsurface/1.0.1)
 - Stable Action: `AETHERXGLOBAL/execsurface@v1`
-- Immutable Action: `AETHERXGLOBAL/execsurface@v1.0.0`
+- Immutable Action: `AETHERXGLOBAL/execsurface@v1.0.1`
 - Linux x86_64 with native `ptrace`; see [current status](../docs/STATUS.md).
 - A PASS is an execution-surface drift result, **not** proof that the target command exited successfully. Keep the native test/build step independent.
 

@@ -24,7 +24,7 @@ ExecSurface learns an accepted runtime execution surface for a command and later
 
 It is designed for software repositories, CI pipelines, dependency updates, developer tools, and AI tooling where source review alone does not show every runtime effect.
 
-Stable `v1.0.0` supports Linux x86_64 and uses the native `ptrace` observer as its correctness-reference backend.
+Stable `v1.0.1` supports Linux x86_64 and uses the native `ptrace` observer as its correctness-reference backend.
 
 Typical workflow:
 
@@ -41,7 +41,7 @@ ExecSurface does not prove software safety and is not an antivirus, EDR, malware
 ## Stable Action reference
 
 ```yaml
-uses: AETHERXGLOBAL/execsurface@v0.1
+uses: AETHERXGLOBAL/execsurface@v1
 ```
 
 ## Evaluation link

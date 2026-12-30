@@ -2,15 +2,15 @@
 
 **Purpose:** let an external engineer independently reproduce one unchanged-runtime PASS and one controlled runtime-drift REVIEW in roughly 5–10 minutes, with machine-readable evidence and without AETHER X assistance.
 
-**Current public release:** `v1.0.0`
+**Current public release:** `v1.0.1`
 
-**Current boundary:** stable `v1.0.0` on Linux x86_64. Native `ptrace` is the public default/reference observer. This evaluation is not a malware test, sandbox, EDR assessment, enforcement-system test, or proof of program safety.
+**Current boundary:** stable `v1.0.1` on Linux x86_64. Native `ptrace` is the public default/reference observer. This evaluation is not a malware test, sandbox, EDR assessment, enforcement-system test, or proof of program safety.
 
 ## What this evaluation demonstrates
 
 The evaluator will:
 
-1. install the exact published `v1.0.0` binary and verify its checksum;
+1. install the exact published `v1.0.1` binary and verify its checksum;
 2. verify environment readiness;
 3. learn an explicit tiny baseline;
 4. re-run the same command and obtain `PASS`;
@@ -23,28 +23,29 @@ A failure, unsupported environment, incomplete observation or unexpected result 
 
 No Rust toolchain is required for the primary evaluation path.
 
+Use Ubuntu 24.04 x86_64 or a comparable glibc 2.39 environment with native `ptrace`. For Ubuntu 22.04, use the [Cargo installation](CRATES_IO_PUBLISHING.md#current-public-install).
+
 ```bash
-VERSION=v1.0.0
+VERSION=v1.0.1
 TARGET=x86_64-unknown-linux-gnu
 ASSET="execsurface-${VERSION}-${TARGET}.tar.gz"
 
-curl -fLO "https://github.com/AETHERXGLOBAL/execsurface/releases/download/${VERSION}/${ASSET}"
-curl -fLO "https://github.com/AETHERXGLOBAL/execsurface/releases/download/${VERSION}/${ASSET}.sha256"
-sha256sum -c "${ASSET}.sha256"
-tar -xzf "${ASSET}"
-
-mkdir -p "$HOME/.local/bin"
-install -m 0755 "execsurface-${VERSION}-${TARGET}/execsurface" "$HOME/.local/bin/execsurface"
-export PATH="$HOME/.local/bin:$PATH"
-
-execsurface --version
+curl -fLO "https://github.com/AETHERXGLOBAL/execsurface/releases/download/${VERSION}/${ASSET}" &&
+curl -fLO "https://github.com/AETHERXGLOBAL/execsurface/releases/download/${VERSION}/${ASSET}.sha256" &&
+sha256sum -c "${ASSET}.sha256" &&
+tar -xzf "${ASSET}" &&
+mkdir -p "$HOME/.local/bin" &&
+install -m 0755 "execsurface-${VERSION}-${TARGET}/execsurface" "$HOME/.local/bin/execsurface" &&
+export PATH="$HOME/.local/bin:$PATH" &&
+test "$(execsurface --version)" = "execsurface 1.0.1" &&
+execsurface --version &&
 execsurface doctor
 ```
 
 Expected version:
 
 ```text
-execsurface 1.0.0
+execsurface 1.0.1
 ```
 
 Optional build-provenance verification when GitHub CLI attestation support is available:
@@ -60,8 +61,9 @@ A valid build attestation binds an artifact to a build source/workflow. It does 
 If Rust/Cargo is already installed:
 
 ```bash
-cargo install execsurface --version "=1.0.0" --locked
-execsurface --version
+cargo install execsurface --version "=1.0.1" --locked &&
+test "$(execsurface --version)" = "execsurface 1.0.1" &&
+execsurface --version &&
 execsurface doctor
 ```
 
@@ -70,9 +72,7 @@ If either public installation path fails, retain that failure rather than substi
 ## 2. Create an isolated evaluation workspace
 
 ```bash
-rm -rf /tmp/execsurface-technical-evaluation
-mkdir -p /tmp/execsurface-technical-evaluation
-cd /tmp/execsurface-technical-evaluation
+work="$(mktemp -d)" && cd "$work"
 ```
 
 ## 3. Learn the accepted baseline
@@ -170,7 +170,7 @@ Inspect at least:
 
 ## 8. Current authority and limitation notes
 
-The stable `v1.0.0` reference backend is native `ptrace`.
+The stable `v1.0.1` reference backend is native `ptrace`.
 
 Important boundaries:
 
@@ -178,18 +178,19 @@ Important boundaries:
 - known pathname-pointer TOCTOU remains an architectural limitation;
 - shared-FD concurrency is conservatively fail-closed when attribution cannot be justified; this prevents the known false-completeness class but can create false incompleteness;
 - this is not an exact shared-FD attribution repair;
-- incomplete evidence cannot silently become PASS;
+- incomplete evidence cannot silently become PASS.
+- if the observer cannot establish a stable identity after a successful `O_TMPFILE` open, [the diagnostic](TROUBLESHOOTING.md#anonymous-temporary-files-on-linux) explains why `learn` and `check` return ERROR (2).
 - BPF-LSM/kernel-hook work remains research/managed and non-default;
 - no automatic hybrid selection or ptrace↔hybrid baseline interchangeability is authorized;
 - Linux x86_64 is the current public support scope.
 
-See `docs/architecture/PTRACE_VS_LSM_ARCHITECTURE_REVIEW.md` and `docs/releases/v1.0.0.md`.
+See `docs/architecture/PTRACE_VS_LSM_ARCHITECTURE_REVIEW.md` and `docs/releases/v1.0.1.md`.
 
 ## 9. What a successful evaluation establishes
 
 A successful run supports only a bounded statement such as:
 
-> The evaluator installed the exact public ExecSurface `v1.0.0` release, learned an accepted runtime surface, reproduced an unchanged PASS, introduced controlled runtime drift, and obtained a machine-readable REVIEW under the declared policy in the recorded environment.
+> The evaluator installed the exact public ExecSurface `v1.0.1` release, learned an accepted runtime surface, reproduced an unchanged PASS, introduced controlled runtime drift, and obtained a machine-readable REVIEW under the declared policy in the recorded environment.
 
 It does **not** establish:
 

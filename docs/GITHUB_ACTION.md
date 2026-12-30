@@ -8,12 +8,12 @@ The current stable Action channel is:
 AETHERXGLOBAL/execsurface@v1
 ```
 
-`v1` is the moving stable major channel and is promoted only after the immutable version release has passed release-binary, Cargo/tag and Action consumer gates.
+`v1` follows the supported stable release. For 1.0.1, the release workflow checked the immutable archive, tagged source installation, all four immutable Action verdicts and a fresh crates.io installation before moving this channel. It then verified all four verdicts through `@v1`. See [release evidence](STATUS.md#v101-release-evidence).
 
-For maximum pinning after this release, use:
+To pin this patch, use the immutable version tag.
 
 ```text
-AETHERXGLOBAL/execsurface@v1.0.0
+AETHERXGLOBAL/execsurface@v1.0.1
 ```
 
 Do not use `@main` or a historical Alpha channel as the normal consumer path.
@@ -24,7 +24,7 @@ For a Rust repository, use the **[stable-v1 copy-ready workflow](../examples/git
 
 Before adopting it, review and commit the policy and baseline, then configure the two **trusted repository variables** `EXECSURFACE_BASELINE_DIGEST` and `EXECSURFACE_POLICY_SHA256`. The values must come from trusted maintainer approval, not untrusted PR content. The baseline is learned using exactly the same `/bin/bash -lc` wrapper on a comparable Linux x86_64 environment; environmental differences may legitimately trigger REVIEW. Do not automatically rewrite the baseline to silence the result.
 
-The [v1 example qualification workflow](../.github/workflows/v1-consumer-example-smoke.yml) exercises the published `@v1` Action against PASS, REVIEW, BLOCK and ERROR with externally supplied custody pins. Its results are separate from the historic Alpha.5 Python/pytest example.
+The [v1 example qualification workflow](../.github/workflows/v1-consumer-example-smoke.yml) uses the v1.0.0 CLI to learn a profile-4 baseline. It checks PASS, REVIEW, BLOCK and ERROR with external custody pins through the published `@v1` Action. This covers compatibility with a previously learned baseline. The [release checks](STATUS.md#v101-release-evidence) exercise the current binary and Action together.
 
 
 ## Minimal workflow
@@ -55,14 +55,15 @@ jobs:
           fail-on-review: "false"
           upload-artifact: "true"
       - name: Show ExecSurface verdict
-        run: echo "ExecSurface verdict: ${{ steps.execsurface.outputs.verdict }}"
+        run: |
+          echo "ExecSurface verdict: ${{ steps.execsurface.outputs.verdict }}"
 ```
 
-The separate target-command step above is intentional. In stable v1.0.0, ExecSurface evaluates execution-surface drift; it does not turn the wrapped target's native exit code or signal into the ExecSurface verdict.
+The separate target-command step above is intentional. In stable v1.0.1, ExecSurface evaluates execution-surface drift; it does not turn the wrapped target's native exit code or signal into the ExecSurface verdict.
 
 ## Binary installation inside the Action
 
-Remote Action consumption does not build ExecSurface from source. The Action reads its pinned immutable release tag, downloads the Linux x86_64 archive and checksum, verifies the checksum and version, then runs the accepted check/verdict path. Repository-local `uses: ./` development uses a locked source build.
+The remote Action reads its pinned release tag, downloads the Linux x86_64 archive and checksum, and verifies the checksum and version before running the check. Use an Ubuntu 24.04 x86_64 runner or comparable glibc 2.39 environment with native `ptrace` available. Repository-local `uses: ./` development uses a locked source build.
 
 ## Wrapper consistency
 
@@ -123,4 +124,4 @@ ExecSurface does not require PR-comment write permission.
 
 A PASS means the recorded comparison and policy did not identify review/block execution-surface drift. It does not prove the target command succeeded, and it does not prove the program is safe.
 
-See [Current Status](STATUS.md) for the **stable v1.0.0 Linux x86_64/native-ptrace scope** and declared limitations. The old Alpha.5/Alpha.6 releases remain historical evidence, not current onboarding defaults.
+See [Current Status](STATUS.md) for the **stable v1.0.1 Linux x86_64/native-ptrace scope** and declared limitations. The old Alpha.5/Alpha.6 releases remain historical evidence, not current onboarding defaults.

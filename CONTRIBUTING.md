@@ -2,7 +2,7 @@
 
 ExecSurface prioritizes precision, reproducibility, explicit limitations, and evidence-preserving engineering.
 
-**Current supported public release:** `v1.0.0` within the documented Linux x86_64/native-`ptrace` contract. Older Alpha.5 contribution tasks and examples remain useful historical evidence, but they must not be presented as the current stable consumer path without a new exact-v1 run, public artifact verification and fresh CI.
+**Current supported public release:** `v1.0.1` within the documented Linux x86_64/native-`ptrace` contract. Older Alpha.5 contribution tasks and examples remain useful historical evidence, but they must not be presented as the current stable consumer path without a new exact-v1 run, public artifact verification and fresh CI.
 
 ## New to ExecSurface?
 
