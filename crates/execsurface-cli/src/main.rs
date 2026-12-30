@@ -329,6 +329,21 @@ fn parse_observe_args(args: &[OsString]) -> Result<ObserveArgs, String> {
     Err(usage("expected `--` before the target command"))
 }
 
+fn normalization_error(error: execsurface_normalize::NormalizeError, raw: &Observation) -> String {
+    if error == execsurface_normalize::NormalizeError::IncompleteObservation
+        && raw
+            .warnings
+            .iter()
+            .any(|warning| warning.code == "otmpfile_identity_unrepresentable")
+    {
+        return format!(
+            "{error}. An unnamed temporary file (O_TMPFILE) has no stable identity in raw v2. \
+             See docs/TROUBLESHOOTING.md before retrying."
+        );
+    }
+    error.to_string()
+}
+
 fn run_learn(args: &[OsString]) -> Result<(), String> {
     let parsed = parse_learn_args(args)?;
     let spec = CommandSpec::new(parsed.program.clone()).args(parsed.command_args.clone());
@@ -342,8 +357,8 @@ fn run_learn(args: &[OsString]) -> Result<(), String> {
     }
 
     let normalization = parsed.normalization_config()?;
-    let canonical_surface =
-        canonicalize(&observation, &normalization).map_err(|error| error.to_string())?;
+    let canonical_surface = canonicalize(&observation, &normalization)
+        .map_err(|error| normalization_error(error, &observation))?;
 
     let root_exec_path = observation
         .events
@@ -437,8 +452,8 @@ fn run_check(args: &[OsString]) -> Result<ExitCode, String> {
     let observation = observe_command(&spec).map_err(|error| error.to_string())?;
     validate_verdict_output_postflight(&parsed, &observation, &verdict_output_guard)?;
     let normalization = parsed.normalization_config()?;
-    let canonical_surface =
-        canonicalize(&observation, &normalization).map_err(|error| error.to_string())?;
+    let canonical_surface = canonicalize(&observation, &normalization)
+        .map_err(|error| normalization_error(error, &observation))?;
 
     let root_exec_path = observation
         .events

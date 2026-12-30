@@ -58,6 +58,17 @@ for mode in ("named", "anonymous"):
     else:
         assert proc.returncode == 2 and "ExecSurface: ERROR" in proc.stderr, proc.stderr
         assert not path.exists() and not path.is_symlink()
+        retained = Path("named.lock")
+        original = retained.read_bytes()
+        check = subprocess.run([exe, "check", "--baseline", str(retained), *target],
+                               text=True, capture_output=True)
+        assert marker.read_bytes() == b"ok"
+        marker.unlink()
+        assert check.returncode == 2 and "ExecSurface: ERROR" in check.stderr, check.stderr
+        assert retained.read_bytes() == original
+        if version == "1.0.1":
+            assert "O_TMPFILE" in check.stderr and "O_TMPFILE" in proc.stderr
+        print("CHECK", version, "anonymous native=0 cli=2 retained=unchanged")
     print("LEARN", version, mode, "native=0", "cli=" + str(proc.returncode),
           "baseline=" + str(path.exists()), "warnings=" + ",".join(sorted(codes)))
 PY

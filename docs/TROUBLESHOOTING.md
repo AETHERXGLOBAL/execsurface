@@ -172,7 +172,10 @@ The separate `side_effectful_open_identity_divergence` warning can also occur
 for other reasons. A warning from an older build or a path suffix alone cannot
 establish the flags used by that workload.
 
-Keep the run as ERROR even if the target command succeeds. Preserve the raw
+The 1.0.1 source candidate also calls out `O_TMPFILE` in the `learn` and
+`check` errors when this diagnostic is present. No observed file path is
+added to that message. The published 1.0.0 CLI reports a generic incomplete
+observation. Keep the run as ERROR even if the target command succeeds. Preserve the raw
 evidence privately, check the recorded open flags, and share only a redacted
 reproducer with the platform and filesystem type. Do not normalize the file
 to its parent directory, discard its writes, or approve a baseline from the run.
