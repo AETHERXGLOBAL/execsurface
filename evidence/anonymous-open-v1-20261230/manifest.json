@@ -93,9 +93,9 @@
   "evidence": [
     {
       "path": "evidence/anonymous-open-v1-20261230/README.md",
-      "bytes": 5076,
-      "sha256": "1f84160b894b9a4393782d9a96f83202e4785ecea4812ce91405ef6d5bdc3b84",
-      "git_blob": "52125e0538e3ef3c9b2886b0aa920d8760f4c91c"
+      "bytes": 5202,
+      "sha256": "771e839a68a5f4d442411b8d9956265b4aaeef12947588983b070791971e3594",
+      "git_blob": "5d27d5a62fb8c2a905bfc2cea7c4ed3f0bcbc64a"
     },
     {
       "path": "evidence/anonymous-open-v1-20261230/ci-history.json",
@@ -108,6 +108,12 @@
       "bytes": 6494,
       "sha256": "cb7d201dff1c84b1140a8d3aef454a3a6acc69cad28c453a1c6148302f3a6817",
       "git_blob": "7d9e353fb82c8639a35617b4967f80b54e6b6733"
+    },
+    {
+      "path": "evidence/anonymous-open-v1-20261230/outcomes.json",
+      "bytes": 2490,
+      "sha256": "0c34291e355483ea82278de0ad9063e8e4114573404667e55035a8e0e6019c90",
+      "git_blob": "93e6e637a38dba8608d181f56a3e4464a685b831"
     },
     {
       "path": "evidence/anonymous-open-v1-20261230/resolver.log",

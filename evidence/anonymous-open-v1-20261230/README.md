@@ -11,6 +11,8 @@
 | [Technical evaluation](https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52700476887) · [offline resolver checks](resolver.log) | Published 1.0.0 evaluation and controlled drift. Six local tag controls succeeded, including negative cases for an alpha, a branch alone, divergent commits and a missing channel. |
 | [CI history](ci-history.json) · [file inventory](manifest.json) | All three PR revisions, workflow links, job IDs, outcomes and non-successful steps. Inventory includes SHA-256 and Git blob IDs of the 14 changed files and this evidence except the manifest itself. |
 
+See [outcomes and failure extracts](outcomes.json) for the source tree, process results, scope, public access and retention.
+
 ## Interpretation
 
 The successful `O_TMPFILE` diagnostic requires the observed full flag combination and excludes path-only opens. A failed attempt, an ordinary directory and an ordinary named create have their own controls. Under `m8-parity-internal`, the fixture compares two simultaneous unnamed descriptors to independent `fstat` results. A dropped entry cannot borrow a retained sequence. Missing metadata and overflow have explicit handling. Three existing clone harnesses were ignored by the default workspace invocation and are excluded from these test counts.
