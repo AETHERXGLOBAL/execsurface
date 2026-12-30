@@ -1,0 +1,120 @@
+{
+  "repo_full_name": "AETHERXGLOBAL/execsurface",
+  "sha": "b03da56141ea40aeecc3d9c8edc40de593bea228",
+  "event": "push",
+  "runs": [
+    {
+      "id": 52722371775,
+      "name": "Technical Evaluation Pack",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52722371775",
+      "jobs": [
+        {
+          "name": "crates.io PASS and controlled-drift REVIEW",
+          "id": 163171081411,
+          "status": "completed",
+          "result": "success"
+        }
+      ]
+    },
+    {
+      "id": 52722371922,
+      "name": "Public Consumer Smoke",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52722371922",
+      "jobs": [
+        {
+          "name": "Stable GitHub Action / v1 verdict contract",
+          "id": 163171081308,
+          "status": "completed",
+          "result": "success"
+        },
+        {
+          "name": "Exact crates.io install / locked",
+          "id": 163171081829,
+          "status": "completed",
+          "result": "success"
+        },
+        {
+          "name": "Published release / no-Rust path",
+          "id": 163171081841,
+          "status": "completed",
+          "result": "success"
+        }
+      ]
+    },
+    {
+      "id": 52722371865,
+      "name": "Alpha.6 Productization Gate",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52722371865",
+      "jobs": [
+        {
+          "name": "crates.io exact Alpha.6 / first-run path",
+          "id": 163171081510,
+          "status": "completed",
+          "result": "success"
+        },
+        {
+          "name": "Public binary / first-run path",
+          "id": 163171081857,
+          "status": "completed",
+          "result": "success"
+        },
+        {
+          "name": "Stable @v0.1 / custody and verdict contract",
+          "id": 163171081860,
+          "status": "completed",
+          "result": "success"
+        },
+        {
+          "name": "Source onboarding contract",
+          "id": 163171082003,
+          "status": "completed",
+          "result": "success"
+        }
+      ]
+    },
+    {
+      "id": 52722371868,
+      "name": "Adversarial Regression",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52722371868",
+      "jobs": [
+        {
+          "name": "Adversarial / ubuntu-24.04",
+          "id": 163171081797,
+          "status": "completed",
+          "result": "success"
+        },
+        {
+          "name": "Adversarial / ubuntu-22.04",
+          "id": 163171082272,
+          "status": "completed",
+          "result": "success"
+        }
+      ]
+    },
+    {
+      "id": 52722371855,
+      "name": "CI",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52722371855",
+      "jobs": [
+        {
+          "name": "Rust / Linux x86_64",
+          "id": 163171081644,
+          "status": "completed",
+          "result": "success"
+        }
+      ]
+    }
+  ],
+  "native": [],
+  "good": true
+}

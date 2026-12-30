@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-30",
+  "repository": "execsurface",
+  "pr": "https://github.com/AETHERXGLOBAL/execsurface/pull/201",
+  "base": "b03da56141ea40aeecc3d9c8edc40de593bea228",
+  "reviewed_head": "7a90c271341321a7381a3776ae4470ada4ea70e7",
+  "files": [
+    {
+      "path": ".github/ISSUE_TEMPLATE/independent-evaluation.yml",
+      "size": 4679,
+      "sha": "13cd77d756844381b58bb5e2133173b8c51e875f",
+      "sha256": "5381085caa12a7e7929cfa407190f02d350accce32586c752d8e24c35f654063"
+    }
+  ],
+  "original_record": "https://github.com/AETHERXGLOBAL/execsurface/tree/dd30464299c8005c0cf31659d9ca1cc51aec7c54/evidence/independent-evaluation-20261230",
+  "environment": "Local Linux x86_64, Python 3.12.16, PyYAML 6.0.3. GitHub web issue chooser for initial UI observations.",
+  "public_call": "https://github.com/AETHERXGLOBAL/execsurface/issues/118",
+  "pinned_after_reload": true,
+  "public_issue_submitted": false,
+  "initial_observation": "The doctor selector showed PASS before any entry.",
+  "test_command": "python3 explicit-check.py execsurface /path/to/checkout",
+  "previous_result": {
+    "exit": 1,
+    "reason": "AssertionError: A blank form must not preselect an outcome"
+  },
+  "changed_result": {
+    "exit": 0,
+    "stdout": "{\"repository\": \"execsurface\", \"version\": \"1.0.1\", \"form\": \"independent-evaluation.yml\", \"fields\": 13, \"no_initial_verdict\": \"PASS\", \"local_schema\": \"PASS\", \"routing\": \"PASS\", \"early_stop_option\": \"PASS\", \"scope\": \"Local YAML and link assertions. Live form submission excluded.\"}\n"
+  },
+  "scope": "Structural regression check, first-run field review and prior integration jobs. No product execution or external user attribution."
+}
