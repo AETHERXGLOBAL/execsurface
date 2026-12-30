@@ -28,8 +28,9 @@ fn temp_dir(name: &str) -> std::path::PathBuf {
 }
 
 #[test]
-fn v1_source_identity_requires_the_published_stable_release_state() {
+fn patch_source_is_separate_from_the_published_release() {
     let cargo = read("Cargo.toml");
+    assert_eq!(env!("CARGO_PKG_VERSION"), "1.0.1");
     let action_tag = read("action/release-tag.txt");
     let release_request = read(".release/release-request.json");
     let decision = read("docs/release/V1_0_0_RELEASE_DECISION.md");
@@ -38,8 +39,8 @@ fn v1_source_identity_requires_the_published_stable_release_state() {
     let status = read("docs/STATUS.md");
 
     assert!(
-        cargo.contains(r#"version = "1.0.0""#),
-        "published v1 source version must remain 1.0.0"
+        cargo.contains(r#"version = "1.0.1""#),
+        "candidate version must be 1.0.1"
     );
     assert_eq!(
         action_tag.trim(),

@@ -448,6 +448,57 @@ fn main() {
                 .expect("write fixture metadata");
             }
         }
+        #[cfg(feature = "m8-parity-internal")]
+        Some("anonymous-reuse") => {
+            let directory = args.next().expect("O_TMPFILE directory");
+            let path = args.next().expect("named replacement");
+            let mut original = anonymous_file(&directory).expect("open anonymous file");
+            let fd = original.as_raw_fd();
+            // SAFETY: original owns the live descriptor throughout dup.
+            let duplicate = unsafe { libc::dup(fd) };
+            assert!(duplicate >= 0, "dup anonymous file");
+            // SAFETY: dup returned a fresh descriptor with no other owner.
+            let mut retained = unsafe { File::from_raw_fd(duplicate) };
+            original.write_all(b"a").expect("write original");
+            drop(original);
+
+            let mut named = File::create_new(path).expect("create named replacement");
+            assert_eq!(named.as_raw_fd(), fd, "exercise actual descriptor reuse");
+            named.write_all(b"n").expect("write replacement");
+            retained.write_all(b"b").expect("write through duplicate");
+            let mut bytes = [0_u8; 2];
+            retained.read_exact_at(&mut bytes, 0).expect("read bytes");
+            assert_eq!(&bytes, b"ab");
+        }
+        #[cfg(feature = "m8-parity-internal")]
+        Some(mode @ ("anonymous-link" | "anonymous-link-existing")) => {
+            let directory = args.next().expect("O_TMPFILE directory");
+            let path = args.next().expect("link destination");
+            let mut file = anonymous_file(&directory).expect("open anonymous file");
+            file.write_all(b"a").expect("write before linkat");
+            let fd = file.as_raw_fd();
+            let source = CString::new(format!("/proc/self/fd/{fd}")).expect("fd path");
+            let target = CString::new(path).expect("destination path");
+            // SAFETY: both strings and the open file live through linkat.
+            // Follow the procfs descriptor link without requesting privileges.
+            let result = unsafe {
+                libc::linkat(
+                    libc::AT_FDCWD,
+                    source.as_ptr(),
+                    libc::AT_FDCWD,
+                    target.as_ptr(),
+                    libc::AT_SYMLINK_FOLLOW,
+                )
+            };
+            let error = std::io::Error::last_os_error();
+            if mode == "anonymous-link-existing" {
+                assert_eq!(result, -1, "destination must already exist");
+                assert_eq!(error.raw_os_error(), Some(libc::EEXIST));
+            } else {
+                assert_eq!(result, 0, "linkat failed: {error}");
+            }
+            file.write_all(b"b").expect("write after linkat");
+        }
         Some("burst") => {
             let dir = args.next().expect("directory");
             let count: usize = args.next().expect("count").parse().expect("count");

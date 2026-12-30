@@ -22,6 +22,27 @@ It is intended for CI pipelines, dependencies, developer tools and AI-assisted w
 >
 > **Important stable-v1 boundary:** an ExecSurface PASS is a drift-verdict PASS, not proof that the wrapped target command itself exited successfully. See [What a result means](#what-a-result-means) and [Current Status](docs/STATUS.md).
 
+## Try a change you can see
+
+Run this in a checkout of this repository with Bash on Linux x86_64 and native ptrace available. The example uses a temporary directory. It leaves your project files and system settings alone.
+
+```bash
+cargo install execsurface --version "=1.0.0" --locked
+bash scripts/try-execsurface.sh
+```
+
+If you already have the [release binary](https://github.com/AETHERXGLOBAL/execsurface/releases/tag/v1.0.0), pass its path as the first argument to the script and skip the Cargo installation.
+
+| Step | Native command | Expected drift result |
+| --- | --- | --- |
+| Repeat the original command | Success | PASS (0) |
+| Start one additional executable | Success | REVIEW (10) |
+| Return to the original command | Success | PASS (0) |
+
+The script checks the baseline bytes after each comparison. A run with incomplete file identity cannot establish a trusted baseline. See [temporary files](docs/TROUBLESHOOTING.md#anonymous-temporary-files-on-linux).
+
+**Source build** — 1.0.1 is under qualification. Run `cargo install --locked --path crates/execsurface-cli --root ./trial` and `bash scripts/try-execsurface.sh ./trial/bin/execsurface` to test a local copy. The published package and Action still use 1.0.0.
+
 ## Why developers use it
 
 A dependency update, build script, test command or AI-assisted tool can change runtime behavior without making that behavior obvious in the code diff you are reviewing.

@@ -183,6 +183,22 @@ and counts missing entries or excess samples as omitted. Samples cannot prove
 continuity after descriptor reuse, concurrent changes or later linking. They
 grant no additional baseline or verdict authority. See [issue #195](https://github.com/AETHERXGLOBAL/execsurface/issues/195).
 
+To reproduce the descriptor cases from a source checkout on Linux x86_64,
+use a temporary filesystem that supports `O_TMPFILE` and linking through
+`/proc/self/fd`. Run the tests without elevated privileges.
+
+```bash
+cargo test --locked -p execsurface-observe --features m8-parity-internal --test anonymous_open_snapshots
+```
+
+One fixture keeps a duplicate open while an ordinary file named
+`#123 (deleted)` takes the original descriptor number. Two others try to
+give the anonymous file a name with `linkat`. A successful link leaves the
+open-time sample at zero links and adds a namespace warning. An existing
+destination blocks the link and must keep its prior contents. All three
+observations stay incomplete. A filesystem or tracing failure prevents
+qualification of the affected case.
+
 ## CI differs from local
 
 Common reasons:

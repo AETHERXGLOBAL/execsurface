@@ -9,6 +9,6 @@ description = "Deterministic policy-free execution-surface diff engine for AETHE
 readme.workspace = true
 
 [dependencies]
-execsurface-baseline = { path = "../execsurface-baseline", version = "=1.0.0" }
-execsurface-model = { path = "../execsurface-model", version = "=1.0.0" }
+execsurface-baseline = { path = "../execsurface-baseline", version = "=1.0.1" }
+execsurface-model = { path = "../execsurface-model", version = "=1.0.1" }
 serde.workspace = true

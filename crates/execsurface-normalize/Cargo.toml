@@ -9,9 +9,9 @@ description = "Deterministic canonicalization for AETHER X ExecSurface"
 readme.workspace = true
 
 [dependencies]
-execsurface-model = { path = "../execsurface-model", version = "=1.0.0" }
+execsurface-model = { path = "../execsurface-model", version = "=1.0.1" }
 libc.workspace = true
 
 [dev-dependencies]
-execsurface-observe = { path = "../execsurface-observe", version = "=1.0.0" }
+execsurface-observe = { path = "../execsurface-observe", version = "=1.0.1" }
 serde_json.workspace = true

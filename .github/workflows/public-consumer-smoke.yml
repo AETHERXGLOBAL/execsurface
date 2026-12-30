@@ -13,6 +13,8 @@ on:
       - "docs/GITHUB_ACTION.md"
       - "scripts/resolve-public-v1.sh"
       - "scripts/test-public-v1.sh"
+      - "scripts/try-execsurface.sh"
+      - "scripts/test-unnamed-file.sh"
   schedule:
     - cron: '23 4 * * 3'
   workflow_dispatch:
@@ -83,6 +85,14 @@ jobs:
           test "$status" -eq 10
           grep -F "ExecSurface: REVIEW" <<<"$output"
           test "$baseline_before" = "$(sha256sum public.lock.json | cut -d' ' -f1)"
+
+      - name: Exercise the public walkthrough and named versus anonymous files
+        shell: bash
+        run: |
+          set -euo pipefail
+          public_tag="$(bash scripts/resolve-public-v1.sh)"
+          bash scripts/try-execsurface.sh "$EXECSURFACE_PUBLIC_BIN"
+          bash scripts/test-unnamed-file.sh "$EXECSURFACE_PUBLIC_BIN" "${public_tag#v}"
 
   registry-install:
     name: Exact crates.io install / locked
