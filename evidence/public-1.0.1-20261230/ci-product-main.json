@@ -1,0 +1,184 @@
+{
+  "description": "Final product merge #197",
+  "event": "push",
+  "sha": "83b37334462a7f6f0d032520d28cb5e84afff23b",
+  "commit": "https://github.com/AETHERXGLOBAL/execsurface/commit/83b37334462a7f6f0d032520d28cb5e84afff23b",
+  "workflow_count": 8,
+  "job_count": 22,
+  "runs": [
+    {
+      "id": 52705114333,
+      "name": "Technical Evaluation Pack",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52705114333",
+      "result": "success",
+      "jobs": [
+        [
+          163113589431,
+          "crates.io PASS and controlled-drift REVIEW",
+          "success"
+        ]
+      ]
+    },
+    {
+      "id": 52705114385,
+      "name": "Public Consumer Smoke",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52705114385",
+      "result": "success",
+      "jobs": [
+        [
+          163113589979,
+          "Published release / no-Rust path",
+          "success"
+        ],
+        [
+          163113590312,
+          "Exact crates.io install / locked",
+          "success"
+        ],
+        [
+          163113590349,
+          "Stable GitHub Action / v1 verdict contract",
+          "success"
+        ]
+      ]
+    },
+    {
+      "id": 52705114437,
+      "name": "V1-R0 Stable Contract Freeze",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52705114437",
+      "result": "success",
+      "jobs": [
+        [
+          163113590286,
+          "Retained Alpha.6 binary incompatibility / Ubuntu 22.04",
+          "success"
+        ],
+        [
+          163113590470,
+          "Alpha.6 crates.io local build / ubuntu-24.04",
+          "success"
+        ],
+        [
+          163113590637,
+          "Declared Rust 1.82 source floor",
+          "success"
+        ],
+        [
+          163113590677,
+          "Frozen contract sentinels",
+          "success"
+        ],
+        [
+          163113590684,
+          "Alpha.6 public binary / Ubuntu 24.04",
+          "success"
+        ],
+        [
+          163113590933,
+          "Alpha.6 crates.io local build / ubuntu-22.04",
+          "success"
+        ]
+      ]
+    },
+    {
+      "id": 52705114367,
+      "name": "Alpha.6 Productization Gate",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52705114367",
+      "result": "success",
+      "jobs": [
+        [
+          163113589745,
+          "Public binary / first-run path",
+          "success"
+        ],
+        [
+          163113590123,
+          "crates.io exact Alpha.6 / first-run path",
+          "success"
+        ],
+        [
+          163113590253,
+          "Stable @v0.1 / custody and verdict contract",
+          "success"
+        ],
+        [
+          163113590476,
+          "Source onboarding contract",
+          "success"
+        ]
+      ]
+    },
+    {
+      "id": 52705114475,
+      "name": "Adversarial Regression",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52705114475",
+      "result": "success",
+      "jobs": [
+        [
+          163113589945,
+          "Adversarial / ubuntu-22.04",
+          "success"
+        ],
+        [
+          163113590428,
+          "Adversarial / ubuntu-24.04",
+          "success"
+        ]
+      ]
+    },
+    {
+      "id": 52705114469,
+      "name": "Stage-2 Final Internal Gate",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52705114469",
+      "result": "success",
+      "jobs": [
+        [
+          163113589698,
+          "FINAL_INTERNAL_GATE / ubuntu-24.04",
+          "success"
+        ],
+        [
+          163113590250,
+          "FINAL_INTERNAL_GATE / ubuntu-22.04",
+          "success"
+        ]
+      ]
+    },
+    {
+      "id": 52705114399,
+      "name": "CI",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52705114399",
+      "result": "success",
+      "jobs": [
+        [
+          163113590058,
+          "Rust / Linux x86_64",
+          "success"
+        ]
+      ]
+    },
+    {
+      "id": 52705114440,
+      "name": "Ptrace Lifecycle Regression",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52705114440",
+      "result": "success",
+      "jobs": [
+        [
+          163113589515,
+          "pinned-m7-fd-source-compatibility",
+          "success"
+        ],
+        [
+          163113589892,
+          "bounded-exit-group-lifecycle",
+          "success"
+        ],
+        [
+          163113589980,
+          "pinned-casey-just-source-regression",
+          "success"
+        ]
+      ]
+    }
+  ]
+}

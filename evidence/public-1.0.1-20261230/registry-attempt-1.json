@@ -1,0 +1,74 @@
+{
+  "repository": "AETHERXGLOBAL/execsurface",
+  "release": "7c6ff9324b7277d12ee7fd7f813150faea45c84a",
+  "releaseId": 503614651,
+  "tag": "v1.0.1",
+  "archive_sha256": "3d79096a9de7f115fe5e7620bbd128a7a63fea6f80f01b879c15923ce4c86ad7",
+  "run_id": 52709172156,
+  "job_id": 163127460508,
+  "trigger": "workflow_dispatch",
+  "attempt": 1,
+  "outcome": "failure",
+  "reviewed_prior_channel": "e70169b959f2163715090c371335fa6c5591e3e4",
+  "observations": "The first upload failed during authentication. No successful publish is evidenced in this attempt. The remote response does not identify the underlying cause. Registry archive checks, public installation and moving-channel proofs did not run.",
+  "jobs": [
+    [
+      163126904329,
+      "Build, attest and publish",
+      "success"
+    ],
+    [
+      163127222636,
+      "Fresh cargo install from immutable tag",
+      "success"
+    ],
+    [
+      163127222676,
+      "Zero-contact release binary consumer",
+      "success"
+    ],
+    [
+      163127310515,
+      "Immutable Action consumer",
+      "success"
+    ],
+    [
+      163127460508,
+      "Publish and verify stable crates / Publish registry chain",
+      "failure"
+    ],
+    [
+      163128923565,
+      "Promote classified stable channel",
+      "skipped"
+    ],
+    [
+      163128923901,
+      "Classified stable-channel zero-contact Action proof",
+      "skipped"
+    ],
+    [
+      163128925094,
+      "Publish prerelease only after its channel proof",
+      "skipped"
+    ]
+  ],
+  "selected_log_lines": [
+    "Publishing execsurface-model 1.0.1 (attempt 1/5)",
+    "error: failed to publish execsurface-model v1.0.1 to registry at https://crates.io",
+    "  the remote server responded with an error (status 403 Forbidden): authentication failed",
+    "Publishing execsurface-model 1.0.1 (attempt 2/5)",
+    "error: failed to publish execsurface-model v1.0.1 to registry at https://crates.io",
+    "  the remote server responded with an error (status 403 Forbidden): authentication failed",
+    "Publishing execsurface-model 1.0.1 (attempt 3/5)",
+    "error: failed to publish execsurface-model v1.0.1 to registry at https://crates.io",
+    "  the remote server responded with an error (status 403 Forbidden): authentication failed",
+    "Publishing execsurface-model 1.0.1 (attempt 4/5)",
+    "error: failed to publish execsurface-model v1.0.1 to registry at https://crates.io",
+    "  the remote server responded with an error (status 403 Forbidden): authentication failed",
+    "Publishing execsurface-model 1.0.1 (attempt 5/5)",
+    "error: failed to publish execsurface-model v1.0.1 to registry at https://crates.io",
+    "  the remote server responded with an error (status 403 Forbidden): authentication failed",
+    "##[error]failed to publish execsurface-model 1.0.1"
+  ]
+}

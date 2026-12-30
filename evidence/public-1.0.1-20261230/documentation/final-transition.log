@@ -1,0 +1,30 @@
+Using staged candidate records.
+PASS rejected alpha
+PASS rejected branch-only
+PASS matching annotated release
+PASS rejected mismatched-commit
+PASS matching lightweight release
+PASS rejected missing-channel
+PASS pending v1.0.0 accepted arm-contract,arm-record,arm-live,arm-rules,rc-contract,rc-live,rc-iq6,rc-iq8,r1-record,r1-live,r1-synthetic-alpha,r1-synthetic-v1,r1-wrong-channel
+PASS original pinned SHA rejects unrelated fixture rejected arm-live,rc-live,r1-live
+PASS draft historical release rejected arm-live
+PASS protection for previous only rejected arm-rules,rc-iq6
+PASS premature publication rejected arm-live,rc-live,r1-live
+PASS ambiguous notes rejected arm-live,r1-record,rc-contract
+PASS missing patch authorization rejected arm-record,r1-record,rc-contract
+PASS missing old evidence rejected arm-record,r1-record,rc-contract
+PASS stale current status rejected arm-live,rc-live,r1-live,rc-iq6,rc-iq8
+PASS stale Action pin rejected arm-contract,r1-record,rc-contract
+PASS stale revision rejected arm-contract,r1-record,rc-contract
+PASS revision prefix rejected arm-contract,r1-record,rc-contract
+PASS duplicate key rejected arm-contract,r1-record,rc-contract
+PASS unapproved key rejected arm-contract,r1-record,rc-contract
+PASS extra pin newline rejected arm-contract,r1-record,rc-contract
+PASS already allocated candidate rejected arm-live
+PASS channel moved ahead of docs rejected arm-live,rc-live,r1-live,rc-iq6,rc-iq8
+Using actual post-release documentation template, with empty production fields.
+PASS published v1.0.1 accepted arm-contract,arm-record,arm-live,arm-rules,rc-contract,rc-live,rc-iq6,rc-iq8,r1-record,r1-live,r1-synthetic-alpha,r1-synthetic-v1,r1-wrong-channel
+PASS prerelease patch rejected arm-live
+PASS moving and immutable disagree rejected arm-live,rc-live,r1-live,rc-iq6,rc-iq8
+PASS missing remote moving tag despite local tag rejected arm-live,rc-live,r1-live,rc-iq6,rc-iq8
+PASS 84 local fixture assertions. Disposable local Git tags and simulated metadata and GitHub CLI. No remote writes.

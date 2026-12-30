@@ -1,0 +1,174 @@
+{
+  "description": "Protected merge and immutable tag creation",
+  "event": "push",
+  "sha": "7c6ff9324b7277d12ee7fd7f813150faea45c84a",
+  "commit": "https://github.com/AETHERXGLOBAL/execsurface/commit/7c6ff9324b7277d12ee7fd7f813150faea45c84a",
+  "workflow_count": 8,
+  "job_count": 20,
+  "runs": [
+    {
+      "id": 52709083654,
+      "name": "Public Consumer Smoke",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52709083654",
+      "result": "success",
+      "jobs": [
+        [
+          163126594763,
+          "Exact crates.io install / locked",
+          "success"
+        ],
+        [
+          163126595119,
+          "Stable GitHub Action / v1 verdict contract",
+          "success"
+        ],
+        [
+          163126595226,
+          "Published release / no-Rust path",
+          "success"
+        ]
+      ]
+    },
+    {
+      "id": 52709083702,
+      "name": "V1-R0 Stable Contract Freeze",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52709083702",
+      "result": "success",
+      "jobs": [
+        [
+          163126595698,
+          "Frozen contract sentinels",
+          "success"
+        ],
+        [
+          163126596039,
+          "Alpha.6 crates.io local build / ubuntu-24.04",
+          "success"
+        ],
+        [
+          163126596064,
+          "Alpha.6 crates.io local build / ubuntu-22.04",
+          "success"
+        ],
+        [
+          163126596131,
+          "Retained Alpha.6 binary incompatibility / Ubuntu 22.04",
+          "success"
+        ],
+        [
+          163126596228,
+          "Declared Rust 1.82 source floor",
+          "success"
+        ],
+        [
+          163126596283,
+          "Alpha.6 public binary / Ubuntu 24.04",
+          "success"
+        ]
+      ]
+    },
+    {
+      "id": 52709083655,
+      "name": "Technical Evaluation Pack",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52709083655",
+      "result": "success",
+      "jobs": [
+        [
+          163126595003,
+          "crates.io PASS and controlled-drift REVIEW",
+          "success"
+        ]
+      ]
+    },
+    {
+      "id": 52709083665,
+      "name": "Stage-2 Final Internal Gate",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52709083665",
+      "result": "success",
+      "jobs": [
+        [
+          163126594626,
+          "FINAL_INTERNAL_GATE / ubuntu-24.04",
+          "success"
+        ],
+        [
+          163126595447,
+          "FINAL_INTERNAL_GATE / ubuntu-22.04",
+          "success"
+        ]
+      ]
+    },
+    {
+      "id": 52709083642,
+      "name": "Adversarial Regression",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52709083642",
+      "result": "success",
+      "jobs": [
+        [
+          163126595672,
+          "Adversarial / ubuntu-24.04",
+          "success"
+        ],
+        [
+          163126596223,
+          "Adversarial / ubuntu-22.04",
+          "success"
+        ]
+      ]
+    },
+    {
+      "id": 52709083740,
+      "name": "Promote ExecSurface Release",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52709083740",
+      "result": "success",
+      "jobs": [
+        [
+          163126594983,
+          "Verify and create immutable release tag",
+          "success"
+        ]
+      ]
+    },
+    {
+      "id": 52709083662,
+      "name": "CI",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52709083662",
+      "result": "success",
+      "jobs": [
+        [
+          163126594669,
+          "Rust / Linux x86_64",
+          "success"
+        ]
+      ]
+    },
+    {
+      "id": 52709083753,
+      "name": "Alpha.6 Productization Gate",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52709083753",
+      "result": "success",
+      "jobs": [
+        [
+          163126596003,
+          "Stable @v0.1 / custody and verdict contract",
+          "success"
+        ],
+        [
+          163126596320,
+          "crates.io exact Alpha.6 / first-run path",
+          "success"
+        ],
+        [
+          163126596409,
+          "Public binary / first-run path",
+          "success"
+        ],
+        [
+          163126596506,
+          "Source onboarding contract",
+          "success"
+        ]
+      ]
+    }
+  ]
+}

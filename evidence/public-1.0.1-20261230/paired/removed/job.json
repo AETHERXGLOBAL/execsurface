@@ -1,0 +1,65 @@
+{
+  "repository": "AETHERXGLOBAL/execsurface",
+  "source": "7c6ff9324b7277d12ee7fd7f813150faea45c84a",
+  "job_id": 163134253066,
+  "conclusion": "success",
+  "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52709172156/job/163134253066",
+  "archives": [
+    {
+      "package": "execsurface-model",
+      "version": "1.0.1",
+      "sha256": "d839802d73cfbff12fa261daef5e5405dc38522dd42102c51573e993041c00d4",
+      "bytes": 11023,
+      "source": "7c6ff9324b7277d12ee7fd7f813150faea45c84a",
+      "rust_files": 3
+    },
+    {
+      "package": "execsurface-observe",
+      "version": "1.0.1",
+      "sha256": "56446a59b61ae218800152204b1bcb019084cac7a84ab7fc66eee633df12ded3",
+      "bytes": 45309,
+      "source": "7c6ff9324b7277d12ee7fd7f813150faea45c84a",
+      "rust_files": 5
+    },
+    {
+      "package": "execsurface-normalize",
+      "version": "1.0.1",
+      "sha256": "2cb83b0004b88eff6e302577584836b5835878b02331d1a867c2b32b797b8382",
+      "bytes": 11082,
+      "source": "7c6ff9324b7277d12ee7fd7f813150faea45c84a",
+      "rust_files": 1
+    },
+    {
+      "package": "execsurface-baseline",
+      "version": "1.0.1",
+      "sha256": "529ada7507b5ed78333619f7c814efb2b7b8b7f547efd28d5a953feb6cac4918",
+      "bytes": 7330,
+      "source": "7c6ff9324b7277d12ee7fd7f813150faea45c84a",
+      "rust_files": 1
+    },
+    {
+      "package": "execsurface-diff",
+      "version": "1.0.1",
+      "sha256": "6a5a7dc287f1eb25ac330a2bb3e31ad48452d61936c0eba48cf7721c24fbe64b",
+      "bytes": 7278,
+      "source": "7c6ff9324b7277d12ee7fd7f813150faea45c84a",
+      "rust_files": 1
+    },
+    {
+      "package": "execsurface-policy",
+      "version": "1.0.1",
+      "sha256": "891f1a813f89f38641884028b7bd07969b66f3af4fc7a47d1423baacc909e3bb",
+      "bytes": 10779,
+      "source": "7c6ff9324b7277d12ee7fd7f813150faea45c84a",
+      "rust_files": 1
+    },
+    {
+      "package": "execsurface-report",
+      "version": "1.0.1",
+      "sha256": "07b0768b5086c99e55fe1a2d6bbe51f20893be93e2cc6a5d47e148bdf55bebf3",
+      "bytes": 5500,
+      "source": "7c6ff9324b7277d12ee7fd7f813150faea45c84a",
+      "rust_files": 1
+    }
+  ]
+}

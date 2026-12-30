@@ -1,0 +1,466 @@
+{
+  "description": "Public documentation #199",
+  "event": "pull_request",
+  "sha": "a918db6d1066bb20ded22ef6a8a8da0cc2fcaf48",
+  "commit": "https://github.com/AETHERXGLOBAL/execsurface/commit/a918db6d1066bb20ded22ef6a8a8da0cc2fcaf48",
+  "workflow_count": 11,
+  "job_count": 34,
+  "reported_checks": 39,
+  "runs": [
+    {
+      "id": 52711802548,
+      "name": "V1 Stable Release Arming Gate",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52711802548",
+      "result": "success",
+      "jobs": [
+        [
+          163135629790,
+          "Immutable v1 tag governance",
+          "success"
+        ],
+        [
+          163135630128,
+          "Stable v1 release request contract",
+          "success"
+        ],
+        [
+          163135630129,
+          "Stable registry packaging preflight",
+          "success"
+        ]
+      ]
+    },
+    {
+      "id": 52711802571,
+      "name": "Technical Evaluation Pack",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52711802571",
+      "result": "success",
+      "jobs": [
+        [
+          163135629858,
+          "crates.io PASS and controlled-drift REVIEW",
+          "success"
+        ]
+      ]
+    },
+    {
+      "id": 52711802566,
+      "name": "Alpha.6 Productization Gate",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52711802566",
+      "result": "success",
+      "jobs": [
+        [
+          163135630637,
+          "crates.io exact Alpha.6 / first-run path",
+          "success"
+        ],
+        [
+          163135630986,
+          "Source onboarding contract",
+          "success"
+        ],
+        [
+          163135631073,
+          "Stable @v0.1 / custody and verdict contract",
+          "success"
+        ],
+        [
+          163135631167,
+          "Public binary / first-run path",
+          "success"
+        ]
+      ]
+    },
+    {
+      "id": 52711802551,
+      "name": "V1-R1 Release Control Plane",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52711802551",
+      "result": "success",
+      "jobs": [
+        [
+          163135629285,
+          "Release classifier and workflow contract",
+          "success"
+        ],
+        [
+          163135629560,
+          "Published stable-v1 contract / classifier regression",
+          "success"
+        ],
+        [
+          163135629679,
+          "Published v1 tag/channel source identity",
+          "success"
+        ]
+      ]
+    },
+    {
+      "id": 52711802592,
+      "name": "V1 Copy-Ready Consumer Qualification",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52711802592",
+      "result": "success",
+      "jobs": [
+        [
+          163135630153,
+          "Public v1 Action / signed-custody verdict matrix",
+          "success"
+        ]
+      ]
+    },
+    {
+      "id": 52711802626,
+      "name": "CI",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52711802626",
+      "result": "success",
+      "jobs": [
+        [
+          163135630801,
+          "Rust / Linux x86_64",
+          "success"
+        ]
+      ]
+    },
+    {
+      "id": 52711802627,
+      "name": "Adversarial Regression",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52711802627",
+      "result": "success",
+      "jobs": [
+        [
+          163135630552,
+          "Adversarial / ubuntu-22.04",
+          "success"
+        ],
+        [
+          163135631123,
+          "Adversarial / ubuntu-24.04",
+          "success"
+        ]
+      ]
+    },
+    {
+      "id": 52711802572,
+      "name": "Public Consumer Smoke",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52711802572",
+      "result": "success",
+      "jobs": [
+        [
+          163135629174,
+          "Exact crates.io install / locked",
+          "success"
+        ],
+        [
+          163135629531,
+          "Published release / no-Rust path",
+          "success"
+        ],
+        [
+          163135629627,
+          "Stable GitHub Action / v1 verdict contract",
+          "success"
+        ]
+      ]
+    },
+    {
+      "id": 52711802667,
+      "name": "V1-R0 Stable Contract Freeze",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52711802667",
+      "result": "success",
+      "jobs": [
+        [
+          163135629910,
+          "Declared Rust 1.82 source floor",
+          "success"
+        ],
+        [
+          163135630248,
+          "Alpha.6 crates.io local build / ubuntu-22.04",
+          "success"
+        ],
+        [
+          163135630356,
+          "Frozen contract sentinels",
+          "success"
+        ],
+        [
+          163135630361,
+          "Retained Alpha.6 binary incompatibility / Ubuntu 22.04",
+          "success"
+        ],
+        [
+          163135630500,
+          "Alpha.6 public binary / Ubuntu 24.04",
+          "success"
+        ],
+        [
+          163135630572,
+          "Alpha.6 crates.io local build / ubuntu-24.04",
+          "success"
+        ]
+      ]
+    },
+    {
+      "id": 52711802595,
+      "name": "P9.3 Compatibility Contract",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52711802595",
+      "result": "success",
+      "jobs": [
+        [
+          163135630860,
+          "Candidate GitHub Action contract",
+          "success"
+        ],
+        [
+          163135631545,
+          "Alpha.5 baseline / CLI compatibility",
+          "success"
+        ]
+      ]
+    },
+    {
+      "id": 52711802564,
+      "name": "V1 RC1 Internal Qualification",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52711802564",
+      "result": "success",
+      "jobs": [
+        [
+          163135630540,
+          "IQ5 / Fixed performance characterization",
+          "success"
+        ],
+        [
+          163135630824,
+          "IQ4 / Declared Rust 1.82 source floor",
+          "success"
+        ],
+        [
+          163135630844,
+          "IQ3 / Alpha.6 <-> v1 semantic upgrade and rollback",
+          "success"
+        ],
+        [
+          163135630887,
+          "IQ2 / Destruction Round A",
+          "success"
+        ],
+        [
+          163135630888,
+          "IQ4 / Candidate source / ubuntu-22.04",
+          "success"
+        ],
+        [
+          163135630900,
+          "IQ6 / Immutable v1 tag governance state",
+          "success"
+        ],
+        [
+          163135630943,
+          "IQ4 / Candidate source / ubuntu-24.04",
+          "success"
+        ],
+        [
+          163136005633,
+          "IQ8 / Destruction Round B",
+          "success"
+        ]
+      ]
+    }
+  ],
+  "checks": [
+    [
+      163136005633,
+      "IQ8 / Destruction Round B",
+      "success"
+    ],
+    [
+      163135881515,
+      "CodeQL",
+      "success"
+    ],
+    [
+      163135631545,
+      "Alpha.5 baseline / CLI compatibility",
+      "success"
+    ],
+    [
+      163135631167,
+      "Public binary / first-run path",
+      "success"
+    ],
+    [
+      163135631123,
+      "Adversarial / ubuntu-24.04",
+      "success"
+    ],
+    [
+      163135631073,
+      "Stable @v0.1 / custody and verdict contract",
+      "success"
+    ],
+    [
+      163135630986,
+      "Source onboarding contract",
+      "success"
+    ],
+    [
+      163135630943,
+      "IQ4 / Candidate source / ubuntu-24.04",
+      "success"
+    ],
+    [
+      163135630900,
+      "IQ6 / Immutable v1 tag governance state",
+      "success"
+    ],
+    [
+      163135630888,
+      "IQ4 / Candidate source / ubuntu-22.04",
+      "success"
+    ],
+    [
+      163135630887,
+      "IQ2 / Destruction Round A",
+      "success"
+    ],
+    [
+      163135630860,
+      "Candidate GitHub Action contract",
+      "success"
+    ],
+    [
+      163135630844,
+      "IQ3 / Alpha.6 <-> v1 semantic upgrade and rollback",
+      "success"
+    ],
+    [
+      163135630824,
+      "IQ4 / Declared Rust 1.82 source floor",
+      "success"
+    ],
+    [
+      163135630801,
+      "Rust / Linux x86_64",
+      "success"
+    ],
+    [
+      163135630637,
+      "crates.io exact Alpha.6 / first-run path",
+      "success"
+    ],
+    [
+      163135630572,
+      "Alpha.6 crates.io local build / ubuntu-24.04",
+      "success"
+    ],
+    [
+      163135630552,
+      "Adversarial / ubuntu-22.04",
+      "success"
+    ],
+    [
+      163135630540,
+      "IQ5 / Fixed performance characterization",
+      "success"
+    ],
+    [
+      163135630500,
+      "Alpha.6 public binary / Ubuntu 24.04",
+      "success"
+    ],
+    [
+      163135630361,
+      "Retained Alpha.6 binary incompatibility / Ubuntu 22.04",
+      "success"
+    ],
+    [
+      163135630356,
+      "Frozen contract sentinels",
+      "success"
+    ],
+    [
+      163135630248,
+      "Alpha.6 crates.io local build / ubuntu-22.04",
+      "success"
+    ],
+    [
+      163135630153,
+      "Public v1 Action / signed-custody verdict matrix",
+      "success"
+    ],
+    [
+      163135630129,
+      "Stable registry packaging preflight",
+      "success"
+    ],
+    [
+      163135630128,
+      "Stable v1 release request contract",
+      "success"
+    ],
+    [
+      163135629910,
+      "Declared Rust 1.82 source floor",
+      "success"
+    ],
+    [
+      163135629858,
+      "crates.io PASS and controlled-drift REVIEW",
+      "success"
+    ],
+    [
+      163135629790,
+      "Immutable v1 tag governance",
+      "success"
+    ],
+    [
+      163135629679,
+      "Published v1 tag/channel source identity",
+      "success"
+    ],
+    [
+      163135629627,
+      "Stable GitHub Action / v1 verdict contract",
+      "success"
+    ],
+    [
+      163135629560,
+      "Published stable-v1 contract / classifier regression",
+      "success"
+    ],
+    [
+      163135629531,
+      "Published release / no-Rust path",
+      "success"
+    ],
+    [
+      163135629285,
+      "Release classifier and workflow contract",
+      "success"
+    ],
+    [
+      163135629174,
+      "Exact crates.io install / locked",
+      "success"
+    ],
+    [
+      163135622034,
+      "Analyze (rust)",
+      "success"
+    ],
+    [
+      163135621927,
+      "Analyze (actions)",
+      "success"
+    ],
+    [
+      163135621881,
+      "Analyze (c-cpp)",
+      "success"
+    ],
+    [
+      163135621450,
+      "Analyze (python)",
+      "success"
+    ]
+  ]
+}

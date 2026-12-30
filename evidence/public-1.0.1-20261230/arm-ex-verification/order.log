@@ -1,0 +1,11 @@
+PASS registry workflow is synchronous, all eight commands ordered, dry-run and exact install retained
+PASS immutable and moving Action source checks contain PASS, REVIEW, BLOCK, ERROR and both failure outcomes
+PASS publish-crates explicit condition 1536 cases tested, 512 true
+PASS promote-stable explicit condition 6144 cases tested, 2 true
+PASS stable-action-consumer explicit condition 96 cases tested, 3 true
+PASS publish-alpha-crates explicit condition 96 cases tested, 1 true
+PASS YAML and shell/Python syntax arm-ex/.github/workflows/publish-crates.yml
+PASS YAML and shell/Python syntax arm-ex/.github/workflows/release.yml
+PASS YAML and shell/Python syntax arm-ex/.github/workflows/v1-r1-release-control-plane.yml
+PASS YAML and shell/Python syntax arm-ex/.github/workflows/v1-rc1-internal-qualification.yml
+PASS YAML and shell/Python syntax arm-ex/.github/workflows/v1-release-arming.yml

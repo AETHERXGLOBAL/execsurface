@@ -1,0 +1,24 @@
+{
+  "initial_head": "22e5b9717cb9aef6880271b3e6a0d6e0b79387a7",
+  "result": "failure",
+  "run": 52707619480,
+  "job": 163121804477,
+  "summary": "2026-12-30T07:59:55.0800110Z FileNotFoundError: [Errno 2] No such file or directory: 'target/package/execsurface-model-1.0.1.crate'",
+  "resolution": "Keep the dry run, build the model crate explicitly and inspect the archive, including the normalized README path. Local preflight hashes describe a test package only.",
+  "recovery_head": "6c1d517bd51f339c800399919b576e3ba6fdec2b",
+  "recovery_job": 163122461007,
+  "preflight": [
+    "    Packaged 11 files, 52.1KiB (10.8KiB compressed)",
+    "AVAILABLE execsurface-model 1.0.1",
+    "AVAILABLE execsurface-observe 1.0.1",
+    "AVAILABLE execsurface-normalize 1.0.1",
+    "AVAILABLE execsurface-baseline 1.0.1",
+    "AVAILABLE execsurface-diff 1.0.1",
+    "AVAILABLE execsurface-policy 1.0.1",
+    "AVAILABLE execsurface-report 1.0.1",
+    "AVAILABLE execsurface 1.0.1",
+    "    Packaged 11 files, 52.1KiB (10.8KiB compressed)",
+    "VERIFIED execsurface-model 1.0.1 29dbdee577baaa5f627a5311377d5bec58d16c4ee3f915dd85f1e024ad660aad 11022 5a3309a5b56f2d0c499a69152e5cd661aac40c44 3",
+    "PASS 8 package README bindings and exact local package inspection"
+  ]
+}

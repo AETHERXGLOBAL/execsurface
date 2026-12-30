@@ -1,0 +1,25 @@
+{
+  "sha": "83b37334462a7f6f0d032520d28cb5e84afff23b",
+  "base": {
+    ".release/release-request.json": "e9c5413d1f42f74937bda6b6f7444667ad07ca22",
+    "action/release-tag.txt": "0ec25f7505c14bad77f34453b2730417ab431293",
+    ".github/workflows/v1-r1-release-control-plane.yml": "5427475c2b99467864ecdeeda208936e2a113521",
+    ".github/workflows/v1-rc1-internal-qualification.yml": "96ec96d91f74b08a144a5c9b9769a056f011bf6c",
+    ".github/workflows/v1-release-arming.yml": "8e2883133d9e276afc22273dd764f5f88ad98f02",
+    "crates/execsurface-cli/tests/v1_release_control_plane.rs": "8252387fe54382f9e1306e2320acaf93e81ed937",
+    "crates/execsurface-cli/tests/v1_internal_rc1.rs": "17b686beb51d7a3ae89047f45eb76acba8fab500",
+    "crates/execsurface-cli/tests/v1_internal_destruction_b.rs": "7bc52f0677f3f621ec9d5deca044b4170cdb9736",
+    "crates/execsurface-cli/tests/alpha6_productization_gate.rs": "e16757f6aea81cd7646c5b6dadeb845ee95c14d3"
+  },
+  "fixtures": {
+    ".github/scripts/release_contract.py": "33cae8812d49956622fc6cc467c7cd7c2169c43a",
+    ".github/scripts/verify_tag_ruleset.py": "e851daecdbfe6d04ee8f6bb13ecb5ff927cb5381",
+    "docs/release/V1_0_0_RELEASE_DECISION.md": "f7a64030c651ebb98e473093a70fae80bd190254",
+    "docs/releases/v1.0.0.md": "7ea60d2c473e0a191a9d0f420a6a82b56732e13b",
+    "docs/STATUS.md": "9e52629bc7da4e4dcfab6fb47ba3f21228072e48",
+    "README.md": "6deb57795b7bf496f8dd2d1b76ae16530dc3cab0",
+    "scripts/resolve-public-v1.sh": "19bd16831c412625e9c0fc2f559e4d713e0735b2",
+    "scripts/test-public-v1.sh": "9642155e1a3fab52de65c27d9794a73882bf3e42",
+    "Cargo.toml": "dfb1a5a079f7b1450c156cc9a943c4cbccb2b29b"
+  }
+}

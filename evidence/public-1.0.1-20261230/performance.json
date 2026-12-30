@@ -1,0 +1,30 @@
+{
+  "job_id": 163122461361,
+  "workflow_id": 52707829313,
+  "pr_head": "6c1d517bd51f339c800399919b576e3ba6fdec2b",
+  "scope": "Seven timed trials per mode and workload. Characterization only. No cross-machine or universal threshold.",
+  "candidate": "1.0.1",
+  "results": [
+    {
+      "workload": "trivial-shell",
+      "repeats": 7,
+      "native_median_seconds": 0.15997454699981972,
+      "execsurface_median_seconds": 0.84045468599993,
+      "ratio": 5.253677549097089
+    },
+    {
+      "workload": "deterministic-python",
+      "repeats": 7,
+      "native_median_seconds": 0.1775391920000402,
+      "execsurface_median_seconds": 0.8892461020000155,
+      "ratio": 5.008731266501506
+    },
+    {
+      "workload": "small-file",
+      "repeats": 7,
+      "native_median_seconds": 0.16390666500001316,
+      "execsurface_median_seconds": 0.8690663929999118,
+      "ratio": 5.302202890894291
+    }
+  ]
+}

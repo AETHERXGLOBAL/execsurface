@@ -1,0 +1,175 @@
+[
+  {
+    "run_id": 52707829313,
+    "job_id": 163122887696,
+    "lines": [
+      "test environment_floor_negative_evidence_remains_in_stable_contract ... ok",
+      "test release_classifier_rejects_mismatched_and_prerelease_v1_identities ... ok",
+      "test release_request_validation_rejects_wrong_channel_and_stale_action_tag ... ok",
+      "test release_workflows_enforce_governance_and_consumer_ordering ... ok",
+      "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s"
+    ]
+  },
+  {
+    "run_id": 52707829215,
+    "job_id": 163122461007,
+    "lines": [
+      "    Packaged 11 files, 52.1KiB (10.8KiB compressed)",
+      "AVAILABLE execsurface-model 1.0.1",
+      "AVAILABLE execsurface-observe 1.0.1",
+      "AVAILABLE execsurface-normalize 1.0.1",
+      "AVAILABLE execsurface-baseline 1.0.1",
+      "AVAILABLE execsurface-diff 1.0.1",
+      "AVAILABLE execsurface-policy 1.0.1",
+      "AVAILABLE execsurface-report 1.0.1",
+      "AVAILABLE execsurface 1.0.1",
+      "    Packaged 11 files, 52.1KiB (10.8KiB compressed)",
+      "VERIFIED execsurface-model 1.0.1 29dbdee577baaa5f627a5311377d5bec58d16c4ee3f915dd85f1e024ad660aad 11022 5a3309a5b56f2d0c499a69152e5cd661aac40c44 3",
+      "PASS 8 package README bindings and exact local package inspection"
+    ]
+  },
+  {
+    "run_id": 52709172156,
+    "job_id": 163126904329,
+    "lines": [
+      "execsurface-v1.0.1-x86_64-unknown-linux-gnu.tar.gz: OK",
+      "Attestation created for execsurface-v1.0.1-x86_64-unknown-linux-gnu.tar.gz@sha256:3d79096a9de7f115fe5e7620bbd128a7a63fea6f80f01b879c15923ce4c86ad7",
+      "https://github.com/AETHERXGLOBAL/execsurface/attestations/88798249",
+      "https://github.com/AETHERXGLOBAL/execsurface/releases/tag/v1.0.1"
+    ]
+  },
+  {
+    "run_id": 52709172156,
+    "job_id": 163127222636,
+    "lines": [
+      "  Installing execsurface v1.0.1 (https://github.com/AETHERXGLOBAL/execsurface.git?tag=v1.0.1#7c6ff932)",
+      "   Installed package `execsurface v1.0.1 (https://github.com/AETHERXGLOBAL/execsurface.git?tag=v1.0.1#7c6ff932)` (executable `execsurface`)"
+    ]
+  },
+  {
+    "run_id": 52709172156,
+    "job_id": 163127222676,
+    "lines": [
+      "execsurface-v1.0.1-x86_64-unknown-linux-gnu.tar.gz: OK",
+      "ExecSurface: PASS",
+      "ExecSurface: REVIEW"
+    ]
+  },
+  {
+    "run_id": 52709172156,
+    "job_id": 163127310515,
+    "lines": [
+      "ExecSurface: PASS",
+      "ExecSurface: REVIEW",
+      "ExecSurface: BLOCK",
+      "ExecSurface: ERROR",
+      "  PASS_VERDICT: pass",
+      "  REVIEW_VERDICT: review",
+      "  BLOCK_VERDICT: block",
+      "  BLOCK_OUTCOME: failure",
+      "  ERROR_VERDICT: error",
+      "  ERROR_OUTCOME: failure"
+    ]
+  },
+  {
+    "run_id": 52709172156,
+    "job_id": 163134253066,
+    "lines": [
+      "Publishing execsurface-model 1.0.1 (attempt 1/5)",
+      "execsurface-model 1.0.1 published",
+      "Publishing execsurface-observe 1.0.1 (attempt 1/5)",
+      "execsurface-observe 1.0.1 published",
+      "Publishing execsurface-normalize 1.0.1 (attempt 1/5)",
+      "execsurface-normalize 1.0.1 published",
+      "Publishing execsurface-baseline 1.0.1 (attempt 1/5)",
+      "execsurface-baseline 1.0.1 published",
+      "Publishing execsurface-diff 1.0.1 (attempt 1/5)",
+      "execsurface-diff 1.0.1 published",
+      "Publishing execsurface-policy 1.0.1 (attempt 1/5)",
+      "execsurface-policy 1.0.1 published",
+      "Publishing execsurface-report 1.0.1 (attempt 1/5)",
+      "execsurface-report 1.0.1 published",
+      "Publishing execsurface 1.0.1 (attempt 1/5)",
+      "execsurface 1.0.1 published",
+      "VERIFIED execsurface-model 1.0.1 d839802d73cfbff12fa261daef5e5405dc38522dd42102c51573e993041c00d4 11023 7c6ff9324b7277d12ee7fd7f813150faea45c84a 3",
+      "VERIFIED execsurface-observe 1.0.1 56446a59b61ae218800152204b1bcb019084cac7a84ab7fc66eee633df12ded3 45309 7c6ff9324b7277d12ee7fd7f813150faea45c84a 5",
+      "VERIFIED execsurface-normalize 1.0.1 2cb83b0004b88eff6e302577584836b5835878b02331d1a867c2b32b797b8382 11082 7c6ff9324b7277d12ee7fd7f813150faea45c84a 1",
+      "VERIFIED execsurface-baseline 1.0.1 529ada7507b5ed78333619f7c814efb2b7b8b7f547efd28d5a953feb6cac4918 7330 7c6ff9324b7277d12ee7fd7f813150faea45c84a 1",
+      "VERIFIED execsurface-diff 1.0.1 6a5a7dc287f1eb25ac330a2bb3e31ad48452d61936c0eba48cf7721c24fbe64b 7278 7c6ff9324b7277d12ee7fd7f813150faea45c84a 1",
+      "VERIFIED execsurface-policy 1.0.1 891f1a813f89f38641884028b7bd07969b66f3af4fc7a47d1423baacc909e3bb 10779 7c6ff9324b7277d12ee7fd7f813150faea45c84a 1",
+      "VERIFIED execsurface-report 1.0.1 07b0768b5086c99e55fe1a2d6bbe51f20893be93e2cc6a5d47e148bdf55bebf3 5500 7c6ff9324b7277d12ee7fd7f813150faea45c84a 1",
+      "VERIFIED execsurface 1.0.1 b7a770c8678aff0278de550c7e98748df65a3839196371ea6106ae41a334f392 42142 7c6ff9324b7277d12ee7fd7f813150faea45c84a 3",
+      "   Installed package `execsurface v1.0.1` (executable `execsurface`)",
+      "ExecSurface: PASS",
+      "PASS    exit=0  true",
+      "REVIEW  exit=10  true; /bin/echo changed >/dev/null",
+      "PASS    exit=0  true",
+      "LEARN 1.0.1 named native=0 cli=0 baseline=True warnings=",
+      "CHECK 1.0.1 anonymous native=0 cli=2 retained=unchanged",
+      "LEARN 1.0.1 anonymous native=0 cli=2 baseline=False warnings=otmpfile_identity_unrepresentable,side_effectful_open_identity_divergence"
+    ]
+  },
+  {
+    "run_id": 52709172156,
+    "job_id": 163134779765,
+    "lines": [
+      "Updated tag 'v1' (was 0892b4a)",
+      "To https://github.com/AETHERXGLOBAL/execsurface",
+      " + 0892b4a...f7c04af v1 -> v1 (forced update)"
+    ]
+  },
+  {
+    "run_id": 52709172156,
+    "job_id": 163134858981,
+    "lines": [
+      "Verified v1 -> v1.0.1 -> 7c6ff9324b7277d12ee7fd7f813150faea45c84a",
+      "ExecSurface: PASS",
+      "ExecSurface: REVIEW",
+      "ExecSurface: BLOCK",
+      "ExecSurface: ERROR",
+      "  PASS_VERDICT: pass",
+      "  REVIEW_VERDICT: review",
+      "  BLOCK_VERDICT: block",
+      "  BLOCK_OUTCOME: failure",
+      "  ERROR_VERDICT: error",
+      "  ERROR_OUTCOME: failure"
+    ]
+  },
+  {
+    "run_id": 52711802572,
+    "job_id": 163135629174,
+    "lines": [
+      "   Installed package `execsurface v1.0.1` (executable `execsurface`)",
+      "ExecSurface: PASS"
+    ]
+  },
+  {
+    "run_id": 52711802572,
+    "job_id": 163135629531,
+    "lines": [
+      "execsurface-v1.0.1-x86_64-unknown-linux-gnu.tar.gz: OK",
+      "ExecSurface: PASS",
+      "ExecSurface: REVIEW",
+      "PASS    exit=0  true",
+      "REVIEW  exit=10  true; /bin/echo changed >/dev/null",
+      "PASS    exit=0  true",
+      "LEARN 1.0.1 named native=0 cli=0 baseline=True warnings=",
+      "CHECK 1.0.1 anonymous native=0 cli=2 retained=unchanged",
+      "LEARN 1.0.1 anonymous native=0 cli=2 baseline=False warnings=otmpfile_identity_unrepresentable,side_effectful_open_identity_divergence"
+    ]
+  },
+  {
+    "run_id": 52711802572,
+    "job_id": 163135629627,
+    "lines": [
+      "Download action repository 'AETHERXGLOBAL/execsurface@v1' (SHA:7c6ff9324b7277d12ee7fd7f813150faea45c84a)",
+      "PASS rejected branch-only",
+      "PASS matching annotated release",
+      "PASS matching lightweight release",
+      "ExecSurface: PASS",
+      "ExecSurface: REVIEW",
+      "ExecSurface: BLOCK",
+      "ExecSurface: ERROR"
+    ]
+  }
+]

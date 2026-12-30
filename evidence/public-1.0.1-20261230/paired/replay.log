@@ -1,0 +1,39 @@
+ReproCert verdict: PASS
+Certificate: certificate.json
+Digest: f49a2de16f910e788e0e2322b18996e28362570944abd2413fa6c6dcc55a9ea4
+Certificate verification: PASS
+- PASS: certificate_digest
+- PASS: verdict_consistency
+- PASS: claim_digest
+- PASS: output_bindings
+- PASS: evidence:job.json
+- PASS: evidence:observe.py
+- PASS: evidence:reprocert-run-75ltioko/report.json
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+intact PASS exit 0 verification 0
+ReproCert verdict: FAIL
+Certificate: certificate.json
+Digest: b6fcf86333b40c1cad2cc85769887a2629f2d03d9685b0fe422847d3de36f0d1
+Certificate verification: PASS
+- PASS: certificate_digest
+- PASS: verdict_consistency
+- PASS: claim_digest
+- PASS: output_bindings
+- PASS: evidence:job.json
+- PASS: evidence:observe.py
+- PASS: evidence:reprocert-run-omlh6b3i/report.json
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+removed FAIL exit 1 verification 0
+ReproCert verdict: INCONCLUSIVE
+Certificate: certificate.json
+Digest: 697defcc6d0f64a2028fbeffc286317026f29c38f38837d9f507c956296d3113
+Check the certificate diagnostics. Write declared outputs under REPROCERT_OUTPUT_DIR (reprocert-run-lky5ivlh).
+Certificate verification: PASS
+- PASS: certificate_digest
+- PASS: verdict_consistency
+- PASS: claim_digest
+- PASS: output_bindings
+- PASS: evidence:job.json
+- PASS: evidence:observe.py
+This verification checks certificate structure, internal consistency, and optional local file digests. It does not authenticate the producer. Verify a separate signed CI attestation when producer identity matters.
+stale INCONCLUSIVE exit 3 verification 0

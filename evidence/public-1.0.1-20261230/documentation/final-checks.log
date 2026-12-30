@@ -1,0 +1,8 @@
+PASS 24 exact source blobs + unchanged arming-note original
+PASS 121 repository links including 18 section targets, 54 Bash snippets, 6 YAML snippets
+PASS publication, historical, compatibility, custody, maturity and adversarial README guards
+PASS exact source, job and attestation pins present in documentation
+273459265ed144d538b2d159faca8ff66e9df8150c8b8213ba2155bbb3328c2a docs/releases/v1.0.1.md
+1554799f52bf936035d68229f52d56c2fe1de128428e268985d201e3ffd6ff27 docs/STATUS.md
+1a89565b2cf53e9a3758f89d9e1189dbc7fc9672426bf91b9eba25fd570b193d README.md
+0da0d76d69be2653170763fe639ce00494fb3a7dda571d811570768c63e0ac1c docs/GITHUB_ACTION.md

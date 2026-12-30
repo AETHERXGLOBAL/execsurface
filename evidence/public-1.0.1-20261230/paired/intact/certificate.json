@@ -1,0 +1,682 @@
+{
+  "apiVersion": "reprocert.dev/certificate/v1",
+  "checks": [
+    {
+      "abs_tolerance": null,
+      "expected": "7c6ff9324b7277d12ee7fd7f813150faea45c84a",
+      "id": "source",
+      "observed": "7c6ff9324b7277d12ee7fd7f813150faea45c84a",
+      "op": "eq",
+      "reason": "observed '7c6ff9324b7277d12ee7fd7f813150faea45c84a' eq expected '7c6ff9324b7277d12ee7fd7f813150faea45c84a'",
+      "source": {
+        "path": "job.json",
+        "pointer": "/source",
+        "type": "json"
+      },
+      "status": "PASS"
+    },
+    {
+      "abs_tolerance": null,
+      "expected": 163134253066,
+      "id": "job_id",
+      "observed": 163134253066,
+      "op": "eq",
+      "reason": "observed 163134253066 eq expected 163134253066",
+      "source": {
+        "path": "job.json",
+        "pointer": "/job_id",
+        "type": "json"
+      },
+      "status": "PASS"
+    },
+    {
+      "abs_tolerance": null,
+      "expected": "success",
+      "id": "conclusion",
+      "observed": "success",
+      "op": "eq",
+      "reason": "observed 'success' eq expected 'success'",
+      "source": {
+        "path": "job.json",
+        "pointer": "/conclusion",
+        "type": "json"
+      },
+      "status": "PASS"
+    },
+    {
+      "abs_tolerance": null,
+      "expected": 8,
+      "id": "matches",
+      "observed": 8,
+      "op": "eq",
+      "reason": "observed 8 eq expected 8",
+      "source": {
+        "path": "reprocert-run-75ltioko/report.json",
+        "pointer": "/matches",
+        "type": "json"
+      },
+      "status": "PASS"
+    },
+    {
+      "abs_tolerance": null,
+      "expected": 8,
+      "id": "rows",
+      "observed": 8,
+      "op": "eq",
+      "reason": "observed 8 eq expected 8",
+      "source": {
+        "path": "reprocert-run-75ltioko/report.json",
+        "pointer": "/rows",
+        "type": "json"
+      },
+      "status": "PASS"
+    }
+  ],
+  "claim": {
+    "path": "claim.json",
+    "sha256": "67661655dfb07b141aca3141acb96f532a64dccff47b758fbc6e53469a4fd70e"
+  },
+  "diagnostics": [],
+  "environment": {
+    "ci": {
+      "github_actions": false,
+      "ref": null,
+      "repository": null,
+      "run_attempt": null,
+      "run_id": null,
+      "sha": null,
+      "workflow": null
+    },
+    "dependencies": [
+      {
+        "name": "aiohappyeyeballs",
+        "version": "2.7.1"
+      },
+      {
+        "name": "aiohttp",
+        "version": "3.14.5"
+      },
+      {
+        "name": "aiosignal",
+        "version": "1.4.0"
+      },
+      {
+        "name": "annotated-doc",
+        "version": "0.0.5"
+      },
+      {
+        "name": "annotated-types",
+        "version": "0.8.0"
+      },
+      {
+        "name": "anyio",
+        "version": "4.14.2"
+      },
+      {
+        "name": "anytree",
+        "version": "2.13.0"
+      },
+      {
+        "name": "asttokens",
+        "version": "3.0.2"
+      },
+      {
+        "name": "attrs",
+        "version": "26.1.0"
+      },
+      {
+        "name": "build123d",
+        "version": "0.10.0"
+      },
+      {
+        "name": "cadquery",
+        "version": "2.7.0"
+      },
+      {
+        "name": "cadquery-ocp",
+        "version": "7.8.1.1.post1"
+      },
+      {
+        "name": "casadi",
+        "version": "3.8.2"
+      },
+      {
+        "name": "certifi",
+        "version": "2026.10.19"
+      },
+      {
+        "name": "cffi",
+        "version": "2.1.1"
+      },
+      {
+        "name": "charset-normalizer",
+        "version": "3.5.3"
+      },
+      {
+        "name": "click",
+        "version": "8.4.2"
+      },
+      {
+        "name": "contourpy",
+        "version": "1.3.3"
+      },
+      {
+        "name": "cryptography",
+        "version": "50.0.0"
+      },
+      {
+        "name": "cycler",
+        "version": "0.12.1"
+      },
+      {
+        "name": "et_xmlfile",
+        "version": "2.0.0"
+      },
+      {
+        "name": "executing",
+        "version": "2.3.0"
+      },
+      {
+        "name": "ezdxf",
+        "version": "1.4.5"
+      },
+      {
+        "name": "fastapi",
+        "version": "0.141.1"
+      },
+      {
+        "name": "fonttools",
+        "version": "4.61.1"
+      },
+      {
+        "name": "frozenlist",
+        "version": "1.8.0"
+      },
+      {
+        "name": "greenlet",
+        "version": "3.5.5"
+      },
+      {
+        "name": "h11",
+        "version": "0.16.0"
+      },
+      {
+        "name": "httpcore",
+        "version": "1.0.9"
+      },
+      {
+        "name": "httpx",
+        "version": "0.28.1"
+      },
+      {
+        "name": "httpx-sse",
+        "version": "0.4.3"
+      },
+      {
+        "name": "idna",
+        "version": "3.18"
+      },
+      {
+        "name": "ipython",
+        "version": "9.19.1"
+      },
+      {
+        "name": "ipython_pygments_lexers",
+        "version": "1.1.1"
+      },
+      {
+        "name": "jedi",
+        "version": "0.20.1"
+      },
+      {
+        "name": "joblib",
+        "version": "1.5.3"
+      },
+      {
+        "name": "jsonschema",
+        "version": "4.26.0"
+      },
+      {
+        "name": "jsonschema-specifications",
+        "version": "2025.9.1"
+      },
+      {
+        "name": "kiwisolver",
+        "version": "1.4.9"
+      },
+      {
+        "name": "lib3mf",
+        "version": "2.5.0"
+      },
+      {
+        "name": "lxml",
+        "version": "6.1.1"
+      },
+      {
+        "name": "matplotlib",
+        "version": "3.10.8"
+      },
+      {
+        "name": "matplotlib-inline",
+        "version": "0.2.2"
+      },
+      {
+        "name": "mcp",
+        "version": "1.29.0"
+      },
+      {
+        "name": "more-itertools",
+        "version": "11.2.1"
+      },
+      {
+        "name": "mpmath",
+        "version": "1.3.0"
+      },
+      {
+        "name": "msgpack",
+        "version": "1.2.4"
+      },
+      {
+        "name": "multidict",
+        "version": "7.2.1"
+      },
+      {
+        "name": "multimethod",
+        "version": "1.12"
+      },
+      {
+        "name": "nlopt",
+        "version": "2.11.0"
+      },
+      {
+        "name": "numpy",
+        "version": "2.3.5"
+      },
+      {
+        "name": "ocp_gordon",
+        "version": "0.1.18"
+      },
+      {
+        "name": "ocpsvg",
+        "version": "0.5.0"
+      },
+      {
+        "name": "openpyxl",
+        "version": "3.1.5"
+      },
+      {
+        "name": "packaging",
+        "version": "26.4"
+      },
+      {
+        "name": "pandas",
+        "version": "2.2.3"
+      },
+      {
+        "name": "parso",
+        "version": "0.8.7"
+      },
+      {
+        "name": "path",
+        "version": "17.1.1"
+      },
+      {
+        "name": "pdf2image",
+        "version": "1.17.0"
+      },
+      {
+        "name": "pdfminer.six",
+        "version": "20251230"
+      },
+      {
+        "name": "pdfplumber",
+        "version": "0.11.9"
+      },
+      {
+        "name": "pexpect",
+        "version": "4.9.0"
+      },
+      {
+        "name": "pillow",
+        "version": "13.0.0"
+      },
+      {
+        "name": "pip",
+        "version": "26.3"
+      },
+      {
+        "name": "playwright",
+        "version": "1.62.0"
+      },
+      {
+        "name": "prompt_toolkit",
+        "version": "3.0.53"
+      },
+      {
+        "name": "propcache",
+        "version": "0.5.4"
+      },
+      {
+        "name": "psutil",
+        "version": "7.2.2"
+      },
+      {
+        "name": "ptyprocess",
+        "version": "0.7.0"
+      },
+      {
+        "name": "pure_eval",
+        "version": "0.2.4"
+      },
+      {
+        "name": "pyarrow",
+        "version": "25.0.1"
+      },
+      {
+        "name": "pycparser",
+        "version": "3.0"
+      },
+      {
+        "name": "pydantic",
+        "version": "2.13.4"
+      },
+      {
+        "name": "pydantic-settings",
+        "version": "2.15.0"
+      },
+      {
+        "name": "pydantic_core",
+        "version": "2.46.4"
+      },
+      {
+        "name": "pyee",
+        "version": "13.0.1"
+      },
+      {
+        "name": "Pygments",
+        "version": "2.21.0"
+      },
+      {
+        "name": "pyhumps",
+        "version": "3.8.0"
+      },
+      {
+        "name": "PyJWT",
+        "version": "2.13.0"
+      },
+      {
+        "name": "PyMuPDF",
+        "version": "1.26.6"
+      },
+      {
+        "name": "pyparsing",
+        "version": "3.3.2"
+      },
+      {
+        "name": "pypdf",
+        "version": "6.21.4"
+      },
+      {
+        "name": "pypdfium2",
+        "version": "5.13.0"
+      },
+      {
+        "name": "python-dateutil",
+        "version": "4.0.0"
+      },
+      {
+        "name": "python-docx",
+        "version": "1.2.0"
+      },
+      {
+        "name": "python-dotenv",
+        "version": "1.2.2"
+      },
+      {
+        "name": "python-multipart",
+        "version": "0.0.32"
+      },
+      {
+        "name": "python-pptx",
+        "version": "1.0.2"
+      },
+      {
+        "name": "pytz",
+        "version": "2026.6"
+      },
+      {
+        "name": "PyYAML",
+        "version": "6.0.3"
+      },
+      {
+        "name": "referencing",
+        "version": "0.37.0"
+      },
+      {
+        "name": "reportlab",
+        "version": "4.4.10"
+      },
+      {
+        "name": "rpds-py",
+        "version": "2026.6.3"
+      },
+      {
+        "name": "runtype",
+        "version": "0.5.3"
+      },
+      {
+        "name": "scikit-learn",
+        "version": "1.8.0"
+      },
+      {
+        "name": "scipy",
+        "version": "1.17.0"
+      },
+      {
+        "name": "seaborn",
+        "version": "0.13.2"
+      },
+      {
+        "name": "setuptools",
+        "version": "84.2.1"
+      },
+      {
+        "name": "sse-starlette",
+        "version": "3.4.8"
+      },
+      {
+        "name": "stack-data",
+        "version": "0.6.3"
+      },
+      {
+        "name": "starlette",
+        "version": "1.6.0"
+      },
+      {
+        "name": "svgelements",
+        "version": "1.9.6"
+      },
+      {
+        "name": "svgpathtools",
+        "version": "1.8.0"
+      },
+      {
+        "name": "svgwrite",
+        "version": "1.4.3"
+      },
+      {
+        "name": "sympy",
+        "version": "1.14.0"
+      },
+      {
+        "name": "threadpoolctl",
+        "version": "3.6.0"
+      },
+      {
+        "name": "traitlets",
+        "version": "5.16.1"
+      },
+      {
+        "name": "trame",
+        "version": "4.0.0"
+      },
+      {
+        "name": "trame-client",
+        "version": "4.1.4"
+      },
+      {
+        "name": "trame-common",
+        "version": "1.3.0"
+      },
+      {
+        "name": "trame-components",
+        "version": "2.5.0"
+      },
+      {
+        "name": "trame-server",
+        "version": "4.1.3"
+      },
+      {
+        "name": "trame-vtk",
+        "version": "2.11.17"
+      },
+      {
+        "name": "trame-vuetify",
+        "version": "3.3.0"
+      },
+      {
+        "name": "trianglesolver",
+        "version": "1.2"
+      },
+      {
+        "name": "typing-inspection",
+        "version": "0.4.3"
+      },
+      {
+        "name": "typing_extensions",
+        "version": "4.16.0"
+      },
+      {
+        "name": "tzdata",
+        "version": "2026.6"
+      },
+      {
+        "name": "uv",
+        "version": "0.13.15"
+      },
+      {
+        "name": "uvicorn",
+        "version": "0.52.1"
+      },
+      {
+        "name": "vtk",
+        "version": "9.3.1"
+      },
+      {
+        "name": "wcwidth",
+        "version": "0.9.5"
+      },
+      {
+        "name": "webcolors",
+        "version": "24.8.0"
+      },
+      {
+        "name": "websockets",
+        "version": "16.0"
+      },
+      {
+        "name": "wheel",
+        "version": "0.48.0"
+      },
+      {
+        "name": "wslink",
+        "version": "2.6.0"
+      },
+      {
+        "name": "xlrd",
+        "version": "2.0.1"
+      },
+      {
+        "name": "xlsxwriter",
+        "version": "3.3.5"
+      },
+      {
+        "name": "yarl",
+        "version": "1.25.1"
+      },
+      {
+        "name": "zstandard",
+        "version": "0.25.0"
+      }
+    ],
+    "git": {
+      "commit": null,
+      "dirty": null,
+      "repository_root_detected": false
+    },
+    "platform": {
+      "machine": "x86_64",
+      "release": "6.18.64",
+      "system": "Linux"
+    },
+    "python": {
+      "executable": "python3",
+      "implementation": "CPython",
+      "version": "3.12.16"
+    }
+  },
+  "evidence": [
+    {
+      "path": "job.json",
+      "sha256": "192b3a28200abbe20c6da878368d16298739937004f4f1ae9ee48eebaaaa0278",
+      "size": 2397
+    },
+    {
+      "path": "observe.py",
+      "sha256": "2b85a952c7eac579a9c11965d4587578f440f71b992902df13e46214b5bcd3cf",
+      "size": 886
+    },
+    {
+      "path": "reprocert-run-75ltioko/report.json",
+      "sha256": "ac5a6aa5823e353895707f2167214f05bb01dd2d7ad98df11799669d9bff7c32",
+      "size": 41
+    }
+  ],
+  "integrity": {
+    "algorithm": "sha256",
+    "canonicalization": "JSON_SORTED_KEYS_UTF8_V1",
+    "certificate_sha256": "f49a2de16f910e788e0e2322b18996e28362570944abd2413fa6c6dcc55a9ea4"
+  },
+  "kind": "ReproCertCertificate",
+  "metadata": {
+    "claim_id": "execsurface-release-record",
+    "generated_at": "2026-12-30T08:26:08.986290+00:00",
+    "title": "execsurface-release-record",
+    "tool": "aetherx-reprocert",
+    "tool_version": "1.1.0"
+  },
+  "run": {
+    "accepted_exit_codes": [
+      0
+    ],
+    "command": [
+      "python",
+      "observe.py"
+    ],
+    "duration_ms": 54.875,
+    "ended_at": "2026-12-30T08:26:08.986290+00:00",
+    "execution_error": null,
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "output_directory": "reprocert-run-75ltioko",
+    "started_at": "2026-12-30T08:26:08.931393+00:00",
+    "stderr_excerpt": "",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_excerpt": "",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timed_out": false,
+    "timeout_seconds": 300,
+    "working_directory": "."
+  },
+  "verdict": "PASS"
+}

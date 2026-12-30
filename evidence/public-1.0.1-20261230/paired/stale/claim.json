@@ -1,0 +1,73 @@
+{
+  "apiVersion": "reprocert.dev/v1",
+  "kind": "ReproducibilityClaim",
+  "metadata": {
+    "id": "execsurface-release-record"
+  },
+  "spec": {
+    "command": [
+      "python",
+      "observe.py",
+      "--omit"
+    ],
+    "evidence": [
+      "job.json",
+      "observe.py",
+      {
+        "output": "report.json"
+      }
+    ],
+    "checks": [
+      {
+        "id": "source",
+        "op": "eq",
+        "expected": "7c6ff9324b7277d12ee7fd7f813150faea45c84a",
+        "source": {
+          "type": "json",
+          "path": "job.json",
+          "pointer": "/source"
+        }
+      },
+      {
+        "id": "job_id",
+        "op": "eq",
+        "expected": 163134253066,
+        "source": {
+          "type": "json",
+          "path": "job.json",
+          "pointer": "/job_id"
+        }
+      },
+      {
+        "id": "conclusion",
+        "op": "eq",
+        "expected": "success",
+        "source": {
+          "type": "json",
+          "path": "job.json",
+          "pointer": "/conclusion"
+        }
+      },
+      {
+        "id": "matches",
+        "op": "eq",
+        "expected": 8,
+        "source": {
+          "type": "json",
+          "path": "report.json",
+          "pointer": "/matches"
+        }
+      },
+      {
+        "id": "rows",
+        "op": "eq",
+        "expected": 8,
+        "source": {
+          "type": "json",
+          "path": "report.json",
+          "pointer": "/rows"
+        }
+      }
+    ]
+  }
+}

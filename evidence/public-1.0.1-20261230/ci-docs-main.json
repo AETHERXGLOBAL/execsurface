@@ -1,0 +1,156 @@
+{
+  "description": "Published installation instructions #199",
+  "event": "push",
+  "sha": "5e96c3cf8fe259dbb2969607970f6416e0df4c5a",
+  "commit": "https://github.com/AETHERXGLOBAL/execsurface/commit/5e96c3cf8fe259dbb2969607970f6416e0df4c5a",
+  "workflow_count": 7,
+  "job_count": 18,
+  "runs": [
+    {
+      "id": 52713068756,
+      "name": "CI",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52713068756",
+      "result": "success",
+      "jobs": [
+        [
+          163139827443,
+          "Rust / Linux x86_64",
+          "success"
+        ]
+      ]
+    },
+    {
+      "id": 52713068770,
+      "name": "V1 Copy-Ready Consumer Qualification",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52713068770",
+      "result": "success",
+      "jobs": [
+        [
+          163139827669,
+          "Public v1 Action / signed-custody verdict matrix",
+          "success"
+        ]
+      ]
+    },
+    {
+      "id": 52713068857,
+      "name": "V1-R0 Stable Contract Freeze",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52713068857",
+      "result": "success",
+      "jobs": [
+        [
+          163139827976,
+          "Declared Rust 1.82 source floor",
+          "success"
+        ],
+        [
+          163139828366,
+          "Alpha.6 public binary / Ubuntu 24.04",
+          "success"
+        ],
+        [
+          163139828419,
+          "Retained Alpha.6 binary incompatibility / Ubuntu 22.04",
+          "success"
+        ],
+        [
+          163139828495,
+          "Alpha.6 crates.io local build / ubuntu-24.04",
+          "success"
+        ],
+        [
+          163139828562,
+          "Alpha.6 crates.io local build / ubuntu-22.04",
+          "success"
+        ],
+        [
+          163139828584,
+          "Frozen contract sentinels",
+          "success"
+        ]
+      ]
+    },
+    {
+      "id": 52713068789,
+      "name": "Public Consumer Smoke",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52713068789",
+      "result": "success",
+      "jobs": [
+        [
+          163139827643,
+          "Exact crates.io install / locked",
+          "success"
+        ],
+        [
+          163139827979,
+          "Published release / no-Rust path",
+          "success"
+        ],
+        [
+          163139828130,
+          "Stable GitHub Action / v1 verdict contract",
+          "success"
+        ]
+      ]
+    },
+    {
+      "id": 52713068832,
+      "name": "Alpha.6 Productization Gate",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52713068832",
+      "result": "success",
+      "jobs": [
+        [
+          163139827900,
+          "Public binary / first-run path",
+          "success"
+        ],
+        [
+          163139828272,
+          "crates.io exact Alpha.6 / first-run path",
+          "success"
+        ],
+        [
+          163139828378,
+          "Stable @v0.1 / custody and verdict contract",
+          "success"
+        ],
+        [
+          163139828505,
+          "Source onboarding contract",
+          "success"
+        ]
+      ]
+    },
+    {
+      "id": 52713068877,
+      "name": "Technical Evaluation Pack",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52713068877",
+      "result": "success",
+      "jobs": [
+        [
+          163139827935,
+          "crates.io PASS and controlled-drift REVIEW",
+          "success"
+        ]
+      ]
+    },
+    {
+      "id": 52713068844,
+      "name": "Adversarial Regression",
+      "url": "https://github.com/AETHERXGLOBAL/execsurface/actions/runs/52713068844",
+      "result": "success",
+      "jobs": [
+        [
+          163139827508,
+          "Adversarial / ubuntu-22.04",
+          "success"
+        ],
+        [
+          163139828021,
+          "Adversarial / ubuntu-24.04",
+          "success"
+        ]
+      ]
+    }
+  ]
+}
