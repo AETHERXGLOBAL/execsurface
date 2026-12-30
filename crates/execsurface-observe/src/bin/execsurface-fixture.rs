@@ -5,7 +5,7 @@ use std::io::{Read, Seek, SeekFrom, Write};
 use std::net::TcpStream;
 use std::os::fd::{AsRawFd, FromRawFd, IntoRawFd};
 use std::os::unix::ffi::OsStrExt;
-use std::os::unix::fs::FileExt;
+use std::os::unix::fs::{FileExt, OpenOptionsExt};
 use std::process::Command;
 use std::sync::{Arc, Barrier};
 use std::thread;
@@ -15,6 +15,15 @@ struct OpenHow {
     flags: u64,
     mode: u64,
     resolve: u64,
+}
+
+fn anonymous_file(directory: &str) -> std::io::Result<File> {
+    OpenOptions::new()
+        .read(true)
+        .write(true)
+        .custom_flags(libc::O_TMPFILE)
+        .mode(0o600)
+        .open(directory)
 }
 
 fn main() {
@@ -387,6 +396,57 @@ fn main() {
                 .open(link_path)
                 .expect("open symlink target with truncate");
             drop(file);
+        }
+        Some("anonymous-open") => {
+            let directory = args.next().expect("O_TMPFILE directory");
+            let mut file = anonymous_file(&directory).expect("O_TMPFILE unsupported or failed");
+            file.write_all(b"x").expect("write anonymous file");
+        }
+        Some("anonymous-open-missing") => {
+            let missing = args.next().expect("missing directory");
+            let error = anonymous_file(&missing).expect_err("directory must be absent");
+            assert_eq!(error.raw_os_error(), Some(libc::ENOENT));
+        }
+        Some("directory-open") => {
+            let directory = args.next().expect("directory");
+            OpenOptions::new()
+                .read(true)
+                .custom_flags(libc::O_DIRECTORY)
+                .open(directory)
+                .expect("open directory");
+        }
+        Some("ordinary-create") => {
+            let path = args.next().expect("ordinary file path");
+            let mut file = OpenOptions::new()
+                .write(true)
+                .create_new(true)
+                .open(path)
+                .expect("create ordinary file");
+            file.write_all(b"x").expect("write ordinary file");
+        }
+        #[cfg(feature = "m8-parity-internal")]
+        Some("anonymous-pair") => {
+            use std::os::unix::fs::MetadataExt;
+
+            let directory = args.next().expect("O_TMPFILE directory");
+            let output = args.next().expect("fixture metadata file");
+            // Keep both descriptors live while taking independent fstat samples.
+            let first = anonymous_file(&directory).expect("first O_TMPFILE");
+            let second = anonymous_file(&directory).expect("second O_TMPFILE");
+            let mut report = File::create_new(output).expect("create fixture metadata file");
+            for file in [&first, &second] {
+                let stat = file.metadata().expect("fstat anonymous file");
+                writeln!(
+                    report,
+                    "{} {} {} {} {}",
+                    file.as_raw_fd(),
+                    stat.dev(),
+                    stat.ino(),
+                    stat.mode() & libc::S_IFMT,
+                    stat.nlink()
+                )
+                .expect("write fixture metadata");
+            }
         }
         Some("burst") => {
             let dir = args.next().expect("directory");

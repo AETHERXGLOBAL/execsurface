@@ -37,6 +37,12 @@ jobs:
       - name: Tests
         run: cargo test --locked --workspace --all-targets
 
+      - name: Check internal observer snapshots
+        run: |
+          cargo clippy --locked -p execsurface-observe --features m8-parity-internal --all-targets -- -D warnings
+          cargo test --locked -p execsurface-observe --features m8-parity-internal --lib anonymous_open
+          cargo test --locked -p execsurface-observe --features m8-parity-internal --test anonymous_open_snapshots
+
       - name: Lockfile integrity
         run: |
           git diff --exit-code -- Cargo.lock

@@ -160,6 +160,29 @@ Treat the run as ERROR.
 
 If the workload legitimately exceeds the supported observation envelope, preserve the evidence and report the case. Do not weaken fail-closed behavior.
 
+### Anonymous temporary files on Linux
+
+An open with `O_TMPFILE` supplies a directory and can return an unnamed regular
+file. The kernel may show the descriptor as `#<inode> (deleted)`. The directory
+and the displayed descriptor path cannot identify that file across runs.
+
+Development builds report `otmpfile_identity_unrepresentable` when the observer
+pairs a successful open with `O_TMPFILE` entry flags, excluding path-only opens.
+The separate `side_effectful_open_identity_divergence` warning can also occur
+for other reasons. A warning from an older build or a path suffix alone cannot
+establish the flags used by that workload.
+
+Keep the run as ERROR even if the target command succeeds. Preserve the raw
+evidence privately, check the recorded open flags, and share only a redacted
+reproducer with the platform and filesystem type. Do not normalize the file
+to its parent directory, discard its writes, or approve a baseline from the run.
+
+The internal `m8-parity-internal` experiment samples metadata at successful
+open exits in memory. It retains up to 256 samples with matching entry events
+and counts missing entries or excess samples as omitted. Samples cannot prove
+continuity after descriptor reuse, concurrent changes or later linking. They
+grant no additional baseline or verdict authority. See [issue #195](https://github.com/AETHERXGLOBAL/execsurface/issues/195).
+
 ## CI differs from local
 
 Common reasons:

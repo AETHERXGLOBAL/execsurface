@@ -6,6 +6,7 @@ on:
       - 'README.md'
       - 'docs/TECHNICAL_EVALUATION.md'
       - 'action/release-tag.txt'
+      - 'scripts/resolve-public-v1.sh'
       - '.github/workflows/technical-evaluation.yml'
   push:
     branches: [main]
@@ -13,6 +14,7 @@ on:
       - 'README.md'
       - 'docs/TECHNICAL_EVALUATION.md'
       - 'action/release-tag.txt'
+      - 'scripts/resolve-public-v1.sh'
       - '.github/workflows/technical-evaluation.yml'
   workflow_dispatch:
 
@@ -36,8 +38,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git fetch --force --tags origin
-          release_tag="$(git show v0.1:action/release-tag.txt | tr -d '[:space:]')"
+          release_tag="$(bash scripts/resolve-public-v1.sh)"
           version="${release_tag#v}"
           test -n "$version"
           cargo install execsurface --version "=$version" --locked

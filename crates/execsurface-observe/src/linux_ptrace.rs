@@ -62,12 +62,13 @@ struct FdEntry {
     cloexec: bool,
 }
 
-#[derive(Debug, Clone, Copy)]
-struct KernelFileMetadata {
-    dev: u64,
-    ino: u64,
-    file_type: u32,
-    nlink: u64,
+/// One metadata sample from a tracee's descriptor at a syscall-exit stop.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct KernelFileMetadata {
+    pub dev: u64,
+    pub ino: u64,
+    pub file_type: u32,
+    pub nlink: u64,
 }
 
 #[derive(Debug, Clone)]
@@ -76,6 +77,8 @@ enum PendingSyscall {
         cloexec: bool,
         lexical_path: String,
         flags: u64,
+        #[cfg(feature = "m8-parity-internal")]
+        entry_sequence: Option<u64>,
     },
     Io {
         operation: FileOperation,
@@ -316,6 +319,8 @@ impl CloneFdCertification {
 pub(super) struct PtraceObservation {
     pub(super) observation: Observation,
     pub(super) clone_fd_certification: CloneFdCertification,
+    #[cfg(feature = "m8-parity-internal")]
+    pub(super) anonymous_opens: super::anonymous_open::Snapshots,
 }
 
 struct Collector {
@@ -324,6 +329,8 @@ struct Collector {
     event_limit: usize,
     event_limit_reported: bool,
     clone_fd_certification: CloneFdCertification,
+    #[cfg(feature = "m8-parity-internal")]
+    anonymous_opens: super::anonymous_open::Snapshots,
 }
 
 impl Collector {
@@ -366,6 +373,8 @@ impl Collector {
             event_limit,
             event_limit_reported: false,
             clone_fd_certification: CloneFdCertification::default(),
+            #[cfg(feature = "m8-parity-internal")]
+            anonymous_opens: super::anonymous_open::Snapshots::default(),
         }
     }
 
@@ -674,6 +683,8 @@ fn trace_parent(
     Ok(PtraceObservation {
         observation: collector.observation,
         clone_fd_certification: collector.clone_fd_certification,
+        #[cfg(feature = "m8-parity-internal")]
+        anonymous_opens: collector.anonymous_opens,
     })
 }
 
@@ -1277,8 +1288,12 @@ fn handle_syscall_exit(
             cloexec,
             lexical_path,
             flags,
+            #[cfg(feature = "m8-parity-internal")]
+            entry_sequence,
         } if result >= 0 => {
             let fd = result as i32;
+            #[cfg(feature = "m8-parity-internal")]
+            let mut sample = None;
             match proc_fd_path(tid, fd) {
                 Ok(path) => {
                     if open_has_immediate_filesystem_effect(flags) {
@@ -1291,7 +1306,12 @@ fn handle_syscall_exit(
                                 ),
                             );
                         }
-                        match proc_fd_object_metadata(tid, fd) {
+                        let metadata = proc_fd_object_metadata(tid, fd);
+                        #[cfg(feature = "m8-parity-internal")]
+                        {
+                            sample = metadata.as_ref().ok().copied();
+                        }
+                        match metadata {
                             Ok(object) if object.nlink > 1 => collector.warning(
                                 tid,
                                 "side_effectful_open_object_alias_ambiguity",
@@ -1317,6 +1337,19 @@ fn handle_syscall_exit(
                     "opened_fd_path_unreadable",
                     format!("successful open returned fd {fd}, but its kernel fd path was unreadable: {error}"),
                 ),
+            }
+            if requests_anonymous_file(flags) {
+                // A directory names the creation site. Even a matching path
+                // cannot establish the identity of the newly opened object.
+                collector.warning(
+                    tid,
+                    "otmpfile_identity_unrepresentable",
+                    "a successful open had O_TMPFILE in its entry flags. Raw v2 cannot bind an anonymous file to its open or later aliases. Keep this run incomplete and do not approve a baseline.",
+                );
+                #[cfg(feature = "m8-parity-internal")]
+                collector
+                    .anonymous_opens
+                    .record(entry_sequence, tid, fd, flags, sample);
             }
         }
         PendingSyscall::Io { operation, fd } if result > 0 => {
@@ -1398,6 +1431,13 @@ fn handle_syscall_exit(
         | PendingSyscall::Rename { .. }
         | PendingSyscall::HardLink { .. } => {}
     }
+}
+
+fn requests_anonymous_file(flags: u64) -> bool {
+    // O_TMPFILE includes O_DIRECTORY. With O_PATH, Linux open/openat
+    // ignore the temporary-file bit and may just return a directory fd.
+    let flags = flags as i32;
+    flags & libc::O_TMPFILE == libc::O_TMPFILE && flags & libc::O_PATH == 0
 }
 
 fn open_has_immediate_filesystem_effect(flags: u64) -> bool {
@@ -1553,6 +1593,8 @@ fn record_open_entry(
     {
         Ok(path) => {
             let lexical_path = path.clone();
+            #[cfg(feature = "m8-parity-internal")]
+            let previous_sequence = collector.sequence;
             if openat2 {
                 collector.event(
                     tid,
@@ -1579,6 +1621,9 @@ fn record_open_entry(
                     cloexec: flags as i32 & libc::O_CLOEXEC != 0,
                     lexical_path,
                     flags,
+                    #[cfg(feature = "m8-parity-internal")]
+                    entry_sequence: (collector.sequence > previous_sequence)
+                        .then_some(collector.sequence),
                 },
             );
         }
@@ -2005,6 +2050,53 @@ mod tests {
             join_lexical("/tmp/work", "../secret"),
             "/tmp/work/../secret"
         );
+    }
+
+    #[test]
+    fn anonymous_open_requires_the_full_mask_without_path_only_mode() {
+        for extra in [libc::O_RDWR, libc::O_WRONLY | libc::O_EXCL | libc::O_CLOEXEC] {
+            let flags = (libc::O_TMPFILE | extra) as u64;
+            assert!(requests_anonymous_file(flags));
+            assert!(!requests_anonymous_file(flags | libc::O_PATH as u64));
+        }
+        assert!(!requests_anonymous_file(libc::O_DIRECTORY as u64));
+        assert!(!requests_anonymous_file(libc::O_CREAT as u64));
+        let partial = libc::O_TMPFILE & !libc::O_DIRECTORY;
+        assert!(!requests_anonymous_file(partial as u64));
+    }
+
+    #[test]
+    fn anonymous_open_diagnostic_requires_success_and_survives_missing_fd_path() {
+        let tid = -1; // No /proc/-1 entry, regardless of unrelated processes.
+        let mut tables = FdTables::new();
+        let mut tracees = HashMap::from([(tid, TraceeState::root(tables.root_id(), tid))]);
+        let mut collector = Collector::new(8);
+        let pending = PendingSyscall::Open {
+            cloexec: false,
+            lexical_path: "/private/example".to_owned(),
+            flags: (libc::O_TMPFILE | libc::O_RDWR) as u64,
+            #[cfg(feature = "m8-parity-internal")]
+            entry_sequence: None,
+        };
+        set_pending(&mut tracees, tid, pending.clone());
+        let error = -i64::from(libc::ENOENT);
+        handle_syscall_exit(tid, error, &mut tracees, &mut tables, &mut collector);
+        assert!(collector.observation.complete);
+        assert!(collector.observation.warnings.is_empty());
+
+        // Zero is a valid successful descriptor. Neither path spelling nor
+        // a successful metadata lookup is required to report the limitation.
+        set_pending(&mut tracees, tid, pending);
+        handle_syscall_exit(tid, 0, &mut tracees, &mut tables, &mut collector);
+        assert!(!collector.observation.complete);
+        let warnings = &collector.observation.warnings;
+        assert!(warnings.iter().any(|w| w.code == "opened_fd_path_unreadable"));
+        let warning = warnings
+            .iter()
+            .find(|w| w.code == "otmpfile_identity_unrepresentable")
+            .expect("specific O_TMPFILE diagnostic");
+        assert_eq!(warning.tid, Some(tid));
+        assert!(!warning.message.contains("/private/example"));
     }
 
     #[test]

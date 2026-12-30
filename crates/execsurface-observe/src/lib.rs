@@ -378,6 +378,10 @@ fn classify_observation_completeness(observation: &Observation) -> CollectionCom
 #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
 mod linux_ptrace;
 
+#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+#[cfg(feature = "m8-parity-internal")]
+pub mod anonymous_open;
+
 /// Internal collection boundary introduced by M8.
 ///
 /// Collection mechanism is deliberately kept behind this contract so that an
@@ -412,33 +416,7 @@ impl ObservationBackend for PtraceBackend {
         #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
         {
             let ptrace = linux_ptrace::observe(spec, options)?;
-            // Public/default behavior remains the accepted alpha.4/v2 contract.
-            // The certificate-aware mode is compiled only for research tests and
-            // cannot be selected by observe_command or the default backend.
-            let clone_fd_semantics_certified = ptrace.clone_fd_certification.fully_certified();
-            let observation = finalize_ptrace_observation(
-                ptrace.observation,
-                clone_fd_semantics_certified,
-                PtraceSharedFdGuardPolicy::LegacyConservative,
-            );
-            let descriptor = self.descriptor();
-            descriptor
-                .validate_capability_partition()
-                .map_err(ObserveError::Protocol)?;
-
-            if observation.backend.name != descriptor.id {
-                return Err(ObserveError::Protocol(format!(
-                    "ptrace observation backend identity mismatch: model={} descriptor={}",
-                    observation.backend.name, descriptor.id
-                )));
-            }
-
-            let completeness = classify_observation_completeness(&observation);
-            Ok(BackendObservation {
-                descriptor,
-                completeness,
-                observation,
-            })
+            self.finalize(ptrace)
         }
 
         #[cfg(not(all(target_os = "linux", target_arch = "x86_64")))]
@@ -448,6 +426,42 @@ impl ObservationBackend for PtraceBackend {
                 "current observer supports Linux x86_64 only",
             ))
         }
+    }
+}
+
+#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+impl PtraceBackend {
+    fn finalize(
+        &self,
+        ptrace: linux_ptrace::PtraceObservation,
+    ) -> Result<BackendObservation, ObserveError> {
+        // Public/default behavior remains the accepted alpha.4/v2 contract.
+        // The certificate-aware mode is compiled only for research tests and
+        // cannot be selected by observe_command or the default backend.
+        let clone_fd_semantics_certified = ptrace.clone_fd_certification.fully_certified();
+        let observation = finalize_ptrace_observation(
+            ptrace.observation,
+            clone_fd_semantics_certified,
+            PtraceSharedFdGuardPolicy::LegacyConservative,
+        );
+        let descriptor = self.descriptor();
+        descriptor
+            .validate_capability_partition()
+            .map_err(ObserveError::Protocol)?;
+
+        if observation.backend.name != descriptor.id {
+            return Err(ObserveError::Protocol(format!(
+                "ptrace observation backend identity mismatch: model={} descriptor={}",
+                observation.backend.name, descriptor.id
+            )));
+        }
+
+        let completeness = classify_observation_completeness(&observation);
+        Ok(BackendObservation {
+            descriptor,
+            completeness,
+            observation,
+        })
     }
 }
 
@@ -481,11 +495,14 @@ pub fn observe_command_with_backend_options(
     spec: &CommandSpec,
     options: ObserveOptions,
 ) -> Result<BackendObservation, ObserveError> {
-    let _session_guard = OBSERVE_LOCK.lock().map_err(|_| {
-        ObserveError::Protocol("observer session serialization lock was poisoned".to_owned())
-    })?;
-
+    let _session_guard = lock_session()?;
     PTRACE_BACKEND.observe(spec, options)
+}
+
+fn lock_session() -> Result<std::sync::MutexGuard<'static, ()>, ObserveError> {
+    OBSERVE_LOCK.lock().map_err(|_| {
+        ObserveError::Protocol("observer session serialization lock was poisoned".to_owned())
+    })
 }
 
 #[cfg(test)]
