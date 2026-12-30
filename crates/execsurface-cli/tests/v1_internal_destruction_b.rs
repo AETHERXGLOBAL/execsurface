@@ -110,24 +110,44 @@ fn release_request_validation_rejects_wrong_channel_and_stale_action_tag() {
     ]);
     assert_eq!(stale_tag.status.code(), Some(2));
 
+    let previous_pin = release_contract(&[
+        "validate-request",
+        "--request",
+        ".release/release-request.json",
+        "--package-version",
+        "1.0.1",
+        "--release-tag-file",
+        "v1.0.0",
+    ]);
+    assert_eq!(previous_pin.status.code(), Some(2));
+
     let _ = fs::remove_dir_all(dir);
 }
 
 #[test]
-fn published_release_state_requires_exact_authorization_and_bounded_public_claims() {
+fn patch_request_requires_exact_authorization_and_bounded_public_claims() {
     let request = read(".release/release-request.json");
     let readme = read("README.md");
     let status = read("docs/STATUS.md");
     let decision = read("docs/release/V1_0_0_RELEASE_DECISION.md");
     let notes = read("docs/releases/v1.0.0.md");
 
-    assert!(
-        request.contains(r#""version": "1.0.0""#)
-            && request.contains(r#""tag": "v1.0.0""#)
-            && request.contains(r#""stable_channel": "v1""#)
-            && request.contains(r#""request_revision": 2"#),
-        "published state must retain the exact authorized stable-v1 request"
+    assert_eq!(
+        serde_json::from_str::<serde_json::Value>(&request).expect("release request"),
+        serde_json::json!({
+            "version": "1.0.1",
+            "tag": "v1.0.1",
+            "stable_channel": "v1",
+            "request_revision": 3
+        })
     );
+    let patch_decision = read("docs/release/V1_0_1_RELEASE_DECISION.md");
+    let patch = read("docs/releases/v1.0.1.md");
+    assert!(patch_decision.contains("RELEASE_V1_0_1_AUTHORIZED_BOUNDED"));
+    let pending = patch.contains("PUBLICATION PENDING");
+    let published = patch.contains("PUBLISHED STABLE RELEASE — INTERNALLY QUALIFIED BOUNDED");
+    assert_ne!(pending, published, "ambiguous patch release state");
+    assert!(patch.contains("Independent external validation is not claimed"));
     assert!(
         decision.contains("RELEASE_V1_0_AUTHORIZED_BOUNDED"),
         "published stable state requires explicit bounded release authorization"
@@ -137,11 +157,10 @@ fn published_release_state_requires_exact_authorization_and_bounded_public_claim
         "release record must prove publication rather than remain in a pending state"
     );
 
-    for doc in [&readme, &status] {
-        assert!(
-            doc.contains("v1.0.0"),
-            "current public documents must identify stable v1.0.0 after publication"
-        );
+    let public = if pending { "v1.0.0" } else { "v1.0.1" };
+    assert!(readme.contains(&format!("Current stable release:** **{public}**")));
+    assert!(status.contains(&format!("Public release: `{public}`")));
+    for doc in [&readme, &status, &patch] {
         for forbidden in [
             "independently validated",
             "externally certified",
@@ -177,38 +196,57 @@ fn release_workflows_enforce_governance_and_consumer_ordering() {
         "stable-v1 tag governance must execute before immutable tag creation"
     );
 
-    let immutable_consumer = release
-        .find("immutable-action-consumer:")
+    let immutable = release
+        .find("\n  immutable-action-consumer:\n")
         .expect("immutable Action consumer");
-    let promote_stable = release
-        .find("promote-stable:")
-        .expect("stable channel promotion");
-    let stable_consumer = release
-        .find("stable-action-consumer:")
-        .expect("stable Action consumer");
     let publish = release
-        .find("publish-crates:")
+        .find("\n  publish-crates:\n")
         .expect("registry publication");
+    let promote_stable = release
+        .find("\n  promote-stable:\n")
+        .expect("stable channel promotion");
+    let stable = release
+        .find("\n  stable-action-consumer:\n")
+        .expect("stable Action consumer");
+    let alpha = release
+        .find("\n  publish-alpha-crates:\n")
+        .expect("Alpha registry publication");
 
     assert!(
-        immutable_consumer < promote_stable,
-        "immutable Action proof must be defined before moving-channel promotion"
+        immutable < publish && publish < promote_stable && promote_stable < stable,
+        "immutable proofs, registry install, channel promotion and stable proof must run in order"
     );
-    assert!(
-        promote_stable < stable_consumer && stable_consumer < publish,
-        "registry publication must remain downstream of moving-channel consumer proof"
-    );
+    assert!(stable < alpha, "Alpha publication must follow Action proof");
+    let immutable_job = &release[immutable..publish];
+    let registry_job = &release[publish..promote_stable];
+    let proofs = "release, binary-consumer, cargo-tag-consumer, immutable-action-consumer";
+    let promotion_job = &release[promote_stable..stable];
+    let stable_job = &release[stable..alpha];
+    let alpha_job = &release[alpha..];
+    let reusable = "uses: ./.github/workflows/publish-crates.yml";
+    for job in [immutable_job, stable_job] {
+        for verdict in ["pass", "review", "block", "error"] {
+            assert!(job.contains(&format!("id: {verdict}\n")));
+            let name = verdict.to_ascii_uppercase();
+            assert!(job.contains(&format!("test \"${name}_VERDICT\" = \"{verdict}\"")));
+        }
+    }
+    assert!(registry_job.contains(&format!("needs: [{proofs}]")));
+    assert!(registry_job.contains("needs.release.outputs.is-prerelease == 'false'"));
+    assert!(registry_job.contains(reusable));
+    assert!(promotion_job.contains(&format!("needs: [{proofs}, publish-crates]")));
+    assert!(promotion_job.contains("needs.publish-crates.result == 'success'"));
+    assert!(promotion_job.contains("needs.publish-crates.result == 'skipped'"));
+    assert!(stable_job.contains("needs: [release, promote-stable]"));
+    assert!(alpha_job.contains("needs: [release, stable-action-consumer]"));
+    assert!(alpha_job.contains("needs.release.outputs.is-prerelease == 'true'"));
+    assert!(alpha_job.contains("needs.stable-action-consumer.result == 'success'"));
+    assert!(alpha_job.contains(reusable));
+    assert!(!release.contains("gh workflow run publish-crates.yml"));
 
-    assert!(
-        release.contains(
-            "needs: [release, binary-consumer, cargo-tag-consumer, immutable-action-consumer]"
-        ),
-        "stable-channel promotion must depend on immutable artifact/consumer proof"
-    );
-    assert!(
-        release.contains("needs: [release, stable-action-consumer]"),
-        "registry publication must depend on stable-channel Action proof"
-    );
+    let registry = read(".github/workflows/publish-crates.yml");
+    assert!(registry.contains("workflow_call:"));
+    assert!(!registry.contains("workflow_dispatch:"));
 }
 
 #[test]
