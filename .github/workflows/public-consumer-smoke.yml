@@ -11,6 +11,12 @@ on:
       - "action/**"
       - "docs/STATUS.md"
       - "docs/GITHUB_ACTION.md"
+      - "scripts/resolve-public-v1.sh"
+      - "scripts/test-public-v1.sh"
+      - "scripts/try-execsurface.sh"
+      - "scripts/test-unnamed-file.sh"
+  schedule:
+    - cron: '23 4 * * 3'
   workflow_dispatch:
 
 permissions:
@@ -35,8 +41,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          git fetch --force --tags origin
-          version="$(git show v0.1:action/release-tag.txt | tr -d '[:space:]')"
+          version="$(bash scripts/resolve-public-v1.sh)"
           target="x86_64-unknown-linux-gnu"
           asset="execsurface-${version}-${target}.tar.gz"
           install_dir="$RUNNER_TEMP/execsurface-public-release"
@@ -81,6 +86,14 @@ jobs:
           grep -F "ExecSurface: REVIEW" <<<"$output"
           test "$baseline_before" = "$(sha256sum public.lock.json | cut -d' ' -f1)"
 
+      - name: Exercise the public walkthrough and named versus anonymous files
+        shell: bash
+        run: |
+          set -euo pipefail
+          public_tag="$(bash scripts/resolve-public-v1.sh)"
+          bash scripts/try-execsurface.sh "$EXECSURFACE_PUBLIC_BIN"
+          bash scripts/test-unnamed-file.sh "$EXECSURFACE_PUBLIC_BIN" "${public_tag#v}"
+
   registry-install:
     name: Exact crates.io install / locked
     runs-on: ubuntu-24.04
@@ -97,8 +110,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git fetch --force --tags origin
-          tag="$(git show v0.1:action/release-tag.txt | tr -d '[:space:]')"
+          tag="$(bash scripts/resolve-public-v1.sh)"
           version="${tag#v}"
           root="$RUNNER_TEMP/execsurface-registry"
           cargo install execsurface --version "=$version" --locked --root "$root"
@@ -121,7 +133,7 @@ jobs:
           test "$baseline_before" = "$(sha256sum registry.lock.json | cut -d' ' -f1)"
 
   stable-action:
-    name: Stable GitHub Action / v0.1 verdict contract
+    name: Stable GitHub Action / v1 verdict contract
     runs-on: ubuntu-24.04
     timeout-minutes: 20
 
@@ -132,28 +144,14 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
+      - name: Test release pointer rejection offline
+        run: bash scripts/test-public-v1.sh
+
       - name: Verify stable channel resolves to current immutable release
         shell: bash
         run: |
           set -euo pipefail
-          git fetch --force --tags origin
-          version="$(git show v0.1:action/release-tag.txt | tr -d '[:space:]')"
-          remote="https://github.com/AETHERXGLOBAL/execsurface.git"
-
-          resolve_tag() {
-            local tag="$1"
-            local sha
-            sha="$(git ls-remote "$remote" "refs/tags/${tag}^{}" | awk 'NR==1 {print $1}')"
-            if [[ -z "$sha" ]]; then
-              sha="$(git ls-remote "$remote" "refs/tags/${tag}" | awk 'NR==1 {print $1}')"
-            fi
-            test -n "$sha"
-            printf '%s\n' "$sha"
-          }
-
-          stable_sha="$(resolve_tag v0.1)"
-          immutable_sha="$(resolve_tag "$version")"
-          test "$stable_sha" = "$immutable_sha"
+          version="$(bash scripts/resolve-public-v1.sh)"
           echo "EXECSURFACE_PUBLIC_TAG=$version" >> "$GITHUB_ENV"
 
       - name: Prepare baseline and blocking policy with current public release
@@ -203,7 +201,7 @@ jobs:
 
       - name: Stable Action PASS
         id: pass
-        uses: AETHERXGLOBAL/execsurface@v0.1
+        uses: AETHERXGLOBAL/execsurface@v1
         with:
           command: "true"
           baseline: public-action.lock.json
@@ -225,7 +223,7 @@ jobs:
 
       - name: Stable Action controlled REVIEW
         id: review
-        uses: AETHERXGLOBAL/execsurface@v0.1
+        uses: AETHERXGLOBAL/execsurface@v1
         with:
           command: "true; /bin/echo controlled-review >/dev/null"
           baseline: public-action.lock.json
@@ -244,7 +242,7 @@ jobs:
       - name: Stable Action controlled BLOCK
         id: block
         continue-on-error: true
-        uses: AETHERXGLOBAL/execsurface@v0.1
+        uses: AETHERXGLOBAL/execsurface@v1
         with:
           command: "true; /bin/echo controlled-block >/dev/null"
           baseline: public-action.lock.json
@@ -266,7 +264,7 @@ jobs:
       - name: Stable Action controlled ERROR
         id: error
         continue-on-error: true
-        uses: AETHERXGLOBAL/execsurface@v0.1
+        uses: AETHERXGLOBAL/execsurface@v1
         with:
           command: "true"
           baseline: missing-public-baseline.json

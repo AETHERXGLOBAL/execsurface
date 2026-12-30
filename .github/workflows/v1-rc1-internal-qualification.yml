@@ -43,7 +43,9 @@ jobs:
         run: |
           set -euo pipefail
           version="$(cargo metadata --no-deps --format-version 1 | python3 -c 'import json,sys; d=json.load(sys.stdin); print(next(p["version"] for p in d["packages"] if p["name"]=="execsurface"))')"
-          test "$version" = "1.0.0"
+          test "$version" = "1.0.1"
+          git show v1.0.0:Cargo.toml | grep -Fx 'version = "1.0.0"'
+          git diff --exit-code v1.0.0 -- action/release-tag.txt
           test "$(tr -d '[:space:]' < action/release-tag.txt)" = "v1.0.0"
           python3 - <<'PY'
           import json
@@ -109,8 +111,38 @@ jobs:
           set -euo pipefail
           cargo build --locked --release -p execsurface --bin execsurface
           candidate="$GITHUB_WORKSPACE/target/release/execsurface"
-          test "$("$candidate" --version)" = "execsurface 1.0.0"
+          test "$("$candidate" --version)" = "execsurface 1.0.1"
           echo "CANDIDATE_BIN=$candidate" >> "$GITHUB_ENV"
+
+      - name: Verify immutable 1.0.0 binary and read baselines both ways
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d)"
+          cd "$work"
+          asset=execsurface-v1.0.0-x86_64-unknown-linux-gnu.tar.gz
+          gh release download v1.0.0 --repo "$GITHUB_REPOSITORY" --pattern "$asset"
+          echo "6892dc54e6f3f842cfecffa77ae0814c9e30aec219f2251c7c39a9f19f02ca7b  $asset" | sha256sum -c -
+          gh attestation verify "$asset" -R "$GITHUB_REPOSITORY"
+          tar -xzf "$asset"
+          old="$work/execsurface-v1.0.0-x86_64-unknown-linux-gnu/execsurface"
+          test "$("$old" --version)" = "execsurface 1.0.0"
+          roundtrip() {
+            local writer="$1" reader="$2" lock="$3" rc=0 before
+            "$writer" learn --output "$lock" -- /bin/bash -lc true
+            before="$(sha256sum "$lock")"
+            "$reader" check --baseline "$lock" -- /bin/bash -lc true | grep -F 'ExecSurface: PASS'
+            test "$before" = "$(sha256sum "$lock")"
+            "$reader" check --baseline "$lock" -- /bin/bash -lc 'true; /bin/echo new >/dev/null' > drift.txt 2>&1 || rc=$?
+            test "$rc" = 10
+            grep -F 'ExecSurface: REVIEW' drift.txt
+            test "$before" = "$(sha256sum "$lock")"
+            echo "VERIFIED $lock PASS=0 REVIEW=10 unchanged"
+          }
+          roundtrip "$old" "$CANDIDATE_BIN" stable.lock
+          roundtrip "$CANDIDATE_BIN" "$old" candidate.lock
 
       - name: Materialize exact public Alpha.6
         env:
@@ -172,7 +204,7 @@ jobs:
           import json
           lock=json.load(open("v1.lock.json"))
           assert lock["payload"]["canonical_surface"]["normalization"]["profile_version"] == 4
-          assert lock["payload"]["tool"]["version"] == "1.0.0"
+          assert lock["payload"]["tool"]["version"] == "1.0.1"
           PY
           before="$(sha256sum v1.lock.json | awk '{print $1}')"
 
@@ -198,7 +230,7 @@ jobs:
           set -euo pipefail
           cargo build --locked --release -p execsurface --bin execsurface
           bin="$GITHUB_WORKSPACE/target/release/execsurface"
-          test "$("$bin" --version)" = "execsurface 1.0.0"
+          test "$("$bin" --version)" = "execsurface 1.0.1"
           work="$RUNNER_TEMP/rc1-env"
           mkdir -p "$work"
           cd "$work"
@@ -277,7 +309,7 @@ jobs:
               })
 
           out=Path(os.environ["RUNNER_TEMP"]) / "v1-rc1-performance.json"
-          out.write_text(json.dumps({"candidate":"1.0.0","results":results}, indent=2)+"\n")
+          out.write_text(json.dumps({"candidate":"1.0.1","results":results}, indent=2)+"\n")
           print(out.read_text())
           PY
 
@@ -313,6 +345,7 @@ jobs:
           done
 
           python3 .github/scripts/verify_tag_ruleset.py --rulesets-jsonl "$evidence" --tag v1.0.0
+          python3 .github/scripts/verify_tag_ruleset.py --rulesets-jsonl "$evidence" --tag v1.0.1
           echo "IQ6_GOVERNANCE_READY"
 
           git fetch --force --tags origin
@@ -358,7 +391,7 @@ jobs:
           set -euo pipefail
           cargo build --locked --release -p execsurface --bin execsurface
           candidate="$GITHUB_WORKSPACE/target/release/execsurface"
-          test "$("$candidate" --version)" = "execsurface 1.0.0"
+          test "$("$candidate" --version)" = "execsurface 1.0.1"
           echo "CANDIDATE_BIN=$candidate" >> "$GITHUB_ENV"
 
       - name: Materialize Alpha.6 baseline source

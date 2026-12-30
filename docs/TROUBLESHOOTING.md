@@ -160,6 +160,48 @@ Treat the run as ERROR.
 
 If the workload legitimately exceeds the supported observation envelope, preserve the evidence and report the case. Do not weaken fail-closed behavior.
 
+### Anonymous temporary files on Linux
+
+An open with `O_TMPFILE` supplies a directory and can return an unnamed regular
+file. The kernel may show the descriptor as `#<inode> (deleted)`. The directory
+and the displayed descriptor path cannot identify that file across runs.
+
+Development builds report `otmpfile_identity_unrepresentable` when the observer
+pairs a successful open with `O_TMPFILE` entry flags, excluding path-only opens.
+The separate `side_effectful_open_identity_divergence` warning can also occur
+for other reasons. A warning from an older build or a path suffix alone cannot
+establish the flags used by that workload.
+
+The 1.0.1 source candidate also calls out `O_TMPFILE` in the `learn` and
+`check` errors when this diagnostic is present. No observed file path is
+added to that message. The published 1.0.0 CLI reports a generic incomplete
+observation. Keep the run as ERROR even if the target command succeeds. Preserve the raw
+evidence privately, check the recorded open flags, and share only a redacted
+reproducer with the platform and filesystem type. Do not normalize the file
+to its parent directory, discard its writes, or approve a baseline from the run.
+
+The internal `m8-parity-internal` experiment samples metadata at successful
+open exits in memory. It retains up to 256 samples with matching entry events
+and counts missing entries or excess samples as omitted. Samples cannot prove
+continuity after descriptor reuse, concurrent changes or later linking. They
+grant no additional baseline or verdict authority. See [issue #195](https://github.com/AETHERXGLOBAL/execsurface/issues/195).
+
+To reproduce the descriptor cases from a source checkout on Linux x86_64,
+use a temporary filesystem that supports `O_TMPFILE` and linking through
+`/proc/self/fd`. Run the tests without elevated privileges.
+
+```bash
+cargo test --locked -p execsurface-observe --features m8-parity-internal --test anonymous_open_snapshots
+```
+
+One fixture keeps a duplicate open while an ordinary file named
+`#123 (deleted)` takes the original descriptor number. Two others try to
+give the anonymous file a name with `linkat`. A successful link leaves the
+open-time sample at zero links and adds a namespace warning. An existing
+destination blocks the link and must keep its prior contents. All three
+observations stay incomplete. A filesystem or tracing failure prevents
+qualification of the affected case.
+
 ## CI differs from local
 
 Common reasons:

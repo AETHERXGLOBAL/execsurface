@@ -37,6 +37,21 @@ jobs:
       - name: Tests
         run: cargo test --locked --workspace --all-targets
 
+      - name: Check internal observer snapshots
+        run: |
+          cargo clippy --locked -p execsurface-observe --features m8-parity-internal --all-targets -- -D warnings
+          cargo test --locked -p execsurface-observe --features m8-parity-internal --lib anonymous_open
+          cargo test --locked -p execsurface-observe --features m8-parity-internal --test anonymous_open_snapshots
+
+      - name: Exercise the packaged CLI and its learning boundary
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo install --locked --path crates/execsurface-cli --root "$RUNNER_TEMP/candidate"
+          binary="$RUNNER_TEMP/candidate/bin/execsurface"
+          bash scripts/try-execsurface.sh "$binary"
+          bash scripts/test-unnamed-file.sh "$binary" 1.0.1
+
       - name: Lockfile integrity
         run: |
           git diff --exit-code -- Cargo.lock

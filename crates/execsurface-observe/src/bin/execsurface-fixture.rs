@@ -5,7 +5,7 @@ use std::io::{Read, Seek, SeekFrom, Write};
 use std::net::TcpStream;
 use std::os::fd::{AsRawFd, FromRawFd, IntoRawFd};
 use std::os::unix::ffi::OsStrExt;
-use std::os::unix::fs::FileExt;
+use std::os::unix::fs::{FileExt, OpenOptionsExt};
 use std::process::Command;
 use std::sync::{Arc, Barrier};
 use std::thread;
@@ -15,6 +15,15 @@ struct OpenHow {
     flags: u64,
     mode: u64,
     resolve: u64,
+}
+
+fn anonymous_file(directory: &str) -> std::io::Result<File> {
+    OpenOptions::new()
+        .read(true)
+        .write(true)
+        .custom_flags(libc::O_TMPFILE)
+        .mode(0o600)
+        .open(directory)
 }
 
 fn main() {
@@ -387,6 +396,108 @@ fn main() {
                 .open(link_path)
                 .expect("open symlink target with truncate");
             drop(file);
+        }
+        Some("anonymous-open") => {
+            let directory = args.next().expect("O_TMPFILE directory");
+            let mut file = anonymous_file(&directory).expect("O_TMPFILE unsupported or failed");
+            file.write_all(b"x").expect("write anonymous file");
+        }
+        Some("anonymous-open-missing") => {
+            let missing = args.next().expect("missing directory");
+            let error = anonymous_file(&missing).expect_err("directory must be absent");
+            assert_eq!(error.raw_os_error(), Some(libc::ENOENT));
+        }
+        Some("directory-open") => {
+            let directory = args.next().expect("directory");
+            OpenOptions::new()
+                .read(true)
+                .custom_flags(libc::O_DIRECTORY)
+                .open(directory)
+                .expect("open directory");
+        }
+        Some("ordinary-create") => {
+            let path = args.next().expect("ordinary file path");
+            let mut file = OpenOptions::new()
+                .write(true)
+                .create_new(true)
+                .open(path)
+                .expect("create ordinary file");
+            file.write_all(b"x").expect("write ordinary file");
+        }
+        #[cfg(feature = "m8-parity-internal")]
+        Some("anonymous-pair") => {
+            use std::os::unix::fs::MetadataExt;
+
+            let directory = args.next().expect("O_TMPFILE directory");
+            let output = args.next().expect("fixture metadata file");
+            // Keep both descriptors live while taking independent fstat samples.
+            let first = anonymous_file(&directory).expect("first O_TMPFILE");
+            let second = anonymous_file(&directory).expect("second O_TMPFILE");
+            let mut report = File::create_new(output).expect("create fixture metadata file");
+            for file in [&first, &second] {
+                let stat = file.metadata().expect("fstat anonymous file");
+                writeln!(
+                    report,
+                    "{} {} {} {} {}",
+                    file.as_raw_fd(),
+                    stat.dev(),
+                    stat.ino(),
+                    stat.mode() & libc::S_IFMT,
+                    stat.nlink()
+                )
+                .expect("write fixture metadata");
+            }
+        }
+        #[cfg(feature = "m8-parity-internal")]
+        Some("anonymous-reuse") => {
+            let directory = args.next().expect("O_TMPFILE directory");
+            let path = args.next().expect("named replacement");
+            let mut original = anonymous_file(&directory).expect("open anonymous file");
+            let fd = original.as_raw_fd();
+            // SAFETY: original owns the live descriptor throughout dup.
+            let duplicate = unsafe { libc::dup(fd) };
+            assert!(duplicate >= 0, "dup anonymous file");
+            // SAFETY: dup returned a fresh descriptor with no other owner.
+            let mut retained = unsafe { File::from_raw_fd(duplicate) };
+            original.write_all(b"a").expect("write original");
+            drop(original);
+
+            let mut named = File::create_new(path).expect("create named replacement");
+            assert_eq!(named.as_raw_fd(), fd, "exercise actual descriptor reuse");
+            named.write_all(b"n").expect("write replacement");
+            retained.write_all(b"b").expect("write through duplicate");
+            let mut bytes = [0_u8; 2];
+            retained.read_exact_at(&mut bytes, 0).expect("read bytes");
+            assert_eq!(&bytes, b"ab");
+        }
+        #[cfg(feature = "m8-parity-internal")]
+        Some(mode @ ("anonymous-link" | "anonymous-link-existing")) => {
+            let directory = args.next().expect("O_TMPFILE directory");
+            let path = args.next().expect("link destination");
+            let mut file = anonymous_file(&directory).expect("open anonymous file");
+            file.write_all(b"a").expect("write before linkat");
+            let fd = file.as_raw_fd();
+            let source = CString::new(format!("/proc/self/fd/{fd}")).expect("fd path");
+            let target = CString::new(path).expect("destination path");
+            // SAFETY: both strings and the open file live through linkat.
+            // Follow the procfs descriptor link without requesting privileges.
+            let result = unsafe {
+                libc::linkat(
+                    libc::AT_FDCWD,
+                    source.as_ptr(),
+                    libc::AT_FDCWD,
+                    target.as_ptr(),
+                    libc::AT_SYMLINK_FOLLOW,
+                )
+            };
+            let error = std::io::Error::last_os_error();
+            if mode == "anonymous-link-existing" {
+                assert_eq!(result, -1, "destination must already exist");
+                assert_eq!(error.raw_os_error(), Some(libc::EEXIST));
+            } else {
+                assert_eq!(result, 0, "linkat failed: {error}");
+            }
+            file.write_all(b"b").expect("write after linkat");
         }
         Some("burst") => {
             let dir = args.next().expect("directory");

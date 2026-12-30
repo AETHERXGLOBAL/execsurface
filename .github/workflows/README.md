@@ -7,7 +7,7 @@ Only durable operational workflows live in this directory. Completed milestone, 
 - `ci.yml` — formatting, linting, tests and lockfile integrity on current development.
 - `adversarial-regression.yml` — bounded destructive regression for observer ambiguity, TOCTOU and shared-FD failure classes.
 - `ptrace-lifecycle-regression.yml` — bounded ptrace lifecycle regression on the public reference observer.
-- `public-consumer-smoke.yml` — validates the currently published binary and stable `v0.1` Action as a real consumer would.
+- `public-consumer-smoke.yml` — validates the currently published binary and stable `v1` Action, including a weekly Wednesday run at 04:23 UTC. The binary, registry and Action checks require the published v1 tag and immutable release tag to identify the same commit.
 - `technical-evaluation.yml` — reproducible public evaluator path using the current registry release.
 - `registry-packaging.yml` — crates.io packaging and dependency-boundary checks.
 - `publish-crates.yml` — explicit registry publication of an immutable release tag.
