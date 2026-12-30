@@ -73,7 +73,7 @@ Typical questions it helps answer:
 
 If that problem is relevant to your work, try the **[Five-Minute Start](docs/QUICKSTART_5_MIN.md)**, browse the **[good first issues](https://github.com/AETHERXGLOBAL/execsurface/issues?q=is%3Aissue+is%3Aopen+%22Good+first+issue%22)**, or join the **[Discussions](https://github.com/AETHERXGLOBAL/execsurface/discussions)**.
 
-If you find the project useful, a GitHub **Star** helps other developers discover it. External criticism, failed reproductions and counterexamples are equally useful to the project.
+**What did your own tests do?** Try [one command you already run](https://github.com/AETHERXGLOBAL/execsurface/issues/118) in a disposable checkout. Repeat it twice, then add a harmless helper and compare again. [Report the first result](https://github.com/AETHERXGLOBAL/execsurface/issues/new?template=independent-evaluation.yml) before troubleshooting. If setup stopped early, [a short redacted note](https://github.com/AETHERXGLOBAL/execsurface/issues/118) is enough.
 
 ## Start here
 
@@ -223,7 +223,7 @@ Selected public records:
 
 These records establish technical engagement and, where stated, external reproduction or acknowledgement of the underlying problem framing. They do **not** establish NVIDIA/OpenAI adoption, endorsement, integration or independent validation of ExecSurface.
 
-For the company-level evidence summary, see the **[AETHER X GLOBAL organization profile](https://github.com/AETHERXGLOBAL#selected-external-engineering-contributions)**.
+For the company-level evidence summary, see the **[AETHER X GLOBAL organization profile](https://github.com/AETHERXGLOBAL#engineering-participation)**.
 
 ## Distribution and verification
 
