@@ -31,11 +31,16 @@ fn landing_and_current_docs_track_stable_v1_without_rewriting_alpha_history() {
     let status = fs::read_to_string(root.join("docs/STATUS.md")).expect("status");
     let quickstart = fs::read_to_string(root.join("docs/QUICKSTART_5_MIN.md")).expect("quickstart");
 
+    let patch = fs::read_to_string(root.join("docs/releases/v1.0.1.md")).expect("patch notes");
+    let pending = patch.contains("PUBLICATION PENDING");
+    let published = patch.contains("PUBLISHED STABLE RELEASE — INTERNALLY QUALIFIED BOUNDED");
+    assert_ne!(pending, published, "ambiguous patch release state");
+    let public = if pending { "v1.0.0" } else { "v1.0.1" };
+
     assert!(
         readme.contains("status-Stable%20v1.0")
-            && readme.contains("Current stable release")
-            && readme.contains("v1.0.0"),
-        "landing page must present the published stable v1.0.0 state"
+            && readme.contains(&format!("Current stable release:** **{public}**")),
+        "landing page must present the published stable state"
     );
     assert!(
         !readme.contains("status-Final%20Supported%20Alpha"),
@@ -44,12 +49,13 @@ fn landing_and_current_docs_track_stable_v1_without_rewriting_alpha_history() {
     assert!(
         action.contains("The current stable Action channel is:")
             && action.contains("AETHERXGLOBAL/execsurface@v1")
-            && action.contains("AETHERXGLOBAL/execsurface@v1.0.0"),
-        "Action guide must present the stable v1 channel and immutable v1.0.0 pin"
+            && action.contains(&format!("AETHERXGLOBAL/execsurface@{public}")),
+        "Action guide must present the stable v1 channel and current immutable pin"
     );
     assert!(
-        status.contains("Public release: `v1.0.0`") && status.contains("docs/releases/v1.0.0.md"),
-        "authoritative status must point current users to the published v1.0.0 release"
+        status.contains(&format!("Public release: `{public}`"))
+            && status.contains(&format!("docs/releases/{public}.md")),
+        "authoritative status must point current users to the published release"
     );
     assert!(
         status.contains("Previous public Alpha `v0.1.0-alpha.6` remains immutable")

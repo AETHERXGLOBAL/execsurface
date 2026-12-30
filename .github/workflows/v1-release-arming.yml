@@ -4,11 +4,20 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'action/release-tag.txt'
+      - 'Cargo.toml'
+      - 'CRATE_README.md'
+      - 'scripts/resolve-public-v1.sh'
+      - 'docs/releases/v1.0.1.md'
+      - 'docs/release/V1_0_1_RELEASE_DECISION.md'
+      - 'README.md'
+      - 'docs/STATUS.md'
       - '.release/release-request.json'
       - 'docs/releases/v1.0.0.md'
       - 'docs/release/V1_0_0_RELEASE_DECISION.md'
       - '.github/workflows/v1-release-arming.yml'
       - '.github/scripts/release_contract.py'
+      - '.github/scripts/check_patch_registry.py'
       - '.github/scripts/verify_tag_ruleset.py'
       - '.github/workflows/promote-release.yml'
       - '.github/workflows/release.yml'
@@ -35,12 +44,26 @@ jobs:
         run: |
           set -euo pipefail
           version="$(cargo metadata --no-deps --format-version 1 | python3 -c 'import json,sys; d=json.load(sys.stdin); print(next(p["version"] for p in d["packages"] if p["name"]=="execsurface"))')"
-          tag="$(tr -d '[:space:]' < action/release-tag.txt)"
-          out="$(python3 .github/scripts/release_contract.py validate-request             --request .release/release-request.json             --package-version "$version"             --release-tag-file "$tag")"
+          tag="$(cat action/release-tag.txt)"
+          out="$(python3 .github/scripts/release_contract.py validate-request \
+            --request .release/release-request.json \
+            --package-version "$version" --release-tag-file "$tag")"
           printf '%s\n' "$out"
-          python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["version"]=="1.0.0"; assert d["tag"]=="v1.0.0"; assert d["stable_channel"]=="v1"; assert d["release_kind"]=="stable"; assert d["is_prerelease"] is False; assert d["request_revision"]==2' <<<"$out"
+          python3 -I - "$out" <<'PY'
+          import json, sys
+          from pathlib import Path
 
-      - name: Prove published stable-v1 records and public status
+          expected = {"version": "1.0.1", "tag": "v1.0.1", "stable_channel": "v1", "request_revision": 3}
+          # Preserve duplicate keys until the exact request has been checked.
+          pairs = json.loads(Path(".release/release-request.json").read_text(), object_pairs_hook=list)
+          assert sorted(pairs) == sorted(expected.items())
+          assert Path("action/release-tag.txt").read_bytes() == b"v1.0.1\n"
+          classified = json.loads(sys.argv[1])
+          assert classified == {**expected, "release_kind": "stable", "is_prerelease": False}
+          assert classified["is_prerelease"] is False
+          PY
+
+      - name: Check both bounded decisions and the previous published record
         shell: bash
         run: |
           set -euo pipefail
@@ -49,9 +72,8 @@ jobs:
           grep -F 'RELEASE_V1_0_AUTHORIZED_BOUNDED' docs/release/V1_0_0_RELEASE_DECISION.md
           grep -F 'PUBLISHED STABLE RELEASE — INTERNALLY QUALIFIED BOUNDED' docs/releases/v1.0.0.md
           grep -F 'Independent external validation is not claimed' docs/releases/v1.0.0.md
-          grep -F 'Current stable release' README.md
-          grep -F 'v1.0.0' README.md
-          grep -F 'Public release: `v1.0.0`' docs/STATUS.md
+          grep -F 'RELEASE_V1_0_1_AUTHORIZED_BOUNDED' docs/release/V1_0_1_RELEASE_DECISION.md
+          grep -F 'Independent external validation is not claimed' docs/releases/v1.0.1.md
 
       - name: Prove stable refs and GitHub Release exist with stable maturity
         env:
@@ -59,14 +81,39 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git fetch --force --tags origin
-          stable_sha="$(git rev-parse 'v1^{commit}')"
-          immutable_sha="$(git rev-parse 'v1.0.0^{commit}')"
-          test "$stable_sha" = "$immutable_sha"
-          git merge-base --is-ancestor "$immutable_sha" HEAD
-          gh release view v1.0.0 --repo "$GITHUB_REPOSITORY" \
-            --json tagName,isDraft,isPrerelease \
-            --jq 'select(.tagName == "v1.0.0" and .isDraft == false and .isPrerelease == false)' >/dev/null
+          verify_release() {
+            gh release view "$1" --repo "$GITHUB_REPOSITORY" \
+              --json tagName,isDraft,isPrerelease |
+              jq -e --arg tag "$1" '.tagName == $tag and .isDraft == false and .isPrerelease == false'
+          }
+          git fetch --quiet --no-tags origin refs/tags/v1.0.0
+          previous="$(git rev-parse --verify 'FETCH_HEAD^{commit}')"
+          test "$previous" = e70169b959f2163715090c371335fa6c5591e3e4
+          verify_release v1.0.0
+
+          public="$(bash scripts/resolve-public-v1.sh)"
+          source="$(git rev-parse --verify 'FETCH_HEAD^{commit}')"
+          git merge-base --is-ancestor "$previous" "$source"
+          git merge-base --is-ancestor "$source" HEAD
+          grep -F "Current stable release:** **$public**" README.md
+          grep -Fx -- "- Public release: \`$public\`" docs/STATUS.md
+          notes=docs/releases/v1.0.1.md
+          case "$public" in
+            v1.0.0)
+              test "$source" = "$previous"
+              grep -F 'PUBLICATION PENDING' "$notes"
+              if grep -F 'PUBLISHED STABLE RELEASE' "$notes"; then exit 1; fi
+              refs="$(git ls-remote --refs origin refs/tags/v1.0.1)"
+              test -z "$refs"
+              ;;
+            v1.0.1)
+              grep -F 'PUBLISHED STABLE RELEASE — INTERNALLY QUALIFIED BOUNDED' "$notes"
+              if grep -F 'PUBLICATION PENDING' "$notes"; then exit 1; fi
+              git diff --exit-code "$source" -- action/release-tag.txt .release/release-request.json
+              verify_release v1.0.1
+              ;;
+            *) exit 1 ;;
+          esac
 
   immutable-tag-governance:
     name: Immutable v1 tag governance
@@ -78,7 +125,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Read live GitHub rulesets and verify v1.0.0 protection
+      - name: Read live GitHub rulesets and verify both immutable tags
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -92,7 +139,8 @@ jobs:
             gh api "repos/$GITHUB_REPOSITORY/rulesets/$id" >> "$evidence"
             printf '\n' >> "$evidence"
           done
-          python3 .github/scripts/verify_tag_ruleset.py             --rulesets-jsonl "$evidence"             --tag v1.0.0
+          python3 .github/scripts/verify_tag_ruleset.py --rulesets-jsonl "$evidence" --tag v1.0.0
+          python3 .github/scripts/verify_tag_ruleset.py --rulesets-jsonl "$evidence" --tag v1.0.1
 
   packaging-preflight:
     name: Stable registry packaging preflight
@@ -120,3 +168,27 @@ jobs:
           grep -F 'publish_one execsurface-report' .github/workflows/publish-crates.yml
           grep -F 'publish_one execsurface' .github/workflows/publish-crates.yml
           grep -F 'cargo install execsurface --version "=$version" --locked' .github/workflows/publish-crates.yml
+
+      - name: Check all patch versions against the public crates.io index
+        run: python3 .github/scripts/check_patch_registry.py preflight
+
+      - name: Confirm the packaged instructions across the workspace
+        run: |
+          set -euo pipefail
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/arm-package"
+          cargo package -p execsurface-model --locked
+          python3 - <<'PY'
+          import hashlib, json, os, runpy, subprocess
+          from pathlib import Path
+          metadata = json.loads(subprocess.check_output(["cargo", "metadata", "--no-deps", "--format-version", "1"]))
+          crates = [p for p in metadata["packages"] if p["publish"] != []]
+          assert len(crates) == 8
+          wanted = Path("CRATE_README.md").resolve()
+          for crate in crates:
+              assert (Path(crate["manifest_path"]).parent / crate["readme"]).resolve() == wanted
+          data = (Path(os.environ["CARGO_TARGET_DIR"]) / "package/execsurface-model-1.0.1.crate").read_bytes()
+          source = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          verify = runpy.run_path(".github/scripts/check_patch_registry.py")["verify_archive"]
+          verify("execsurface-model", source, data, hashlib.sha256(data).hexdigest())
+          print("PASS 8 package README bindings and exact local package inspection")
+          PY

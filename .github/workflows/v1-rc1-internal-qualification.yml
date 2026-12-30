@@ -4,6 +4,9 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'scripts/resolve-public-v1.sh'
+      - 'docs/releases/v1.0.1.md'
+      - 'docs/release/V1_0_1_RELEASE_DECISION.md'
       - '.github/workflows/v1-rc1-internal-qualification.yml'
       - 'Cargo.toml'
       - 'Cargo.lock'
@@ -38,49 +41,64 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Prove published v1 release state is exact and bounded
+      - name: Prove patch identity and previous release evidence are exact and bounded
         shell: bash
         run: |
           set -euo pipefail
           version="$(cargo metadata --no-deps --format-version 1 | python3 -c 'import json,sys; d=json.load(sys.stdin); print(next(p["version"] for p in d["packages"] if p["name"]=="execsurface"))')"
           test "$version" = "1.0.1"
-          git show v1.0.0:Cargo.toml | grep -Fx 'version = "1.0.0"'
-          git diff --exit-code v1.0.0 -- action/release-tag.txt
-          test "$(tr -d '[:space:]' < action/release-tag.txt)" = "v1.0.0"
+          git show refs/tags/v1.0.0:Cargo.toml | grep -Fx 'version = "1.0.0"'
+          git show refs/tags/v1.0.0:.release/release-request.json |
+            jq -e '. == {"version":"1.0.0","tag":"v1.0.0","stable_channel":"v1","request_revision":2}'
           python3 - <<'PY'
           import json
           from pathlib import Path
 
-          request=json.load(open(".release/release-request.json"))
-          assert request == {
-              "version":"1.0.0",
-              "tag":"v1.0.0",
+          pairs = json.loads(Path(".release/release-request.json").read_text(), object_pairs_hook=list)
+          assert sorted(pairs) == sorted({
+              "version":"1.0.1",
+              "tag":"v1.0.1",
               "stable_channel":"v1",
-              "request_revision":2,
-          }
+              "request_revision":3,
+          }.items())
 
           decision=Path("docs/release/V1_0_0_RELEASE_DECISION.md").read_text()
           notes=Path("docs/releases/v1.0.0.md").read_text()
-          readme=Path("README.md").read_text()
-          status=Path("docs/STATUS.md").read_text()
 
           assert "RELEASE_V1_0_AUTHORIZED_BOUNDED" in decision
           assert "PUBLISHED STABLE RELEASE — INTERNALLY QUALIFIED BOUNDED" in notes
-          assert "Current stable release" in readme and "v1.0.0" in readme
-          assert "Public release: `v1.0.0`" in status
           assert "Independent external validation is not claimed" in notes
+          assert Path("action/release-tag.txt").read_bytes() == b"v1.0.1\n"
+          patch=Path("docs/releases/v1.0.1.md").read_text()
+          assert "RELEASE_V1_0_1_AUTHORIZED_BOUNDED" in Path("docs/release/V1_0_1_RELEASE_DECISION.md").read_text()
+          assert "Independent external validation is not claimed" in patch
+          assert ("PUBLICATION PENDING" in patch) != ("PUBLISHED STABLE RELEASE — INTERNALLY QUALIFIED BOUNDED" in patch)
           PY
 
       - name: Prove published v1 channel and immutable tag resolve to one release source
         shell: bash
         run: |
           set -euo pipefail
-          git fetch --force --tags origin
-          stable_sha="$(git rev-parse 'v1^{commit}')"
-          immutable_sha="$(git rev-parse 'v1.0.0^{commit}')"
-          test "$stable_sha" = "$immutable_sha"
-          git merge-base --is-ancestor "$immutable_sha" HEAD
-          test "$(git show v1.0.0:action/release-tag.txt | tr -d '[:space:]')" = "v1.0.0"
+          previous="$(git rev-parse --verify 'refs/tags/v1.0.0^{commit}')"
+          test "$previous" = e70169b959f2163715090c371335fa6c5591e3e4
+          test "$(git show "$previous:action/release-tag.txt")" = v1.0.0
+          public="$(bash scripts/resolve-public-v1.sh)"
+          source="$(git rev-parse --verify 'FETCH_HEAD^{commit}')"
+          git merge-base --is-ancestor "$previous" "$source"
+          git merge-base --is-ancestor "$source" HEAD
+          grep -F "Current stable release:** **$public**" README.md
+          grep -Fx -- "- Public release: \`$public\`" docs/STATUS.md
+          case "$public" in
+            v1.0.0)
+              test "$source" = "$previous"
+              grep -F 'PUBLICATION PENDING' docs/releases/v1.0.1.md
+              ;;
+            v1.0.1)
+              grep -F 'PUBLISHED STABLE RELEASE — INTERNALLY QUALIFIED BOUNDED' docs/releases/v1.0.1.md
+              git diff --exit-code "$source" -- action/release-tag.txt .release/release-request.json
+              ;;
+            *) exit 1 ;;
+          esac
 
       - name: Attack RC identity, generated channel and registry chain
         run: cargo test --locked -p execsurface --test v1_internal_rc1 -- --test-threads=1 --nocapture
@@ -348,11 +366,10 @@ jobs:
           python3 .github/scripts/verify_tag_ruleset.py --rulesets-jsonl "$evidence" --tag v1.0.1
           echo "IQ6_GOVERNANCE_READY"
 
-          git fetch --force --tags origin
-          stable_sha="$(git rev-parse 'v1^{commit}')"
-          immutable_sha="$(git rev-parse 'v1.0.0^{commit}')"
-          test "$stable_sha" = "$immutable_sha"
-          git merge-base --is-ancestor "$immutable_sha" HEAD
+          public="$(bash scripts/resolve-public-v1.sh)"
+          [[ "$public" = v1.0.0 || "$public" = v1.0.1 ]]
+          grep -Fx -- "- Public release: \`$public\`" docs/STATUS.md
+          git merge-base --is-ancestor 'FETCH_HEAD^{commit}' HEAD
 
 
   iq8-destruction-round-b:
@@ -379,11 +396,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git fetch --force --tags origin
-          stable_sha="$(git rev-parse 'v1^{commit}')"
-          immutable_sha="$(git rev-parse 'v1.0.0^{commit}')"
-          test "$stable_sha" = "$immutable_sha"
-          git merge-base --is-ancestor "$immutable_sha" HEAD
+          public="$(bash scripts/resolve-public-v1.sh)"
+          [[ "$public" = v1.0.0 || "$public" = v1.0.1 ]]
+          grep -Fx -- "- Public release: \`$public\`" docs/STATUS.md
+          git merge-base --is-ancestor 'FETCH_HEAD^{commit}' HEAD
 
       - name: Build candidate for cross-version custody attack
         shell: bash
