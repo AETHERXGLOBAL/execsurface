@@ -2054,7 +2054,10 @@ mod tests {
 
     #[test]
     fn anonymous_open_requires_the_full_mask_without_path_only_mode() {
-        for extra in [libc::O_RDWR, libc::O_WRONLY | libc::O_EXCL | libc::O_CLOEXEC] {
+        for extra in [
+            libc::O_RDWR,
+            libc::O_WRONLY | libc::O_EXCL | libc::O_CLOEXEC,
+        ] {
             let flags = (libc::O_TMPFILE | extra) as u64;
             assert!(requests_anonymous_file(flags));
             assert!(!requests_anonymous_file(flags | libc::O_PATH as u64));
@@ -2090,7 +2093,9 @@ mod tests {
         handle_syscall_exit(tid, 0, &mut tracees, &mut tables, &mut collector);
         assert!(!collector.observation.complete);
         let warnings = &collector.observation.warnings;
-        assert!(warnings.iter().any(|w| w.code == "opened_fd_path_unreadable"));
+        assert!(warnings
+            .iter()
+            .any(|w| w.code == "opened_fd_path_unreadable"));
         let warning = warnings
             .iter()
             .find(|w| w.code == "otmpfile_identity_unrepresentable")
